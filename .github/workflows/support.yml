@@ -128,6 +128,13 @@ jobs:
           ARGS=(--out work --lang "$LANGV"); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
           "$PY" timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
           "$PY" shots.py --work work || echo "shots.py skipped"
+      - name: Publish diagnostics (also on failure)
+        if: always()
+        run: |
+          [ -f work/whisper_check.txt ] || echo "no whisper_check.txt (failed before the check)" > work/whisper_check.txt
+          cp work/whisper_check.txt "timing_${RUN}_check.txt"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "timing_${RUN}_check.txt" --clobber
       - name: Publish
         run: |
           set -e
