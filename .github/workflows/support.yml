@@ -94,8 +94,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip python3-numpy python3-scipy
-          python3 -m pip install --break-system-packages -q faster-whisper
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip
+          python3 -m venv "$HOME/venv" && "$HOME/venv/bin/pip" install -q faster-whisper numpy scipy   # clean venv: the runner's system "av" is too old for faster-whisper
       - name: Word timing with Whisper
         env:
           VOICE: ${{ inputs.voice }}
@@ -103,7 +103,8 @@ jobs:
           LANGV: ${{ inputs.lang }}
           MODEL: ${{ inputs.model }}
         run: |
-          set -e
+          set -eo pipefail
+          PY="$HOME/venv/bin/python"
           mkdir -p work
           if [ "$VOICE" = "espeak" ]; then   # self-test only: synthetic Indonesian voice made from the script
             sudo apt-get install -y -qq espeak-ng
@@ -111,7 +112,7 @@ jobs:
             VOICE=voice_test.wav
           fi
           # timing.py swallows Whisper errors and falls back to syllable estimates: check Whisper really runs, fail loudly if not
-          WV="$VOICE" WL="$LANGV" WM="${MODEL:-small}" python3 - <<'PYC' 2>&1 | tee work/whisper_check.txt
+          WV="$VOICE" WL="$LANGV" WM="${MODEL:-small}" "$PY" - <<'PYC' 2>&1 | tee work/whisper_check.txt
           import os, sys, traceback
           try:
               from faster_whisper import WhisperModel
@@ -125,8 +126,8 @@ jobs:
               traceback.print_exc(); print("WHISPER FAILED: timings would be syllable estimates only"); sys.exit(3)
           PYC
           ARGS=(--out work --lang "$LANGV"); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
-          python3 timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
-          python3 shots.py --work work || echo "shots.py skipped"
+          "$PY" timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
+          "$PY" shots.py --work work || echo "shots.py skipped"
       - name: Publish
         run: |
           set -e
