@@ -1,0 +1,116 @@
+# Support tasks for the diorama skill, run on GitHub's runners (open network, real Chromium).
+# Results are published as assets of the PRE-release "support-out" (never "latest", so render.yml's
+# `gh release download` is not affected). Dispatch with ref = the project branch.
+name: support
+on:
+  workflow_dispatch:
+    inputs:
+      task:        { description: "stills | sfx | timing", required: true }
+      frames:      { description: "stills: frames or ranges, e.g. 100,400,900", default: "100,400,900" }
+      overlap:     { description: "stills: also run the #overlap lint (true/false)", default: "true" }
+      allow_example_cast: { description: "stills: kit tests only (true/false)", default: "false" }
+      sfx:         { description: "sfx: JSON [{\"category\":\"whoosh\",\"per\":2,\"queries\":[\"whoosh\"]}]", default: "[]" }
+      voice:       { description: "timing: voice file path in the repo", default: "voice.mp3" }
+      script:      { description: "timing: script text path in the repo", default: "work/script.txt" }
+      lang:        { description: "timing: id | en | auto", default: "id" }
+      model:       { description: "timing: whisper model (empty = default; medium for noisy audio)", default: "" }
+permissions:
+  contents: write
+env:
+  TAG: support-out
+  RUN: ${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  stills:
+    if: inputs.task == 'stills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy python3-scipy zip
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build and render stills
+        env:
+          FRAMES: ${{ inputs.frames }}
+          OVERLAP: ${{ inputs.overlap }}
+          ALLOW_EXAMPLE_CAST: ${{ inputs.allow_example_cast == 'true' && '1' || '' }}
+        run: |
+          set -e
+          node build.mjs .
+          rm -rf stills && node render.mjs stills "$FRAMES"
+          python3 sheet.py stills sheet.jpg 6
+          python3 fillcheck.py stills > fill_report.txt || true
+          : > overlap.txt
+          if [ "$OVERLAP" = "true" ]; then
+            HASH="#overlap" node render.mjs stills_ov "$FRAMES" 2>&1 | grep OVERLAP > overlap.txt || true
+          fi
+          [ -s overlap.txt ] || echo "no OVERLAP lines" > overlap.txt
+      - name: Publish
+        run: |
+          set -e
+          zip -qr "stills_${RUN}.zip" stills
+          cp sheet.jpg "stills_${RUN}_sheet.jpg"; cp fill_report.txt "stills_${RUN}_fill.txt"; cp overlap.txt "stills_${RUN}_overlap.txt"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "stills_${RUN}.zip" "stills_${RUN}_sheet.jpg" "stills_${RUN}_fill.txt" "stills_${RUN}_overlap.txt" --clobber
+  sfx:
+    if: inputs.task == 'sfx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch from Freesound (CC0 / CC BY only)
+        env:
+          SFX_JSON: ${{ inputs.sfx }}
+        run: |
+          python3 -c "import requests" 2>/dev/null || sudo apt-get install -y -qq python3-requests
+          mkdir -p audio/library
+          python3 - <<'PY'
+          import json, os, subprocess
+          jobs = json.loads(os.environ["SFX_JSON"])
+          if isinstance(jobs, dict): jobs = [jobs]
+          env = {**os.environ, "SFX_LIB": os.path.abspath("audio/library")}
+          for j in jobs:
+              r = subprocess.run(["python3", "audio/fetch_freesound.py", j["category"], str(j.get("per", 2)), *j["queries"]], env=env)
+              print("exit", r.returncode, j["category"])
+          PY
+          ls -R audio/library | head -80
+          test -f audio/library/manifest.jsonl || { echo "::error::nothing fetched (Freesound blocked or no hits)"; exit 1; }
+      - name: Publish
+        run: |
+          set -e
+          (cd audio && zip -qr "../sfx_${RUN}.zip" library)
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "sfx_${RUN}.zip" --clobber
+  timing:
+    if: inputs.task == 'timing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip python3-numpy python3-scipy
+          python3 -m pip install --break-system-packages -q faster-whisper
+      - name: Word timing with Whisper
+        env:
+          VOICE: ${{ inputs.voice }}
+          SCRIPT: ${{ inputs.script }}
+          LANGV: ${{ inputs.lang }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          set -e
+          mkdir -p work
+          ARGS=(--out work --lang "$LANGV"); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
+          python3 timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
+          python3 shots.py --work work || echo "shots.py skipped"
+      - name: Publish
+        run: |
+          set -e
+          zip -qr "timing_${RUN}.zip" work
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "timing_${RUN}.zip" --clobber

@@ -1,0 +1,32 @@
+# After the existing "render" workflow succeeds, copy its final-video artifact (MP4 + qa_sheet.jpg) to the
+# PRE-release "support-out" as final_<run>_<file>, so it can be downloaded without a browser login.
+name: publish
+on:
+  workflow_run:
+    workflows: [render]
+    types: [completed]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-video
+          path: out
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUNID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -e
+          mkdir -p up; for f in out/*; do cp "$f" "up/final_${RUNID}_$(basename "$f")"; done
+          gh release view support-out --repo "$REPO" >/dev/null 2>&1 || gh release create support-out --repo "$REPO" --title support-out --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload support-out --repo "$REPO" up/* --clobber
+          ls -la up
