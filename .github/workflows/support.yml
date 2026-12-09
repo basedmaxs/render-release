@@ -10,7 +10,7 @@ on:
       overlap:     { description: "stills: also run the #overlap lint (true/false)", default: "true" }
       allow_example_cast: { description: "stills: kit tests only (true/false)", default: "false" }
       sfx:         { description: "sfx: JSON [{\"category\":\"whoosh\",\"per\":2,\"queries\":[\"whoosh\"]}]", default: "[]" }
-      voice:       { description: "timing: voice file path in the repo", default: "voice.mp3" }
+      voice:       { description: "timing: voice file path in the repo (espeak = self-test with a synthetic voice)", default: "voice.mp3" }
       script:      { description: "timing: script text path in the repo", default: "work/script.txt" }
       lang:        { description: "timing: id | en | auto", default: "id" }
       model:       { description: "timing: whisper model (empty = default; medium for noisy audio)", default: "" }
@@ -105,6 +105,11 @@ jobs:
         run: |
           set -e
           mkdir -p work
+          if [ "$VOICE" = "espeak" ]; then   # self-test only: synthetic Indonesian voice made from the script
+            sudo apt-get install -y -qq espeak-ng
+            espeak-ng -v id -s 140 -f "$SCRIPT" -w voice_test.wav
+            VOICE=voice_test.wav
+          fi
           ARGS=(--out work --lang "$LANGV"); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
           python3 timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
           python3 shots.py --work work || echo "shots.py skipped"
