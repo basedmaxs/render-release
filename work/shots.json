@@ -1,0 +1,347 @@
+{
+ "fps": 30,
+ "total": 1569,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 81,
+   "seconds": 2.7,
+   "size": "MS",
+   "text": "Raka membanting cangkulnya dengan mata berkaca -kaca."
+  },
+  {
+   "id": 2,
+   "a": 81,
+   "b": 126,
+   "seconds": 1.5,
+   "size": "MS",
+   "text": "Utang pupuk masih menumpuk,"
+  },
+  {
+   "id": 3,
+   "a": 126,
+   "b": 168,
+   "seconds": 1.4,
+   "size": "INSERT",
+   "text": "tetapi ayahnya justru mencabuti"
+  },
+  {
+   "id": 4,
+   "a": 168,
+   "b": 243,
+   "seconds": 2.5,
+   "size": "WS",
+   "text": "dua baris bibit cabai mahal di pinggir ladang."
+  },
+  {
+   "id": 5,
+   "a": 243,
+   "b": 280,
+   "seconds": 1.23,
+   "size": "MS",
+   "text": "Sebagai gantinya,"
+  },
+  {
+   "id": 6,
+   "a": 280,
+   "b": 370,
+   "seconds": 3.0,
+   "size": "MCU",
+   "text": "sang ayah menanam bunga kuning berbau menyengat yang biasa"
+  },
+  {
+   "id": 7,
+   "a": 370,
+   "b": 433,
+   "seconds": 2.1,
+   "size": "WS",
+   "text": "disebut warga bunga tahi kotok."
+  },
+  {
+   "id": 8,
+   "a": 433,
+   "b": 523,
+   "seconds": 3.0,
+   "size": "INSERT",
+   "text": "Raka mengira ayahnya mulai pikun karena kelelahan."
+  },
+  {
+   "id": 9,
+   "a": 523,
+   "b": 559,
+   "seconds": 1.2,
+   "size": "MS",
+   "text": "Tiga minggu kemudian,"
+  },
+  {
+   "id": 10,
+   "a": 559,
+   "b": 679,
+   "seconds": 4.0,
+   "size": "EWS",
+   "text": "wabah kutu daun dan cacing akar menghantam seluruh kebun cabai di desa itu."
+  },
+  {
+   "id": 11,
+   "a": 679,
+   "b": 743,
+   "seconds": 2.13,
+   "size": "WS",
+   "text": "Tetangga merugi jutaan rupiah karena"
+  },
+  {
+   "id": 12,
+   "a": 743,
+   "b": 804,
+   "seconds": 2.03,
+   "size": "MS",
+   "text": "tanaman mereka mendadak layu dan mati."
+  },
+  {
+   "id": 13,
+   "a": 804,
+   "b": 914,
+   "seconds": 3.67,
+   "size": "INSERT",
+   "text": "Anehnya, ladang ayah Raka tetap hijau dan berbuah lebat."
+  },
+  {
+   "id": 14,
+   "a": 914,
+   "b": 1000,
+   "seconds": 2.87,
+   "size": "WS",
+   "text": "Ketika Raka mencabut satu rumpun bunga kuning itu,"
+  },
+  {
+   "id": 15,
+   "a": 1000,
+   "b": 1038,
+   "seconds": 1.27,
+   "size": "MS",
+   "text": "barulah ia mengerti."
+  },
+  {
+   "id": 16,
+   "a": 1038,
+   "b": 1113,
+   "seconds": 2.5,
+   "size": "MCU",
+   "text": "Akar bunga tersebut mengeluarkan zat alami yang"
+  },
+  {
+   "id": 17,
+   "a": 1113,
+   "b": 1194,
+   "seconds": 2.7,
+   "size": "WS",
+   "text": "melumpuhkan cacing parasit di dalam tanah,"
+  },
+  {
+   "id": 18,
+   "a": 1194,
+   "b": 1257,
+   "seconds": 2.1,
+   "size": "INSERT",
+   "text": "sementara baunya yang tajam mengacaukan"
+  },
+  {
+   "id": 19,
+   "a": 1257,
+   "b": 1296,
+   "seconds": 1.3,
+   "size": "MS",
+   "text": "arah terbang hama"
+  },
+  {
+   "id": 20,
+   "a": 1296,
+   "b": 1378,
+   "seconds": 2.73,
+   "size": "EWS",
+   "text": "sekaligus mengundang serangga pemangsa kutu."
+  },
+  {
+   "id": 21,
+   "a": 1378,
+   "b": 1435,
+   "seconds": 1.9,
+   "size": "WS",
+   "text": "Sang ayah diam -diam mengorbankan"
+  },
+  {
+   "id": 22,
+   "a": 1435,
+   "b": 1476,
+   "seconds": 1.37,
+   "size": "MS",
+   "text": "dua baris di pinggir agar"
+  },
+  {
+   "id": 23,
+   "a": 1476,
+   "b": 1569,
+   "seconds": 3.1,
+   "size": "INSERT",
+   "text": "seratus baris di tengah tetap hidup."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 81,
+   "kind": "move",
+   "whoosh_at": 78,
+   "whoosh_s": 2.6
+  },
+  {
+   "into": 3,
+   "at": 126,
+   "kind": "cut on action",
+   "whoosh_at": 123,
+   "whoosh_s": 4.1
+  },
+  {
+   "into": 4,
+   "at": 168,
+   "kind": "move",
+   "whoosh_at": 165,
+   "whoosh_s": 5.5
+  },
+  {
+   "into": 5,
+   "at": 243,
+   "kind": "move",
+   "whoosh_at": 240,
+   "whoosh_s": 8.0
+  },
+  {
+   "into": 6,
+   "at": 280,
+   "kind": "cut on action",
+   "whoosh_at": 277,
+   "whoosh_s": 9.233
+  },
+  {
+   "into": 7,
+   "at": 370,
+   "kind": "move",
+   "whoosh_at": 367,
+   "whoosh_s": 12.233
+  },
+  {
+   "into": 8,
+   "at": 433,
+   "kind": "cut on action",
+   "whoosh_at": 430,
+   "whoosh_s": 14.333
+  },
+  {
+   "into": 9,
+   "at": 523,
+   "kind": "move",
+   "whoosh_at": 520,
+   "whoosh_s": 17.333
+  },
+  {
+   "into": 10,
+   "at": 559,
+   "kind": "move",
+   "whoosh_at": 556,
+   "whoosh_s": 18.533
+  },
+  {
+   "into": 11,
+   "at": 679,
+   "kind": "cut on action",
+   "whoosh_at": 676,
+   "whoosh_s": 22.533
+  },
+  {
+   "into": 12,
+   "at": 743,
+   "kind": "move",
+   "whoosh_at": 740,
+   "whoosh_s": 24.667
+  },
+  {
+   "into": 13,
+   "at": 804,
+   "kind": "cut on action",
+   "whoosh_at": 801,
+   "whoosh_s": 26.7
+  },
+  {
+   "into": 14,
+   "at": 914,
+   "kind": "move",
+   "whoosh_at": 911,
+   "whoosh_s": 30.367
+  },
+  {
+   "into": 15,
+   "at": 1000,
+   "kind": "move",
+   "whoosh_at": 997,
+   "whoosh_s": 33.233
+  },
+  {
+   "into": 16,
+   "at": 1038,
+   "kind": "cut on action",
+   "whoosh_at": 1035,
+   "whoosh_s": 34.5
+  },
+  {
+   "into": 17,
+   "at": 1113,
+   "kind": "move",
+   "whoosh_at": 1110,
+   "whoosh_s": 37.0
+  },
+  {
+   "into": 18,
+   "at": 1194,
+   "kind": "cut on action",
+   "whoosh_at": 1191,
+   "whoosh_s": 39.7
+  },
+  {
+   "into": 19,
+   "at": 1257,
+   "kind": "move",
+   "whoosh_at": 1254,
+   "whoosh_s": 41.8
+  },
+  {
+   "into": 20,
+   "at": 1296,
+   "kind": "move",
+   "whoosh_at": 1293,
+   "whoosh_s": 43.1
+  },
+  {
+   "into": 21,
+   "at": 1378,
+   "kind": "cut on action",
+   "whoosh_at": 1375,
+   "whoosh_s": 45.833
+  },
+  {
+   "into": 22,
+   "at": 1435,
+   "kind": "move",
+   "whoosh_at": 1432,
+   "whoosh_s": 47.733
+  },
+  {
+   "into": 23,
+   "at": 1476,
+   "kind": "cut on action",
+   "whoosh_at": 1473,
+   "whoosh_s": 49.1
+  }
+ ]
+}

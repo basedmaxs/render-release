@@ -1,0 +1,135 @@
+[
+ {
+  "t": 0.0,
+  "kind": "bed",
+  "level": -31,
+  "dur": 17.4,
+  "file": "ambience/458113_countryside_by_brunoboselli.mp3"
+ },
+ {
+  "t": 1.45,
+  "level": -9,
+  "file": "foley/82722_digging_wav_by_prozaciswack.mp3",
+  "dur": 1.4
+ },
+ {
+  "t": 4.55,
+  "level": -12,
+  "pan": -0.2,
+  "file": "foley/207142_mudsquelch_wav_by_ahill86.mp3",
+  "dur": 1.2
+ },
+ {
+  "t": 6.4,
+  "level": -14,
+  "pan": -0.3,
+  "file": "foley/207142_mudsquelch_wav_by_ahill86.mp3",
+  "dur": 1.2
+ },
+ {
+  "t": 10.4,
+  "sfx": "shovel dig soil",
+  "level": -12,
+  "pan": -0.2
+ },
+ {
+  "t": 11.5,
+  "sfx": "water pouring watering can",
+  "level": -17,
+  "dur": 1.5
+ },
+ {
+  "t": 17.3,
+  "sfx": "soft whoosh transition",
+  "level": -15
+ },
+ {
+  "t": 18.5,
+  "sfx": "wind desolate field",
+  "kind": "bed",
+  "level": -30,
+  "dur": 8.4
+ },
+ {
+  "t": 19.0,
+  "sfx": "insect swarm buzzing",
+  "kind": "bed",
+  "level": -28,
+  "dur": 6.0
+ },
+ {
+  "t": 25.2,
+  "sfx": "dry leaves rustle",
+  "level": -15
+ },
+ {
+  "t": 26.8,
+  "kind": "bed",
+  "level": -31,
+  "dur": 7.8,
+  "file": "ambience/458113_countryside_by_brunoboselli.mp3"
+ },
+ {
+  "t": 31.65,
+  "level": -11,
+  "file": "foley/207142_mudsquelch_wav_by_ahill86.mp3",
+  "dur": 1.2
+ },
+ {
+  "t": 33.4,
+  "sfx": "magic chime sparkle",
+  "level": -17
+ },
+ {
+  "t": 34.5,
+  "sfx": "soft whoosh transition",
+  "level": -17
+ },
+ {
+  "t": 35.2,
+  "sfx": "magic chime sparkle",
+  "level": -19
+ },
+ {
+  "t": 38.0,
+  "level": -17,
+  "dur": 2.0,
+  "file": "foley/376809_muddy_and_wet_footsteps_wav_by_alex_hear.mp3"
+ },
+ {
+  "t": 39.7,
+  "sfx": "soft whoosh transition",
+  "level": -17
+ },
+ {
+  "t": 40.0,
+  "sfx": "single fly buzzing",
+  "kind": "bed",
+  "level": -27,
+  "dur": 5.0
+ },
+ {
+  "t": 42.3,
+  "sfx": "soft whoosh transition",
+  "level": -19,
+  "pan": 0.3
+ },
+ {
+  "t": 44.7,
+  "level": -17,
+  "dur": 1.5,
+  "file": "foley/412068_chewing_carrot_a_wav_by_inspectorj.mp3"
+ },
+ {
+  "t": 45.9,
+  "kind": "bed",
+  "level": -32,
+  "dur": 6.4,
+  "file": "ambience/458113_countryside_by_brunoboselli.mp3"
+ },
+ {
+  "t": 51.0,
+  "sfx": "soft bell chime",
+  "level": -19
+ }
+]

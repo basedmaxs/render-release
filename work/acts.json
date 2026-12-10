@@ -1,0 +1,90 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 88,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 133,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 250,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 301,
+   "tag": "SWING / WORK",
+   "word": "menanam",
+   "beat": "act('swing', 60, {item:'broom'?})",
+   "phrase": 5
+  },
+  {
+   "f": 440,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 530,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 566,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 686,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 811,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 844,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 921,
+   "tag": "TYPE / WRITE",
+   "word": "Ketika",
+   "beat": "act('type', 60, {shape:'cycle'})",
+   "phrase": 12
+  },
+  {
+   "f": 1007,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1045,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1201,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1385,
+   "tag": "INVENT",
+   "phrase": 16
+  }
+ ]
+}

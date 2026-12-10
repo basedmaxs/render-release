@@ -1,0 +1,11 @@
+node_modules/
+frames/
+frames_cap/
+stills/
+chunks/
+out/
+mix.wav
+work/voice48.wav
+audio/_cache/
+audio/stem_*.wav
+audio/mix.wav

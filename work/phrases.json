@@ -1,0 +1,150 @@
+{
+ "duration": 51.594667,
+ "frames30": 1548,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.271417,
+   2.77758
+  ],
+  [
+   3.1355,
+   4.25017
+  ],
+  [
+   4.5265,
+   8.08667
+  ],
+  [
+   8.42596,
+   14.3196
+  ],
+  [
+   14.8362,
+   17.4598
+  ],
+  [
+   17.7909,
+   22.7153
+  ],
+  [
+   23.0132,
+   24.6382
+  ],
+  [
+   24.9482,
+   27.1089
+  ],
+  [
+   27.4983,
+   30.4665
+  ],
+  [
+   30.8624,
+   33.4988
+  ],
+  [
+   33.6711,
+   34.6583
+  ],
+  [
+   34.9826,
+   39.727
+  ],
+  [
+   40.087,
+   43.336
+  ],
+  [
+   43.4753,
+   45.9633
+  ],
+  [
+   46.2959,
+   51.2482
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Raka membanting cangkulnya dengan mata berkaca -kaca.",
+   "s": 0.0,
+   "e": 2.7
+  },
+  {
+   "text": "Utang pupuk masih menumpuk,",
+   "s": 3.04,
+   "e": 4.26
+  },
+  {
+   "text": "tetapi ayahnya justru mencabuti dua baris bibit cabai mahal di pinggir ladang.",
+   "s": 4.52,
+   "e": 8.04
+  },
+  {
+   "text": "Sebagai gantinya,",
+   "s": 8.42,
+   "e": 9.32
+  },
+  {
+   "text": "sang ayah menanam bunga kuning berbau menyengat yang biasa disebut warga bunga tahi kotok.",
+   "s": 9.66,
+   "e": 14.36
+  },
+  {
+   "text": "Raka mengira ayahnya mulai pikun karena kelelahan.",
+   "s": 14.76,
+   "e": 17.42
+  },
+  {
+   "text": "Tiga minggu kemudian,",
+   "s": 17.76,
+   "e": 18.74
+  },
+  {
+   "text": "wabah kutu daun dan cacing akar menghantam seluruh kebun cabai di desa itu.",
+   "s": 18.98,
+   "e": 22.64
+  },
+  {
+   "text": "Tetangga merugi jutaan rupiah karena tanaman mereka mendadak layu dan mati.",
+   "s": 22.98,
+   "e": 27.12
+  },
+  {
+   "text": "Anehnya,",
+   "s": 27.12,
+   "e": 28.02
+  },
+  {
+   "text": "ladang ayah Raka tetap hijau dan berbuah lebat.",
+   "s": 28.24,
+   "e": 30.46
+  },
+  {
+   "text": "Ketika Raka mencabut satu rumpun bunga kuning itu,",
+   "s": 30.8,
+   "e": 33.4
+  },
+  {
+   "text": "barulah ia mengerti.",
+   "s": 33.66,
+   "e": 34.62
+  },
+  {
+   "text": "Akar bunga tersebut mengeluarkan zat alami yang melumpuhkan cacing parasit di dalam tanah,",
+   "s": 34.94,
+   "e": 39.76
+  },
+  {
+   "text": "sementara baunya yang tajam mengacaukan arah terbang hama sekaligus mengundang serangga pemangsa kutu.",
+   "s": 40.12,
+   "e": 45.9
+  },
+  {
+   "text": "Sang ayah diam -diam mengorbankan dua baris di pinggir agar seratus baris di tengah tetap hidup.",
+   "s": 46.26,
+   "e": 51.26
+  }
+ ]
+}
