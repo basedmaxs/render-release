@@ -1,0 +1,157 @@
+{
+ "duration": 53.808,
+ "frames30": 1614,
+ "lang": "id",
+ "source": "whisper (prompt echo removed by hand)",
+ "segments": [
+  [
+   0.283583,
+   3.60933
+  ],
+  [
+   3.88758,
+   5.43879
+  ],
+  [
+   5.62842,
+   9.67904
+  ],
+  [
+   9.98358,
+   14.3476
+  ],
+  [
+   14.6543,
+   17.3645
+  ],
+  [
+   17.75,
+   18.8009
+  ],
+  [
+   18.9712,
+   20.8794
+  ],
+  [
+   21.002,
+   22.1047
+  ],
+  [
+   22.5527,
+   25.318
+  ],
+  [
+   25.6981,
+   29.0936
+  ],
+  [
+   29.3914,
+   31.1542
+  ],
+  [
+   31.403,
+   32.973
+  ],
+  [
+   33.3,
+   36.114
+  ],
+  [
+   36.455,
+   40.8633
+  ],
+  [
+   41.0919,
+   43.2201
+  ],
+  [
+   43.5345,
+   46.8733
+  ],
+  [
+   47.2344,
+   49.809
+  ],
+  [
+   50.0447,
+   53.4044
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Damar tertawa kecil saat memeriksa kolong rumah panggung milik kakeknya.",
+   "s": 0.25,
+   "e": 3.52
+  },
+  {
+   "text": "Sebagai lulusan teknik bangunan,",
+   "s": 3.86,
+   "e": 5.4
+  },
+  {
+   "text": "ia tidak habis pikir melihat tiang kayu raksasa itu sama sekali tidak ditanam ke tanah.",
+   "s": 5.64,
+   "e": 9.66
+  },
+  {
+   "text": "Semuanya hanya menumpang lepas di atas batu sungai pipih tanpa semen dan tanpa paku.",
+   "s": 9.96,
+   "e": 14.16
+  },
+  {
+   "text": "Damar menyebut cara lama itu ceroboh dan berbahaya.",
+   "s": 14.58,
+   "e": 17.26
+  },
+  {
+   "text": "Dua malam kemudian,",
+   "s": 17.7,
+   "e": 18.7
+  },
+  {
+   "text": "gempa besar mengguncang desa tepat pukul dua dini hari.",
+   "s": 19.0,
+   "e": 21.98
+  },
+  {
+   "text": "Dinding tembok rumah tetangga retak memanjang dalam hitungan detik.",
+   "s": 21.98,
+   "e": 25.36
+  },
+  {
+   "text": "Namun rumah kayu sang kakek hanya berderit pelan lalu bergeser beberapa sentimeter di atas batunya tanpa satu pun tiang yang patah.",
+   "s": 25.62,
+   "e": 32.94
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 33.22,
+   "e": 33.86
+  },
+  {
+   "text": "Damar terdiam memandangi batu pipih itu.",
+   "s": 33.86,
+   "e": 35.98
+  },
+  {
+   "text": "Batu umpak tersebut bekerja sebagai peredam guncangan alami yang memutus getaran tanah agar tidak langsung mematahkan rangka rumah,",
+   "s": 36.36,
+   "e": 43.1
+  },
+  {
+   "text": "sekaligus menghalangi air tanah dan rayap naik ke kayu.",
+   "s": 43.5,
+   "e": 46.86
+  },
+  {
+   "text": "Ilmu modern baru menamainya isolator seismik,",
+   "s": 46.86,
+   "e": 49.88
+  },
+  {
+   "text": "sementara kakeknya sudah tidur tenang di atasnya selama lima puluh tahun.",
+   "s": 50.08,
+   "e": 53.2
+  }
+ ]
+}

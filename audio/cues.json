@@ -1,0 +1,7 @@
+[
+  {"t": 17.6, "file": "crickets/352514_ambience_night_wildlife_a_wav_by_inspect.mp3", "kind": "bed", "level": -27, "dur": 15.4},
+  {"t": 19.4, "file": "quake/222521_cracking_earthquake_cracking_soil_cracki.mp3", "level": -7, "dur": 6.0},
+  {"t": 23.7, "file": "quake/222521_cracking_earthquake_cracking_soil_cracki.mp3", "level": -10, "dur": 3.5, "pan": -0.3},
+  {"t": 27.0, "file": "creak/195193_largewoodenship_mp3_by_pimfeijen.mp3", "level": -12, "dur": 4.5},
+  {"t": 28.5, "file": "stone/243699_hidden_wall_opening_by_ertfelda.mp3", "level": -9, "dur": 3.5, "pan": 0.1}
+]

@@ -1,0 +1,287 @@
+{
+ "fps": 30,
+ "total": 1635,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 106,
+   "seconds": 3.53,
+   "size": "MS",
+   "text": "Damar tertawa kecil saat memeriksa kolong rumah panggung milik kakeknya."
+  },
+  {
+   "id": 2,
+   "a": 106,
+   "b": 159,
+   "seconds": 1.77,
+   "size": "MS",
+   "text": "Sebagai lulusan teknik bangunan,"
+  },
+  {
+   "id": 3,
+   "a": 159,
+   "b": 220,
+   "seconds": 2.03,
+   "size": "INSERT",
+   "text": "ia tidak habis pikir melihat tiang kayu raksasa"
+  },
+  {
+   "id": 4,
+   "a": 220,
+   "b": 289,
+   "seconds": 2.3,
+   "size": "WS",
+   "text": "itu sama sekali tidak ditanam ke tanah."
+  },
+  {
+   "id": 5,
+   "a": 289,
+   "b": 349,
+   "seconds": 2.0,
+   "size": "MS",
+   "text": "Semuanya hanya menumpang lepas di atas"
+  },
+  {
+   "id": 6,
+   "a": 349,
+   "b": 427,
+   "seconds": 2.6,
+   "size": "MCU",
+   "text": "batu sungai pipih tanpa semen dan tanpa paku."
+  },
+  {
+   "id": 7,
+   "a": 427,
+   "b": 521,
+   "seconds": 3.13,
+   "size": "WS",
+   "text": "Damar menyebut cara lama itu ceroboh dan berbahaya."
+  },
+  {
+   "id": 8,
+   "a": 521,
+   "b": 560,
+   "seconds": 1.3,
+   "size": "INSERT",
+   "text": "Dua malam kemudian,"
+  },
+  {
+   "id": 9,
+   "a": 560,
+   "b": 649,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "gempa besar mengguncang desa tepat pukul dua dini hari."
+  },
+  {
+   "id": 10,
+   "a": 649,
+   "b": 759,
+   "seconds": 3.67,
+   "size": "EWS",
+   "text": "Dinding tembok rumah tetangga retak memanjang dalam hitungan detik."
+  },
+  {
+   "id": 11,
+   "a": 759,
+   "b": 843,
+   "seconds": 2.8,
+   "size": "WS",
+   "text": "Namun rumah kayu sang kakek hanya berderit pelan"
+  },
+  {
+   "id": 12,
+   "a": 843,
+   "b": 881,
+   "seconds": 1.27,
+   "size": "MS",
+   "text": "lalu bergeser beberapa"
+  },
+  {
+   "id": 13,
+   "a": 881,
+   "b": 987,
+   "seconds": 3.53,
+   "size": "INSERT",
+   "text": "sentimeter di atas batunya tanpa satu pun tiang yang patah."
+  },
+  {
+   "id": 14,
+   "a": 987,
+   "b": 1081,
+   "seconds": 3.13,
+   "size": "WS",
+   "text": "Pagi harinya, Damar terdiam memandangi batu pipih itu."
+  },
+  {
+   "id": 15,
+   "a": 1081,
+   "b": 1178,
+   "seconds": 3.23,
+   "size": "MS",
+   "text": "Batu umpak tersebut bekerja sebagai peredam guncangan alami yang"
+  },
+  {
+   "id": 16,
+   "a": 1178,
+   "b": 1295,
+   "seconds": 3.9,
+   "size": "MCU",
+   "text": "memutus getaran tanah agar tidak langsung mematahkan rangka rumah,"
+  },
+  {
+   "id": 17,
+   "a": 1295,
+   "b": 1396,
+   "seconds": 3.37,
+   "size": "WS",
+   "text": "sekaligus menghalangi air tanah dan rayap naik ke kayu."
+  },
+  {
+   "id": 18,
+   "a": 1396,
+   "b": 1492,
+   "seconds": 3.2,
+   "size": "INSERT",
+   "text": "Ilmu modern baru menamainya isolator seismik,"
+  },
+  {
+   "id": 19,
+   "a": 1492,
+   "b": 1635,
+   "seconds": 4.77,
+   "size": "MS",
+   "text": "sementara kakeknya sudah tidur tenang di atasnya selama lima puluh tahun."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 106,
+   "kind": "move",
+   "whoosh_at": 103,
+   "whoosh_s": 3.433
+  },
+  {
+   "into": 3,
+   "at": 159,
+   "kind": "cut on action",
+   "whoosh_at": 156,
+   "whoosh_s": 5.2
+  },
+  {
+   "into": 4,
+   "at": 220,
+   "kind": "move",
+   "whoosh_at": 217,
+   "whoosh_s": 7.233
+  },
+  {
+   "into": 5,
+   "at": 289,
+   "kind": "move",
+   "whoosh_at": 286,
+   "whoosh_s": 9.533
+  },
+  {
+   "into": 6,
+   "at": 349,
+   "kind": "cut on action",
+   "whoosh_at": 346,
+   "whoosh_s": 11.533
+  },
+  {
+   "into": 7,
+   "at": 427,
+   "kind": "move",
+   "whoosh_at": 424,
+   "whoosh_s": 14.133
+  },
+  {
+   "into": 8,
+   "at": 521,
+   "kind": "cut on action",
+   "whoosh_at": 518,
+   "whoosh_s": 17.267
+  },
+  {
+   "into": 9,
+   "at": 560,
+   "kind": "move",
+   "whoosh_at": 557,
+   "whoosh_s": 18.567
+  },
+  {
+   "into": 10,
+   "at": 649,
+   "kind": "move",
+   "whoosh_at": 646,
+   "whoosh_s": 21.533
+  },
+  {
+   "into": 11,
+   "at": 759,
+   "kind": "cut on action",
+   "whoosh_at": 756,
+   "whoosh_s": 25.2
+  },
+  {
+   "into": 12,
+   "at": 843,
+   "kind": "move",
+   "whoosh_at": 840,
+   "whoosh_s": 28.0
+  },
+  {
+   "into": 13,
+   "at": 881,
+   "kind": "cut on action",
+   "whoosh_at": 878,
+   "whoosh_s": 29.267
+  },
+  {
+   "into": 14,
+   "at": 987,
+   "kind": "move",
+   "whoosh_at": 984,
+   "whoosh_s": 32.8
+  },
+  {
+   "into": 15,
+   "at": 1081,
+   "kind": "move",
+   "whoosh_at": 1078,
+   "whoosh_s": 35.933
+  },
+  {
+   "into": 16,
+   "at": 1178,
+   "kind": "cut on action",
+   "whoosh_at": 1175,
+   "whoosh_s": 39.167
+  },
+  {
+   "into": 17,
+   "at": 1295,
+   "kind": "move",
+   "whoosh_at": 1292,
+   "whoosh_s": 43.067
+  },
+  {
+   "into": 18,
+   "at": 1396,
+   "kind": "cut on action",
+   "whoosh_at": 1393,
+   "whoosh_s": 46.433
+  },
+  {
+   "into": 19,
+   "at": 1492,
+   "kind": "move",
+   "whoosh_at": 1489,
+   "whoosh_s": 49.633
+  }
+ ]
+}
