@@ -1,0 +1,257 @@
+{
+ "fps": 30,
+ "total": 1506,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 55,
+   "seconds": 1.83,
+   "size": "MS",
+   "text": "Alat berat sudah menyala di lereng bukit,"
+  },
+  {
+   "id": 2,
+   "a": 55,
+   "b": 147,
+   "seconds": 3.07,
+   "size": "MS",
+   "text": "siap merobohkan pohon beringin raksasa demi memperlebar jalan."
+  },
+  {
+   "id": 3,
+   "a": 147,
+   "b": 276,
+   "seconds": 4.3,
+   "size": "INSERT",
+   "text": "Namun Pak Darso berdiri sendirian di depan keruk besi dengan air mata menetes."
+  },
+  {
+   "id": 4,
+   "a": 276,
+   "b": 351,
+   "seconds": 2.5,
+   "size": "WS",
+   "text": "Sejak dulu warga dilarang menyentuh pohon itu"
+  },
+  {
+   "id": 5,
+   "a": 351,
+   "b": 440,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "karena dipercaya membawa kutukan mengerikan."
+  },
+  {
+   "id": 6,
+   "a": 440,
+   "b": 502,
+   "seconds": 2.07,
+   "size": "MCU",
+   "text": "Pekerja proyek mencibir dan menyebutnya"
+  },
+  {
+   "id": 7,
+   "a": 502,
+   "b": 576,
+   "seconds": 2.47,
+   "size": "WS",
+   "text": "tahayul kuno yang menghambat kemajuan."
+  },
+  {
+   "id": 8,
+   "a": 576,
+   "b": 658,
+   "seconds": 2.73,
+   "size": "INSERT",
+   "text": "Mereka tidak tahu bahwa kutukan itu memang nyata,"
+  },
+  {
+   "id": 9,
+   "a": 658,
+   "b": 723,
+   "seconds": 2.17,
+   "size": "MS",
+   "text": "bukan hantu, melainkan kekeringan."
+  },
+  {
+   "id": 10,
+   "a": 723,
+   "b": 818,
+   "seconds": 3.17,
+   "size": "EWS",
+   "text": "Rimbun daun beringin menahan penguapan dari terik matahari,"
+  },
+  {
+   "id": 11,
+   "a": 818,
+   "b": 944,
+   "seconds": 4.2,
+   "size": "WS",
+   "text": "sementara jutaan akarnya bekerja seperti spons raksasa yang menyimpan"
+  },
+  {
+   "id": 12,
+   "a": 944,
+   "b": 1068,
+   "seconds": 4.13,
+   "size": "MS",
+   "text": "air hujan dan mengalirkannya ke mata air desa sepanjang kemarau."
+  },
+  {
+   "id": 13,
+   "a": 1068,
+   "b": 1123,
+   "seconds": 1.83,
+   "size": "INSERT",
+   "text": "Jika pohon itu tumbang hari ini,"
+  },
+  {
+   "id": 14,
+   "a": 1123,
+   "b": 1245,
+   "seconds": 4.07,
+   "size": "WS",
+   "text": "seluruh sumur warga di bawah bukit akan mengering menjadi debu dalam dua tahun."
+  },
+  {
+   "id": 15,
+   "a": 1245,
+   "b": 1308,
+   "seconds": 2.1,
+   "size": "MS",
+   "text": "Cerita mistis itu bukan kebodohan,"
+  },
+  {
+   "id": 16,
+   "a": 1308,
+   "b": 1386,
+   "seconds": 2.6,
+   "size": "MCU",
+   "text": "melainkan hukum alam yang diciptakan leluhur agar"
+  },
+  {
+   "id": 17,
+   "a": 1386,
+   "b": 1506,
+   "seconds": 4.0,
+   "size": "WS",
+   "text": "tidak ada satu pun manusia yang berani melanggarnya."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 55,
+   "kind": "move",
+   "whoosh_at": 52,
+   "whoosh_s": 1.733
+  },
+  {
+   "into": 3,
+   "at": 147,
+   "kind": "cut on action",
+   "whoosh_at": 144,
+   "whoosh_s": 4.8
+  },
+  {
+   "into": 4,
+   "at": 276,
+   "kind": "move",
+   "whoosh_at": 273,
+   "whoosh_s": 9.1
+  },
+  {
+   "into": 5,
+   "at": 351,
+   "kind": "move",
+   "whoosh_at": 348,
+   "whoosh_s": 11.6
+  },
+  {
+   "into": 6,
+   "at": 440,
+   "kind": "cut on action",
+   "whoosh_at": 437,
+   "whoosh_s": 14.567
+  },
+  {
+   "into": 7,
+   "at": 502,
+   "kind": "move",
+   "whoosh_at": 499,
+   "whoosh_s": 16.633
+  },
+  {
+   "into": 8,
+   "at": 576,
+   "kind": "cut on action",
+   "whoosh_at": 573,
+   "whoosh_s": 19.1
+  },
+  {
+   "into": 9,
+   "at": 658,
+   "kind": "move",
+   "whoosh_at": 655,
+   "whoosh_s": 21.833
+  },
+  {
+   "into": 10,
+   "at": 723,
+   "kind": "move",
+   "whoosh_at": 720,
+   "whoosh_s": 24.0
+  },
+  {
+   "into": 11,
+   "at": 818,
+   "kind": "cut on action",
+   "whoosh_at": 815,
+   "whoosh_s": 27.167
+  },
+  {
+   "into": 12,
+   "at": 944,
+   "kind": "move",
+   "whoosh_at": 941,
+   "whoosh_s": 31.367
+  },
+  {
+   "into": 13,
+   "at": 1068,
+   "kind": "cut on action",
+   "whoosh_at": 1065,
+   "whoosh_s": 35.5
+  },
+  {
+   "into": 14,
+   "at": 1123,
+   "kind": "move",
+   "whoosh_at": 1120,
+   "whoosh_s": 37.333
+  },
+  {
+   "into": 15,
+   "at": 1245,
+   "kind": "move",
+   "whoosh_at": 1242,
+   "whoosh_s": 41.4
+  },
+  {
+   "into": 16,
+   "at": 1308,
+   "kind": "cut on action",
+   "whoosh_at": 1305,
+   "whoosh_s": 43.5
+  },
+  {
+   "into": 17,
+   "at": 1386,
+   "kind": "move",
+   "whoosh_at": 1383,
+   "whoosh_s": 46.1
+  }
+ ]
+}

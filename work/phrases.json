@@ -1,0 +1,148 @@
+{
+ "duration": 49.512,
+ "frames30": 1485,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.26825,
+   1.95125
+  ],
+  [
+   2.22633,
+   5.05608
+  ],
+  [
+   5.31312,
+   6.90762
+  ],
+  [
+   7.07392,
+   9.22425
+  ],
+  [
+   9.53583,
+   12.146
+  ],
+  [
+   12.3515,
+   14.7823
+  ],
+  [
+   15.0104,
+   19.2579
+  ],
+  [
+   19.5805,
+   22.1657
+  ],
+  [
+   22.294,
+   24.1201
+  ],
+  [
+   24.4835,
+   27.6989
+  ],
+  [
+   27.8385,
+   30.9547
+  ],
+  [
+   31.1698,
+   32.5293
+  ],
+  [
+   32.6705,
+   35.6537
+  ],
+  [
+   35.9767,
+   41.5227
+  ],
+  [
+   41.9075,
+   43.773
+  ],
+  [
+   43.9069,
+   46.0598
+  ],
+  [
+   46.214,
+   49.1132
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Alat berat sudah menyala di lereng bukit,",
+   "s": 0.0,
+   "e": 1.96
+  },
+  {
+   "text": "siap merobohkan pohon beringin raksasa demi memperlebar jalan.",
+   "s": 2.18,
+   "e": 4.94
+  },
+  {
+   "text": "Namun Pak Darso berdiri sendirian di depan keruk besi dengan air mata menetes.",
+   "s": 5.22,
+   "e": 9.0
+  },
+  {
+   "text": "Sejak dulu warga dilarang menyentuh pohon itu karena dipercaya membawa kutukan mengerikan.",
+   "s": 9.54,
+   "e": 14.6
+  },
+  {
+   "text": "Pekerja proyek mencibir dan menyebutnya tahayul kuno yang menghambat kemajuan.",
+   "s": 15.0,
+   "e": 19.04
+  },
+  {
+   "text": "Mereka tidak tahu bahwa kutukan itu memang nyata,",
+   "s": 19.52,
+   "e": 21.98
+  },
+  {
+   "text": "bukan hantu,",
+   "s": 22.28,
+   "e": 22.92
+  },
+  {
+   "text": "melainkan kekeringan.",
+   "s": 23.16,
+   "e": 24.04
+  },
+  {
+   "text": "Rimbun daun beringin menahan penguapan dari terik matahari,",
+   "s": 24.42,
+   "e": 27.6
+  },
+  {
+   "text": "sementara jutaan akarnya bekerja seperti spons raksasa yang menyimpan air hujan dan mengalirkannya ke mata air desa sepanjang kemarau.",
+   "s": 27.6,
+   "e": 35.7
+  },
+  {
+   "text": "Jika pohon itu tumbang hari ini,",
+   "s": 35.92,
+   "e": 37.52
+  },
+  {
+   "text": "seluruh sumur warga di bawah bukit akan mengering menjadi debu dalam dua tahun.",
+   "s": 37.78,
+   "e": 41.36
+  },
+  {
+   "text": "Cerita mistis itu bukan kebodohan,",
+   "s": 41.82,
+   "e": 43.7
+  },
+  {
+   "text": "melainkan hukum alam yang diciptakan leluhur agar tidak ada satu pun manusia yang berani melanggarnya.",
+   "s": 43.94,
+   "e": 48.96
+  }
+ ]
+}

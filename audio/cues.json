@@ -1,0 +1,166 @@
+[
+ {
+  "t": 0.0,
+  "file": "engine/187564_truck_engine_idle_loops_flac_by_qubodup.mp3",
+  "kind": "bed",
+  "level": -27,
+  "dur": 11.9
+ },
+ {
+  "t": 1.7,
+  "file": "engine/462878_back_hoe_tractor_wav_by_drdufus.mp3",
+  "level": -17,
+  "dur": 2.2,
+  "pan": -0.3
+ },
+ {
+  "t": 5.35,
+  "file": "steps/352870_footsteps_dirt_gravel_by_potatokingxii.mp3",
+  "level": -15,
+  "dur": 1.6,
+  "pan": 0.1
+ },
+ {
+  "t": 8.15,
+  "file": "synth/drip.wav",
+  "level": -13,
+  "dur": 1.5
+ },
+ {
+  "t": 9.6,
+  "file": "synth/wind_soft.wav",
+  "kind": "bed",
+  "level": -31,
+  "dur": 2.2
+ },
+ {
+  "t": 11.63,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 11.73,
+  "file": "spooky/397091_soft_tonal_wind_01_by_janbezouska.mp3",
+  "kind": "bed",
+  "level": -25,
+  "dur": 3.0
+ },
+ {
+  "t": 13.55,
+  "file": "spooky/194364_thunder_clap_owb_ky_441x16_wav_by_dave_w.mp3",
+  "level": -12,
+  "dur": 3.0
+ },
+ {
+  "t": 16.85,
+  "file": "paper/632220_paper_thin_tracing_blueprint_rustle_wav_.mp3",
+  "level": -14,
+  "dur": 1.6,
+  "pan": 0.2
+ },
+ {
+  "t": 22.45,
+  "file": "pop/245646_cartoon_pop_distorted_by_unfa.mp3",
+  "level": -9,
+  "dur": 1.0
+ },
+ {
+  "t": 22.9,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 23.1,
+  "file": "synth/wind_dry.wav",
+  "kind": "bed",
+  "level": -26,
+  "dur": 1.6
+ },
+ {
+  "t": 24.17,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 24.27,
+  "file": "cicada/645936_cicadas_loop_by_patrick_corra.mp3",
+  "kind": "bed",
+  "level": -29,
+  "dur": 3.4
+ },
+ {
+  "t": 27.5,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 27.7,
+  "file": "water/433589_stream_river_water_up_close_by_jackthemu.mp3",
+  "kind": "bed",
+  "level": -27,
+  "dur": 7.9
+ },
+ {
+  "t": 28.3,
+  "file": "water/552485_water_flowing_into_underground_sinkhole_.mp3",
+  "level": -19,
+  "dur": 4.0,
+  "pan": -0.2
+ },
+ {
+  "t": 35.5,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 35.6,
+  "file": "engine/462878_back_hoe_tractor_wav_by_drdufus.mp3",
+  "level": -15,
+  "dur": 2.4,
+  "pan": -0.3
+ },
+ {
+  "t": 36.55,
+  "file": "synth/creak.wav",
+  "level": -14,
+  "dur": 1.6
+ },
+ {
+  "t": 37.57,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 37.8,
+  "file": "bucket/491705_wooden_crank_handle_with_rope_winding_wa.mp3",
+  "level": -17,
+  "dur": 3.2,
+  "pan": 0.1
+ },
+ {
+  "t": 38.9,
+  "file": "synth/wind_dry.wav",
+  "kind": "bed",
+  "level": -24,
+  "dur": 2.8
+ },
+ {
+  "t": 41.57,
+  "file": "whoosh/71852_digital_whoosh_soft_wav_by_ludvique.mp3",
+  "level": -18,
+  "dur": 0.7
+ },
+ {
+  "t": 41.67,
+  "file": "synth/birds.wav",
+  "kind": "bed",
+  "level": -28,
+  "dur": 8.5
+ }
+]

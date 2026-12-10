@@ -1,0 +1,109 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 93,
+   "tag": "HAND OVER",
+   "word": "beringin",
+   "beat": "act('reach', 36, {item, face})",
+   "phrase": 2
+  },
+  {
+   "f": 134,
+   "tag": "WALK",
+   "word": "jalan.",
+   "beat": "walk(to, {via?})",
+   "phrase": 2
+  },
+  {
+   "f": 177,
+   "tag": "SIT / RISE / FALL",
+   "word": "berdiri",
+   "beat": "sit(seat) / rise()",
+   "phrase": 3
+  },
+  {
+   "f": 330,
+   "tag": "USE / TOUCH",
+   "word": "menyentuh",
+   "beat": "act('reach', 30, {item}) / walk to it",
+   "phrase": 4
+  },
+  {
+   "f": 392,
+   "tag": "CARRY",
+   "word": "membawa",
+   "beat": "walk(to, {carry:'box'|'paper'|'bag'})",
+   "phrase": 4
+  },
+  {
+   "f": 447,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 583,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 665,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 692,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 752,
+   "tag": "HAND OVER",
+   "word": "beringin",
+   "beat": "act('reach', 36, {item, face})",
+   "phrase": 9
+  },
+  {
+   "f": 765,
+   "tag": "USE / TOUCH",
+   "word": "menahan",
+   "beat": "act('reach', 30, {item}) / walk to it",
+   "phrase": 9
+  },
+  {
+   "f": 935,
+   "tag": "PUT / THROW",
+   "word": "menyimpan",
+   "beat": "act('reach'|'swing', 24, {item})",
+   "phrase": 10
+  },
+  {
+   "f": 1075,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 1160,
+   "tag": "CARRY",
+   "word": "bawah",
+   "beat": "walk(to, {carry:'box'|'paper'|'bag'})",
+   "phrase": 12
+  },
+  {
+   "f": 1252,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1315,
+   "tag": "INVENT",
+   "phrase": 14
+  }
+ ]
+}
