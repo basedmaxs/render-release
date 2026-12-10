@@ -1,0 +1,96 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 60,
+   "tag": "SWING / WORK",
+   "word": "membersihkan",
+   "beat": "act('swing', 60, {item:'broom'?})",
+   "phrase": 2
+  },
+  {
+   "f": 127,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 188,
+   "tag": "HAND OVER",
+   "word": "berisi",
+   "beat": "act('reach', 36, {item, face})",
+   "phrase": 4
+  },
+  {
+   "f": 334,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 375,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 523,
+   "tag": "PUT / THROW",
+   "word": "membuang",
+   "beat": "act('reach'|'swing', 24, {item})",
+   "phrase": 7
+  },
+  {
+   "f": 638,
+   "tag": "PUT / THROW",
+   "word": "melempar",
+   "beat": "act('reach'|'swing', 24, {item})",
+   "phrase": 8
+  },
+  {
+   "f": 727,
+   "tag": "USE / TOUCH",
+   "word": "menahan",
+   "beat": "act('reach', 30, {item}) / walk to it",
+   "phrase": 9
+  },
+  {
+   "f": 790,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 805,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 920,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1157,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1217,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1345,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1381,
+   "tag": "INVENT",
+   "phrase": 16
+  }
+ ]
+}

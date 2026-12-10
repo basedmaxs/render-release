@@ -1,0 +1,272 @@
+{
+ "fps": 30,
+ "total": 1528,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 48,
+   "seconds": 1.6,
+   "size": "MS",
+   "text": "Tiga hari setelah neneknya meninggal,"
+  },
+  {
+   "id": 2,
+   "a": 48,
+   "b": 120,
+   "seconds": 2.4,
+   "size": "MS",
+   "text": "Ardi membersihkan dapur tua yang sudah dingin."
+  },
+  {
+   "id": 3,
+   "a": 120,
+   "b": 231,
+   "seconds": 3.7,
+   "size": "INSERT",
+   "text": "Di sudut tungku, ia menemukan kaleng berisi benih jagung terbaik"
+  },
+  {
+   "id": 4,
+   "a": 231,
+   "b": 327,
+   "seconds": 3.2,
+   "size": "WS",
+   "text": "milik sang nenek yang seluruhnya terkubur di dalam abu kayu kotor."
+  },
+  {
+   "id": 5,
+   "a": 327,
+   "b": 368,
+   "seconds": 1.37,
+   "size": "MS",
+   "text": "Hatinya terasa perih."
+  },
+  {
+   "id": 6,
+   "a": 368,
+   "b": 492,
+   "seconds": 4.13,
+   "size": "MCU",
+   "text": "Ia mengira ingatan neneknya sudah benar-benar hilang di hari-hari terakhirnya,"
+  },
+  {
+   "id": 7,
+   "a": 492,
+   "b": 592,
+   "seconds": 3.33,
+   "size": "WS",
+   "text": "hingga tega membuang bibit pilihan ke tempat sampah."
+  },
+  {
+   "id": 8,
+   "a": 592,
+   "b": 678,
+   "seconds": 2.87,
+   "size": "INSERT",
+   "text": "Saat Ardi hendak melempar kaleng itu ke belakang rumah,"
+  },
+  {
+   "id": 9,
+   "a": 678,
+   "b": 783,
+   "seconds": 3.5,
+   "size": "MS",
+   "text": "seorang tetangga tua menahan tangannya dengan mata basah."
+  },
+  {
+   "id": 10,
+   "a": 783,
+   "b": 856,
+   "seconds": 2.43,
+   "size": "EWS",
+   "text": "Ternyata, abu kayu halus adalah penjaga benih"
+  },
+  {
+   "id": 11,
+   "a": 856,
+   "b": 913,
+   "seconds": 1.9,
+   "size": "WS",
+   "text": "paling ampuh sejak zaman dulu."
+  },
+  {
+   "id": 12,
+   "a": 913,
+   "b": 1017,
+   "seconds": 3.47,
+   "size": "MS",
+   "text": "Partikel tajam pada abu menyerap kelembapan udara dan menggores"
+  },
+  {
+   "id": 13,
+   "a": 1017,
+   "b": 1150,
+   "seconds": 4.43,
+   "size": "INSERT",
+   "text": "lapisan lilin di tubuh kutu bubuk hingga hama itu mati kehabisan cairan."
+  },
+  {
+   "id": 14,
+   "a": 1150,
+   "b": 1210,
+   "seconds": 2.0,
+   "size": "WS",
+   "text": "Tanpa sebutir pun racun kimia,"
+  },
+  {
+   "id": 15,
+   "a": 1210,
+   "b": 1338,
+   "seconds": 4.27,
+   "size": "MS",
+   "text": "ratusan benih jagung di dalam kaleng kotor itu tetap utuh dan siap tumbuh."
+  },
+  {
+   "id": 16,
+   "a": 1338,
+   "b": 1374,
+   "seconds": 1.2,
+   "size": "MCU",
+   "text": "Di napas terakhirnya,"
+  },
+  {
+   "id": 17,
+   "a": 1374,
+   "b": 1431,
+   "seconds": 1.9,
+   "size": "WS",
+   "text": "sang nenek ternyata masih menyiapkan"
+  },
+  {
+   "id": 18,
+   "a": 1431,
+   "b": 1528,
+   "seconds": 3.23,
+   "size": "INSERT",
+   "text": "satu musim panen lagi untuk cucunya."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 48,
+   "kind": "move",
+   "whoosh_at": 45,
+   "whoosh_s": 1.5
+  },
+  {
+   "into": 3,
+   "at": 120,
+   "kind": "cut on action",
+   "whoosh_at": 117,
+   "whoosh_s": 3.9
+  },
+  {
+   "into": 4,
+   "at": 231,
+   "kind": "move",
+   "whoosh_at": 228,
+   "whoosh_s": 7.6
+  },
+  {
+   "into": 5,
+   "at": 327,
+   "kind": "move",
+   "whoosh_at": 324,
+   "whoosh_s": 10.8
+  },
+  {
+   "into": 6,
+   "at": 368,
+   "kind": "cut on action",
+   "whoosh_at": 365,
+   "whoosh_s": 12.167
+  },
+  {
+   "into": 7,
+   "at": 492,
+   "kind": "move",
+   "whoosh_at": 489,
+   "whoosh_s": 16.3
+  },
+  {
+   "into": 8,
+   "at": 592,
+   "kind": "cut on action",
+   "whoosh_at": 589,
+   "whoosh_s": 19.633
+  },
+  {
+   "into": 9,
+   "at": 678,
+   "kind": "move",
+   "whoosh_at": 675,
+   "whoosh_s": 22.5
+  },
+  {
+   "into": 10,
+   "at": 783,
+   "kind": "move",
+   "whoosh_at": 780,
+   "whoosh_s": 26.0
+  },
+  {
+   "into": 11,
+   "at": 856,
+   "kind": "cut on action",
+   "whoosh_at": 853,
+   "whoosh_s": 28.433
+  },
+  {
+   "into": 12,
+   "at": 913,
+   "kind": "move",
+   "whoosh_at": 910,
+   "whoosh_s": 30.333
+  },
+  {
+   "into": 13,
+   "at": 1017,
+   "kind": "cut on action",
+   "whoosh_at": 1014,
+   "whoosh_s": 33.8
+  },
+  {
+   "into": 14,
+   "at": 1150,
+   "kind": "move",
+   "whoosh_at": 1147,
+   "whoosh_s": 38.233
+  },
+  {
+   "into": 15,
+   "at": 1210,
+   "kind": "move",
+   "whoosh_at": 1207,
+   "whoosh_s": 40.233
+  },
+  {
+   "into": 16,
+   "at": 1338,
+   "kind": "cut on action",
+   "whoosh_at": 1335,
+   "whoosh_s": 44.5
+  },
+  {
+   "into": 17,
+   "at": 1374,
+   "kind": "move",
+   "whoosh_at": 1371,
+   "whoosh_s": 45.7
+  },
+  {
+   "into": 18,
+   "at": 1431,
+   "kind": "cut on action",
+   "whoosh_at": 1428,
+   "whoosh_s": 47.6
+  }
+ ]
+}

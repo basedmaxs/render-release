@@ -1,0 +1,163 @@
+{
+ "duration": 50.245333,
+ "frames30": 1507,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.27875,
+   3.97579
+  ],
+  [
+   4.38617,
+   5.22183
+  ],
+  [
+   5.38762,
+   7.77937
+  ],
+  [
+   8.00771,
+   10.95
+  ],
+  [
+   11.2617,
+   12.2824
+  ],
+  [
+   12.593,
+   16.4899
+  ],
+  [
+   16.8218,
+   19.7012
+  ],
+  [
+   20.0205,
+   23.169
+  ],
+  [
+   23.4028,
+   26.128
+  ],
+  [
+   26.4884,
+   30.5502
+  ],
+  [
+   30.889,
+   36.0043
+  ],
+  [
+   36.2354,
+   38.1485
+  ],
+  [
+   38.8047,
+   40.4741
+  ],
+  [
+   40.7027,
+   42.7442
+  ],
+  [
+   42.9158,
+   44.5929
+  ],
+  [
+   44.9617,
+   45.9823
+  ],
+  [
+   46.1476,
+   49.909
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "yu halus adalah penjaga benih paling ampuh sejak jagung terbaik.",
+   "s": 0.0,
+   "e": 0.4
+  },
+  {
+   "text": "Tiga hari setelah neneknya meninggal,",
+   "s": 0.4,
+   "e": 1.66
+  },
+  {
+   "text": "Ardi membersihkan dapur tua yang sudah dingin.",
+   "s": 1.92,
+   "e": 3.94
+  },
+  {
+   "text": "Di sudut tungku,",
+   "s": 4.34,
+   "e": 5.16
+  },
+  {
+   "text": "ia menemukan kaleng berisi benih jagung terbaik milik sang nenek yang seluruhnya terkubur di dalam abu kayu kotor.",
+   "s": 5.4,
+   "e": 10.94
+  },
+  {
+   "text": "Hatinya terasa perih.",
+   "s": 11.22,
+   "e": 12.32
+  },
+  {
+   "text": "Ia mengira ingatan neneknya sudah benar -benar hilang di hari -hari terakhirnya,",
+   "s": 12.6,
+   "e": 16.42
+  },
+  {
+   "text": "hingga tega membuang bibit pilihan ke tempat sampah.",
+   "s": 16.74,
+   "e": 19.64
+  },
+  {
+   "text": "Saat Ardi hendak melempar kaleng itu ke belakang rumah,",
+   "s": 20.06,
+   "e": 22.94
+  },
+  {
+   "text": "seorang tetangga tua menahan tangannya dengan mata basah.",
+   "s": 22.94,
+   "e": 26.2
+  },
+  {
+   "text": "Ternyata,",
+   "s": 26.42,
+   "e": 26.92
+  },
+  {
+   "text": "abu kayu halus adalah penjaga benih paling ampuh sejak zaman dulu.",
+   "s": 26.92,
+   "e": 30.44
+  },
+  {
+   "text": "Partikel tajam pada abu menyerap kelembapan udara dan menggores lapisan lilin di tubuh kutububuk hingga hama itu mati kehabisan cairan.",
+   "s": 30.78,
+   "e": 38.02
+  },
+  {
+   "text": "Tanpa sebutir pun racun kimia,",
+   "s": 38.68,
+   "e": 40.36
+  },
+  {
+   "text": "ratusan benih jagung di dalam kaleng kotor itu tetap utuh dan siap tumbuh.",
+   "s": 40.68,
+   "e": 44.6
+  },
+  {
+   "text": "Dinapas terakhirnya,",
+   "s": 44.92,
+   "e": 45.92
+  },
+  {
+   "text": "sang nenek ternyata masih menyiapkan satu musim panen lagi untuk cucunya.",
+   "s": 46.14,
+   "e": 49.72
+  }
+ ]
+}
