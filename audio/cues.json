@@ -1,0 +1,20 @@
+[
+  {"t": 0.0,  "file": "nature/447810_wheat_field_ambience_by_florianreichelt.mp3", "kind": "bed", "level": -30, "dur": 12.0},
+  {"t": 0.35, "file": "whoosh/683101_quick_woosh_by_florianreichelt.mp3", "level": -17, "dur": 1.0},
+  {"t": 5.66, "file": "pull/387083_pull_plant_by_jofae.mp3", "level": -9, "dur": 1.8},
+  {"t": 12.2, "file": "whoosh/701104_whoosh_stereo_light_transition_by_xkeril.mp3", "level": -19, "dur": 1.2},
+  {"t": 15.7, "file": "whoosh/701104_whoosh_stereo_light_transition_by_xkeril.mp3", "level": -19, "dur": 1.2},
+  {"t": 19.6, "file": "whoosh/60013_whoosh_by_qubodup.mp3", "level": -19, "dur": 1.2},
+  {"t": 20.7, "file": "cry/467203_sniffles_wav_by_thunderquads.mp3", "level": -14, "dur": 2.2},
+  {"t": 25.6, "file": "cry/467203_sniffles_wav_by_thunderquads.mp3", "level": -17, "dur": 2.0, "pan": 0.3},
+  {"t": 25.9, "file": "whoosh/810329_smooth_whoosh_by_mokasza.mp3", "level": -20, "dur": 1.2},
+  {"t": 30.55, "file": "relief/351408_gleam_glow_sfx_chime_wav_by_newagesoup.mp3", "level": -14, "dur": 2.2},
+  {"t": 34.4, "file": "relief/351408_gleam_glow_sfx_chime_wav_by_newagesoup.mp3", "level": -16, "dur": 2.0},
+  {"t": 35.3, "file": "soil/632682_deep_rumbling_drone_by_xkeril.mp3", "kind": "bed", "level": -33, "dur": 12.6},
+  {"t": 35.35, "file": "whoosh/810737_long_airy_whoosh_by_mokasza.mp3", "level": -17, "dur": 1.6},
+  {"t": 41.9, "file": "soil/403320_soft_gurgles_ogg_by_borygmi.mp3", "kind": "bed", "level": -34, "dur": 6.0},
+  {"t": 47.7, "file": "whoosh/14609_swosh_aif_by_man.mp3", "level": -19, "dur": 1.2},
+  {"t": 50.85, "file": "gasp/745430_disorientation_by_solarpsychedelic.mp3", "level": -17, "dur": 2.5},
+  {"t": 51.4, "file": "whoosh/810329_smooth_whoosh_by_mokasza.mp3", "level": -20, "dur": 1.2},
+  {"t": 54.3, "file": "relief/878437_warm_success_notification_by_zenosounds.mp3", "level": -17, "dur": 2.3}
+]

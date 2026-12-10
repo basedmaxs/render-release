@@ -1,0 +1,102 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 14,
+   "tag": "SIT / RISE / FALL",
+   "word": "jatuh",
+   "beat": "sit(seat) / rise()",
+   "phrase": 1
+  },
+  {
+   "f": 65,
+   "tag": "USE / TOUCH",
+   "word": "memeluk",
+   "beat": "act('reach', 30, {item}) / walk to it",
+   "phrase": 1
+  },
+  {
+   "f": 135,
+   "tag": "JUMP / STARTLE",
+   "word": "gemetar.",
+   "beat": "act('handsUp', 24, {hops:1, expr:'shock'})",
+   "phrase": 1
+  },
+  {
+   "f": 167,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 195,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 317,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 373,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 566,
+   "tag": "USE / TOUCH",
+   "word": "mematikan.",
+   "beat": "act('reach', 30, {item}) / walk to it",
+   "phrase": 6
+  },
+  {
+   "f": 593,
+   "tag": "LOOK",
+   "word": "Melihat",
+   "beat": "act(null|'hold', 36, {face: thing, glance})",
+   "phrase": 7
+  },
+  {
+   "f": 695,
+   "tag": "WALK",
+   "word": "menghampiri",
+   "beat": "walk(to, {via?})",
+   "phrase": 8
+  },
+  {
+   "f": 823,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 851,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 1027,
+   "tag": "CHEER / LAUGH",
+   "word": "tersenyum",
+   "beat": "act('handsUp'|'clap', 36, {hops:2, expr:'laugh'})",
+   "phrase": 11
+  },
+  {
+   "f": 1060,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1247,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1589,
+   "tag": "CARRY",
+   "word": "bawah",
+   "beat": "walk(to, {carry:'box'|'paper'|'bag'})",
+   "phrase": 14
+  }
+ ]
+}
