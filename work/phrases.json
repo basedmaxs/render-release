@@ -1,0 +1,143 @@
+{
+ "duration": 54.981333,
+ "frames30": 1649,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.286375,
+   2.65733
+  ],
+  [
+   2.89125,
+   5.11125
+  ],
+  [
+   5.43383,
+   8.14079
+  ],
+  [
+   8.46258,
+   11.1982
+  ],
+  [
+   11.602,
+   14.8687
+  ],
+  [
+   15.184,
+   17.794
+  ],
+  [
+   18.0792,
+   22.4723
+  ],
+  [
+   22.8396,
+   25.0269
+  ],
+  [
+   25.2317,
+   28.0149
+  ],
+  [
+   28.2971,
+   34.1013
+  ],
+  [
+   34.4228,
+   35.2713
+  ],
+  [
+   35.4881,
+   40.2385
+  ],
+  [
+   40.4771,
+   41.7816
+  ],
+  [
+   42.7685,
+   44.3898
+  ],
+  [
+   44.5784,
+   47.7342
+  ],
+  [
+   48.1028,
+   50.5915
+  ],
+  [
+   50.978,
+   54.6329
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Setiap kali melewati sawah yang baru dipangkas atau kebun jagung yang daunnya habis digigit ulat,",
+   "s": 0.0,
+   "e": 5.1
+  },
+  {
+   "text": "aroma hijau segar selalu tercium lembut di hidung.",
+   "s": 5.38,
+   "e": 8.1
+  },
+  {
+   "text": "Dimas yang baru pulang dari kota menghirupnya dalam-dalam,",
+   "s": 8.24,
+   "e": 11.1
+  },
+  {
+   "text": "menyebut bau itu sebagai aroma paling menenangkan di dunia.",
+   "s": 11.54,
+   "e": 14.8
+  },
+  {
+   "text": "Kakeknya yang duduk di saung hanya tertawa pelan lalu berkata bahwa yang sedang Dimas hirup sebenarnya adalah teriakan minta tolong.",
+   "s": 15.14,
+   "e": 22.44
+  },
+  {
+   "text": "Ketika sel daun sobek oleh gigitan ulat,",
+   "s": 22.44,
+   "e": 25.04
+  },
+  {
+   "text": "tanaman seketika melepaskan senyawa gas khusus ke udara.",
+   "s": 25.28,
+   "e": 27.94
+  },
+  {
+   "text": "Aroma segar yang menenangkan manusia itu bekerja seperti sirine darurat tak kasatmata di dunia serangga.",
+   "s": 28.26,
+   "e": 34.08
+  },
+  {
+   "text": "Dalam hitungan menit,",
+   "s": 34.46,
+   "e": 35.32
+  },
+  {
+   "text": "wangi tersebut menyebar terbawa angin dan memanggil tawon parasit berukuran sangat kecil dari jarak ratusan meter.",
+   "s": 35.54,
+   "e": 41.62
+  },
+  {
+   "text": "Kawanan tawon itu langsung menukik tepat ke arah ulat yang sedang merusak daun dan melumpuhkannya.",
+   "s": 42.7,
+   "e": 47.56
+  },
+  {
+   "text": "Di balik keheningan sawah yang terasa damai,",
+   "s": 47.56,
+   "e": 50.54
+  },
+  {
+   "text": "tanaman ternyata bisa berteriak memanggil pasukan penyelamatnya sendiri.",
+   "s": 50.92,
+   "e": 54.46
+  }
+ ]
+}

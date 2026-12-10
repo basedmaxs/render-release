@@ -1,0 +1,178 @@
+[
+ {
+  "t": 0.0,
+  "file": "ambience/269759_10am_calm_village_bokhoven_150405_0586_o.mp3",
+  "level": -31,
+  "kind": "bed",
+  "pan": 0.0,
+  "dur": 55.6
+ },
+ {
+  "t": 0.1,
+  "file": "steps/750797_gravel_footsteps_1_by_simonjeffery13.mp3",
+  "level": -17,
+  "kind": "event",
+  "pan": -0.2,
+  "dur": 2.1
+ },
+ {
+  "t": 7.85,
+  "file": "steps/750797_gravel_footsteps_1_by_simonjeffery13.mp3",
+  "level": -18,
+  "kind": "event",
+  "pan": 0.1,
+  "dur": 1.9
+ },
+ {
+  "t": 14.9,
+  "file": "steps/750797_gravel_footsteps_1_by_simonjeffery13.mp3",
+  "level": -18,
+  "kind": "event",
+  "pan": 0.25,
+  "dur": 2.9
+ },
+ {
+  "t": 9.05,
+  "file": "breath/151218_sniff_by_owlstorm.mp3",
+  "level": -13,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 1.0
+ },
+ {
+  "t": 3.0,
+  "file": "chew/412068_chewing_carrot_a_wav_by_inspectorj.mp3",
+  "level": -17,
+  "kind": "event",
+  "pan": 0.15,
+  "dur": 1.4
+ },
+ {
+  "t": 4.7,
+  "file": "chew/412068_chewing_carrot_a_wav_by_inspectorj.mp3",
+  "level": -17,
+  "kind": "event",
+  "pan": 0.15,
+  "dur": 1.4
+ },
+ {
+  "t": 6.3,
+  "file": "chew/412068_chewing_carrot_a_wav_by_inspectorj.mp3",
+  "level": -17,
+  "kind": "event",
+  "pan": 0.15,
+  "dur": 1.4
+ },
+ {
+  "t": 14.68,
+  "file": "whoosh/73263_whoosh_soft_wav_by_junggle.mp3",
+  "level": -16,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.6
+ },
+ {
+  "t": 21.98,
+  "file": "whoosh/73263_whoosh_soft_wav_by_junggle.mp3",
+  "level": -16,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.6
+ },
+ {
+  "t": 27.81,
+  "file": "whoosh/73263_whoosh_soft_wav_by_junggle.mp3",
+  "level": -16,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.6
+ },
+ {
+  "t": 35.08,
+  "file": "whoosh/73263_whoosh_soft_wav_by_junggle.mp3",
+  "level": -16,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.6
+ },
+ {
+  "t": 47.11,
+  "file": "whoosh/73263_whoosh_soft_wav_by_junggle.mp3",
+  "level": -16,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.6
+ },
+ {
+  "t": 22.3,
+  "file": "chew/420463_crunch_munch_wav_by_daustin13.mp3",
+  "level": -12,
+  "kind": "event",
+  "pan": -0.2,
+  "dur": 2.0
+ },
+ {
+  "t": 23.05,
+  "file": "leaf_tear/469455_049_arbolsiendorasgado_002_wav_by_aabbcc.mp3",
+  "level": -8,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 0.9
+ },
+ {
+  "t": 24.9,
+  "file": "wind/414112_wind_whistle_by_felix_blume.mp3",
+  "level": -33,
+  "kind": "bed",
+  "pan": 0.0,
+  "dur": 3.0
+ },
+ {
+  "t": 28.4,
+  "file": "siren/469363_distant_ambulance_siren_by_brunoboselli.mp3",
+  "level": -28,
+  "kind": "bed",
+  "pan": 0.3,
+  "dur": 5.8
+ },
+ {
+  "t": 34.2,
+  "file": "wind/351609_prairiesummer_ambience_wav_by_dsebeste.mp3",
+  "level": -29,
+  "kind": "bed",
+  "pan": 0.0,
+  "dur": 4.5
+ },
+ {
+  "t": 36.2,
+  "file": "buzz/790282_bee_single_and_hive_real_field_audio_rec.mp3",
+  "level": -30,
+  "kind": "bed",
+  "pan": -0.3,
+  "dur": 6.5
+ },
+ {
+  "t": 41.0,
+  "file": "buzz/402003_wasps_and_bees_in_our_garden_by_straget.mp3",
+  "level": -25,
+  "kind": "bed",
+  "pan": 0.2,
+  "dur": 6.2
+ },
+ {
+  "t": 47.0,
+  "file": "hit/377303_deep_cinematic_impact_by_meijstroaudio.mp3",
+  "level": -14,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 2.0
+ },
+ {
+  "t": 54.46,
+  "file": "hit/408141_cinematic_low_pitch_impact_by_jofae.mp3",
+  "level": -10,
+  "kind": "event",
+  "pan": 0.0,
+  "dur": 3.6
+ }
+]

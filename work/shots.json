@@ -1,0 +1,287 @@
+{
+ "fps": 30,
+ "total": 1670,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 65,
+   "seconds": 2.17,
+   "size": "MS",
+   "text": "Setiap kali melewati sawah yang baru dipangkas"
+  },
+  {
+   "id": 2,
+   "a": 65,
+   "b": 151,
+   "seconds": 2.87,
+   "size": "MS",
+   "text": "atau kebun jagung yang daunnya habis digigit ulat,"
+  },
+  {
+   "id": 3,
+   "a": 151,
+   "b": 237,
+   "seconds": 2.87,
+   "size": "INSERT",
+   "text": "aroma hijau segar selalu tercium lembut di hidung."
+  },
+  {
+   "id": 4,
+   "a": 237,
+   "b": 336,
+   "seconds": 3.3,
+   "size": "WS",
+   "text": "Dimas yang baru pulang dari kota menghirupnya dalam-dalam,"
+  },
+  {
+   "id": 5,
+   "a": 336,
+   "b": 388,
+   "seconds": 1.73,
+   "size": "MS",
+   "text": "menyebut bau itu sebagai aroma"
+  },
+  {
+   "id": 6,
+   "a": 388,
+   "b": 444,
+   "seconds": 1.87,
+   "size": "MCU",
+   "text": "paling menenangkan di dunia."
+  },
+  {
+   "id": 7,
+   "a": 444,
+   "b": 531,
+   "seconds": 2.9,
+   "size": "WS",
+   "text": "Kakeknya yang duduk di saung hanya tertawa pelan"
+  },
+  {
+   "id": 8,
+   "a": 531,
+   "b": 663,
+   "seconds": 4.4,
+   "size": "INSERT",
+   "text": "lalu berkata bahwa yang sedang Dimas hirup sebenarnya adalah teriakan minta tolong."
+  },
+  {
+   "id": 9,
+   "a": 663,
+   "b": 748,
+   "seconds": 2.83,
+   "size": "MS",
+   "text": "Ketika sel daun sobek oleh gigitan ulat,"
+  },
+  {
+   "id": 10,
+   "a": 748,
+   "b": 838,
+   "seconds": 3.0,
+   "size": "EWS",
+   "text": "tanaman seketika melepaskan senyawa gas khusus ke udara."
+  },
+  {
+   "id": 11,
+   "a": 838,
+   "b": 924,
+   "seconds": 2.87,
+   "size": "WS",
+   "text": "Aroma segar yang menenangkan manusia itu bekerja seperti"
+  },
+  {
+   "id": 12,
+   "a": 924,
+   "b": 1024,
+   "seconds": 3.33,
+   "size": "MS",
+   "text": "sirine darurat tak kasatmata di dunia serangga."
+  },
+  {
+   "id": 13,
+   "a": 1024,
+   "b": 1056,
+   "seconds": 1.07,
+   "size": "INSERT",
+   "text": "Dalam hitungan menit,"
+  },
+  {
+   "id": 14,
+   "a": 1056,
+   "b": 1146,
+   "seconds": 3.0,
+   "size": "WS",
+   "text": "wangi tersebut menyebar terbawa angin dan memanggil tawon"
+  },
+  {
+   "id": 15,
+   "a": 1146,
+   "b": 1271,
+   "seconds": 4.17,
+   "size": "MS",
+   "text": "parasit berukuran sangat kecil dari jarak ratusan meter."
+  },
+  {
+   "id": 16,
+   "a": 1271,
+   "b": 1339,
+   "seconds": 2.27,
+   "size": "MCU",
+   "text": "Kawanan tawon itu langsung menukik tepat ke"
+  },
+  {
+   "id": 17,
+   "a": 1339,
+   "b": 1417,
+   "seconds": 2.6,
+   "size": "WS",
+   "text": "arah ulat yang sedang merusak daun dan melumpuhkannya."
+  },
+  {
+   "id": 18,
+   "a": 1417,
+   "b": 1518,
+   "seconds": 3.37,
+   "size": "INSERT",
+   "text": "Di balik keheningan sawah yang terasa damai,"
+  },
+  {
+   "id": 19,
+   "a": 1518,
+   "b": 1670,
+   "seconds": 5.07,
+   "size": "MS",
+   "text": "tanaman ternyata bisa berteriak memanggil pasukan penyelamatnya sendiri."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 65,
+   "kind": "move",
+   "whoosh_at": 62,
+   "whoosh_s": 2.067
+  },
+  {
+   "into": 3,
+   "at": 151,
+   "kind": "cut on action",
+   "whoosh_at": 148,
+   "whoosh_s": 4.933
+  },
+  {
+   "into": 4,
+   "at": 237,
+   "kind": "move",
+   "whoosh_at": 234,
+   "whoosh_s": 7.8
+  },
+  {
+   "into": 5,
+   "at": 336,
+   "kind": "move",
+   "whoosh_at": 333,
+   "whoosh_s": 11.1
+  },
+  {
+   "into": 6,
+   "at": 388,
+   "kind": "cut on action",
+   "whoosh_at": 385,
+   "whoosh_s": 12.833
+  },
+  {
+   "into": 7,
+   "at": 444,
+   "kind": "move",
+   "whoosh_at": 441,
+   "whoosh_s": 14.7
+  },
+  {
+   "into": 8,
+   "at": 531,
+   "kind": "cut on action",
+   "whoosh_at": 528,
+   "whoosh_s": 17.6
+  },
+  {
+   "into": 9,
+   "at": 663,
+   "kind": "move",
+   "whoosh_at": 660,
+   "whoosh_s": 22.0
+  },
+  {
+   "into": 10,
+   "at": 748,
+   "kind": "move",
+   "whoosh_at": 745,
+   "whoosh_s": 24.833
+  },
+  {
+   "into": 11,
+   "at": 838,
+   "kind": "cut on action",
+   "whoosh_at": 835,
+   "whoosh_s": 27.833
+  },
+  {
+   "into": 12,
+   "at": 924,
+   "kind": "move",
+   "whoosh_at": 921,
+   "whoosh_s": 30.7
+  },
+  {
+   "into": 13,
+   "at": 1024,
+   "kind": "cut on action",
+   "whoosh_at": 1021,
+   "whoosh_s": 34.033
+  },
+  {
+   "into": 14,
+   "at": 1056,
+   "kind": "move",
+   "whoosh_at": 1053,
+   "whoosh_s": 35.1
+  },
+  {
+   "into": 15,
+   "at": 1146,
+   "kind": "move",
+   "whoosh_at": 1143,
+   "whoosh_s": 38.1
+  },
+  {
+   "into": 16,
+   "at": 1271,
+   "kind": "cut on action",
+   "whoosh_at": 1268,
+   "whoosh_s": 42.267
+  },
+  {
+   "into": 17,
+   "at": 1339,
+   "kind": "move",
+   "whoosh_at": 1336,
+   "whoosh_s": 44.533
+  },
+  {
+   "into": 18,
+   "at": 1417,
+   "kind": "cut on action",
+   "whoosh_at": 1414,
+   "whoosh_s": 47.133
+  },
+  {
+   "into": 19,
+   "at": 1518,
+   "kind": "move",
+   "whoosh_at": 1515,
+   "whoosh_s": 50.5
+  }
+ ]
+}
