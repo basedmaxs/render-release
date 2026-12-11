@@ -1,0 +1,60 @@
+# World and prop renders of the kit (kit/diorama-world) on GitHub's runners (real Chromium).
+# Dispatch on ref = main (the kit lives on main). The scene comes inline (scene_json) or from kit/diorama-world/scenes/.
+# Results go to the PRE-release "support-out" as world_<run>.zip + world_<run>_sheet.jpg (never "latest": render.yml is not affected).
+name: world
+on:
+  workflow_dispatch:
+    inputs:
+      scene:      { description: "scene file inside kit/diorama-world (used when scene_json is empty)", default: "scenes/example.json" }
+      scene_json: { description: "the scene as inline JSON (overrides scene)", default: "" }
+permissions:
+  contents: write
+env:
+  TAG: support-out
+  RUN: ${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: kit/diorama-world
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip python3-pil
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Render
+        env:
+          SCENE: ${{ inputs.scene }}
+          SCENE_JSON: ${{ inputs.scene_json }}
+        run: |
+          if [ -n "$SCENE_JSON" ]; then printf '%s' "$SCENE_JSON" > scenes/_inline.json; SCENE=scenes/_inline.json; fi
+          node render.mjs "$SCENE"
+      - name: Contact sheet and publish
+        run: |
+          python3 - <<'PY'
+          import glob
+          from PIL import Image
+          fs = sorted(glob.glob("output/world_*.png")) + sorted(glob.glob("output/props/*.png"))
+          h = 360
+          ims = [Image.open(f).convert("RGBA") for f in fs]
+          ims = [i.resize((max(1, int(i.width * h / i.height)), h)) for i in ims]
+          W = sum(i.width for i in ims) + 6 * (len(ims) + 1) if ims else 10
+          sheet = Image.new("RGB", (min(W, 4000), h + 12), (230, 230, 235))
+          x = 6
+          for i in ims:
+              if x + i.width > 4000: break
+              sheet.paste(i, (x, 6), i); x += i.width + 6
+          sheet.save(f"world_sheet.jpg", quality=85)
+          PY
+          rm -f output/video.mp4.tmp
+          zip -qr "world_${RUN}.zip" output
+          mv world_sheet.jpg "world_${RUN}_sheet.jpg"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "world_${RUN}.zip" "world_${RUN}_sheet.jpg" --clobber
