@@ -1,15 +1,14 @@
-# Support tasks for the diorama skill, run on GitHub's runners (open network, real Chromium).
+# Support tasks for the ricksmatch skill, run on GitHub's runners (open network, real Chromium).
 # Results are published as assets of the PRE-release "support-out" (never "latest", so render.yml's
 # `gh release download` is not affected). Dispatch with ref = the project branch.
 name: support
 on:
   workflow_dispatch:
     inputs:
-      task:        { description: "stills | sfx | timing", required: true }
+      task:        { description: "stills | timing", required: true }
       frames:      { description: "stills: frames or ranges, e.g. 100,400,900", default: "100,400,900" }
       overlap:     { description: "stills: also run the #overlap lint (true/false)", default: "true" }
       allow_example_cast: { description: "stills: kit tests only (true/false)", default: "false" }
-      sfx:         { description: "sfx: JSON [{\"category\":\"whoosh\",\"per\":2,\"queries\":[\"whoosh\"]}]", default: "[]" }
       voice:       { description: "timing: voice file path in the repo (espeak = self-test with a synthetic voice)", default: "voice.mp3" }
       script:      { description: "timing: script text path in the repo", default: "work/script.txt" }
       lang:        { description: "timing: id | en | auto", default: "id" }
@@ -57,35 +56,6 @@ jobs:
           cp sheet.jpg "stills_${RUN}_sheet.jpg"; cp fill_report.txt "stills_${RUN}_fill.txt"; cp overlap.txt "stills_${RUN}_overlap.txt"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
           gh release upload "$TAG" "stills_${RUN}.zip" "stills_${RUN}_sheet.jpg" "stills_${RUN}_fill.txt" "stills_${RUN}_overlap.txt" --clobber
-  sfx:
-    if: inputs.task == 'sfx'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - name: Fetch from Freesound (CC0 / CC BY only)
-        env:
-          SFX_JSON: ${{ inputs.sfx }}
-        run: |
-          python3 -c "import requests" 2>/dev/null || sudo apt-get install -y -qq python3-requests
-          mkdir -p audio/library
-          python3 - <<'PY'
-          import json, os, subprocess
-          jobs = json.loads(os.environ["SFX_JSON"])
-          if isinstance(jobs, dict): jobs = [jobs]
-          env = {**os.environ, "SFX_LIB": os.path.abspath("audio/library")}
-          for j in jobs:
-              r = subprocess.run(["python3", "audio/fetch_freesound.py", j["category"], str(j.get("per", 2)), *j["queries"]], env=env)
-              print("exit", r.returncode, j["category"])
-          PY
-          ls -R audio/library | head -80
-          test -f audio/library/manifest.jsonl || { echo "::error::nothing fetched (Freesound blocked or no hits)"; exit 1; }
-      - name: Publish
-        run: |
-          set -e
-          (cd audio && zip -qr "../sfx_${RUN}.zip" library)
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
-          gh release upload "$TAG" "sfx_${RUN}.zip" --clobber
   timing:
     if: inputs.task == 'timing'
     runs-on: ubuntu-24.04
