@@ -1,0 +1,13 @@
+{
+ "name": "diorama-world",
+ "version": "0.1.0",
+ "type": "module",
+ "license": "CC0-1.0",
+ "scripts": {
+  "render": "node render.mjs scenes/example.json"
+ },
+ "dependencies": {
+  "playwright": "1.63.0",
+  "three": "0.170.0"
+ }
+}
