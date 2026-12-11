@@ -1,0 +1,219 @@
+[
+ {
+  "t": 0.0,
+  "file": "amb2/184870_bird_chirps5_wav_by_keweldog.mp3",
+  "level": -28,
+  "kind": "bed",
+  "dur": 6.1
+ },
+ {
+  "t": 0.4,
+  "file": "chop/421929_chopping_wood_02_by_micahlg.mp3",
+  "level": -9,
+  "pan": -0.1,
+  "kind": "event",
+  "dur": 0.6
+ },
+ {
+  "t": 1.1,
+  "file": "chop/421929_chopping_wood_02_by_micahlg.mp3",
+  "level": -9,
+  "pan": -0.1,
+  "kind": "event",
+  "dur": 0.6
+ },
+ {
+  "t": 1.8,
+  "file": "chop/421929_chopping_wood_02_by_micahlg.mp3",
+  "level": -9,
+  "pan": -0.1,
+  "kind": "event",
+  "dur": 0.6
+ },
+ {
+  "t": 2.5,
+  "file": "chop/421929_chopping_wood_02_by_micahlg.mp3",
+  "level": -9,
+  "pan": -0.1,
+  "kind": "event",
+  "dur": 0.6
+ },
+ {
+  "t": 3.4,
+  "file": "breath/271245_gasp_male_by_bertiehs.mp3",
+  "level": -13,
+  "pan": -0.2,
+  "kind": "event",
+  "dur": 0.8
+ },
+ {
+  "t": 5.2,
+  "file": "chop/421929_chopping_wood_02_by_micahlg.mp3",
+  "level": -12,
+  "pan": -0.1,
+  "kind": "event",
+  "dur": 0.6
+ },
+ {
+  "t": 6.0,
+  "file": "amb2/184870_bird_chirps5_wav_by_keweldog.mp3",
+  "level": -29,
+  "kind": "bed",
+  "dur": 4.3
+ },
+ {
+  "t": 10.2,
+  "file": "fire/40699_campfire_wav_by_spandau.mp3",
+  "level": -26,
+  "kind": "bed",
+  "dur": 19.6
+ },
+ {
+  "t": 13.9,
+  "file": "fire/563765_fire_auto_car_on_fire_by_florianreichelt.mp3",
+  "level": -31,
+  "kind": "bed",
+  "dur": 15.8
+ },
+ {
+  "t": 11.0,
+  "file": "fire/563765_fire_auto_car_on_fire_by_florianreichelt.mp3",
+  "level": -17,
+  "pan": 0.2,
+  "kind": "event",
+  "dur": 1.8
+ },
+ {
+  "t": 17.95,
+  "file": "breath/271245_gasp_male_by_bertiehs.mp3",
+  "level": -11,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 0.8
+ },
+ {
+  "t": 26.7,
+  "file": "scrape/417537_scratching_with_fingernails_by_danthaiwa.mp3",
+  "level": -12,
+  "pan": 0.1,
+  "kind": "event",
+  "dur": 0.9
+ },
+ {
+  "t": 27.7,
+  "file": "scrape/417537_scratching_with_fingernails_by_danthaiwa.mp3",
+  "level": -13,
+  "pan": 0.1,
+  "kind": "event",
+  "dur": 0.8
+ },
+ {
+  "t": 28.3,
+  "file": "boom/177242_cinematic_impact_by_deleted_user_3277771.mp3",
+  "level": -15,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 1.6
+ },
+ {
+  "t": 29.45,
+  "file": "whoosh/701104_whoosh_stereo_light_transition_by_xkeril.mp3",
+  "level": -19,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 1.5
+ },
+ {
+  "t": 29.9,
+  "file": "sting/211624_magic_wand_glitter_by_qubodup.mp3",
+  "level": -17,
+  "pan": 0.2,
+  "kind": "event",
+  "dur": 2.2
+ },
+ {
+  "t": 33.2,
+  "file": "bug/380769_bs_swarm_of_roaches_wav_by_szczur_banshe.mp3",
+  "level": -25,
+  "kind": "bed",
+  "dur": 3.4
+ },
+ {
+  "t": 36.5,
+  "file": "whoosh/701104_whoosh_stereo_light_transition_by_xkeril.mp3",
+  "level": -20,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 1.5
+ },
+ {
+  "t": 39.3,
+  "file": "rain2/237729_rain_calm_trim.mp3",
+  "level": -23,
+  "kind": "bed",
+  "dur": 3.1
+ },
+ {
+  "t": 42.4,
+  "file": "glass/416288_empty_beer_bottles_clinking_clanking_wav.mp3",
+  "level": -11,
+  "pan": -0.3,
+  "kind": "event",
+  "dur": 0.8
+ },
+ {
+  "t": 42.95,
+  "file": "whoosh/701104_whoosh_stereo_light_transition_by_xkeril.mp3",
+  "level": -20,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 1.2
+ },
+ {
+  "t": 47.0,
+  "file": "stake/54850_rubber_metal_wood_impact_collision_bang_.mp3",
+  "level": -8,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 0.9
+ },
+ {
+  "t": 47.85,
+  "file": "stake/54850_rubber_metal_wood_impact_collision_bang_.mp3",
+  "level": -8,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 0.9
+ },
+ {
+  "t": 48.7,
+  "file": "stake/54850_rubber_metal_wood_impact_collision_bang_.mp3",
+  "level": -7,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 0.9
+ },
+ {
+  "t": 49.2,
+  "file": "amb2/184870_bird_chirps5_wav_by_keweldog.mp3",
+  "level": -29,
+  "kind": "bed",
+  "dur": 3.7
+ },
+ {
+  "t": 50.3,
+  "file": "goat/171149_sheep_3_mp3_by_esperar.mp3",
+  "level": -16,
+  "pan": 0.4,
+  "kind": "event",
+  "dur": 0.8
+ },
+ {
+  "t": 51.5,
+  "file": "sting/399294_synth_sparkle_by_komit_wav.mp3",
+  "level": -16,
+  "pan": 0.0,
+  "kind": "event",
+  "dur": 1.8
+ }
+]

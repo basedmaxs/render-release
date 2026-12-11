@@ -1,0 +1,138 @@
+{
+ "duration": 52.152,
+ "frames30": 1565,
+ "lang": "id",
+ "source": "whisper (hand-cleaned: 3 hallucinated lead words dropped, 3 spellings fixed)",
+ "segments": [
+  [
+   0.281833,
+   6.32983
+  ],
+  [
+   6.6515,
+   8.69154
+  ],
+  [
+   8.96312,
+   13.9934
+  ],
+  [
+   14.3847,
+   18.2338
+  ],
+  [
+   18.5422,
+   20.1062
+  ],
+  [
+   20.3342,
+   23.208
+  ],
+  [
+   23.6345,
+   25.6298
+  ],
+  [
+   25.8718,
+   29.0096
+  ],
+  [
+   29.3476,
+   29.9004
+  ],
+  [
+   30.0521,
+   33.6626
+  ],
+  [
+   33.8695,
+   34.953
+  ],
+  [
+   35.0883,
+   36.7362
+  ],
+  [
+   37.057,
+   42.4467
+  ],
+  [
+   42.7734,
+   44.9848
+  ],
+  [
+   45.1227,
+   46.371
+  ],
+  [
+   46.6644,
+   50.5432
+  ],
+  [
+   50.7423,
+   51.7482
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Seharian penuh Bagas membelah puluhan batang kayu kuat sampai telapak tangannya melepuh demi membuat pagar kandang kambing.",
+   "s": 0.0,
+   "e": 6.26
+  },
+  {
+   "text": "Namun sore itu dadanya langsung sesak saat melihat pamannya justru memasukkan semua ujung kayu yang masih baru ke dalam bara api.",
+   "s": 6.4,
+   "e": 14.22
+  },
+  {
+   "text": "Asap mengepul pekat hingga pangkal kayu berubah hitam hangus seperti arang.",
+   "s": 14.24,
+   "e": 18.22
+  },
+  {
+   "text": "Bagas hampir berteriak marah,",
+   "s": 18.4,
+   "e": 20.14
+  },
+  {
+   "text": "merasa keringatnya seharian sengaja dirusak tanpa alasan.",
+   "s": 20.26,
+   "e": 23.04
+  },
+  {
+   "text": "Sang paman tidak membalas omelannya,",
+   "s": 23.52,
+   "e": 25.4
+  },
+  {
+   "text": "melainkan hanya mengikis sedikit lapisan hitam itu dengan kuku.",
+   "s": 25.88,
+   "e": 28.84
+  },
+  {
+   "text": "Ternyata,",
+   "s": 28.84,
+   "e": 29.78
+  },
+  {
+   "text": "bagian yang hangus tersebut sudah kehilangan hampir seluruh serat selulosa yang menjadi makanan utama rayap dan jamur tanah.",
+   "s": 30.02,
+   "e": 36.78
+  },
+  {
+   "text": "Lapisan karbon murni itu juga menutup pori-pori kayu sehingga air hujan tidak mudah meresap ke dalam.",
+   "s": 36.98,
+   "e": 42.28
+  },
+  {
+   "text": "Tanpa mengeluarkan sepeser pun uang untuk cairan antirayap beracun,",
+   "s": 42.6,
+   "e": 46.3
+  },
+  {
+   "text": "tiang kayu yang dibakar ujungnya mampu berdiri kokoh di dalam tanah basah hingga dua puluh tahun.",
+   "s": 46.64,
+   "e": 51.58
+  }
+ ]
+}

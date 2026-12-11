@@ -1,0 +1,72 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 271,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "act(null|'hold', 36, {face: thing, glance})",
+   "phrase": 2
+  },
+  {
+   "f": 424,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 574,
+   "tag": "CHEER / LAUGH",
+   "word": "berteriak",
+   "beat": "act('handsUp'|'clap', 36, {hops:2, expr:'laugh'})",
+   "phrase": 4
+  },
+  {
+   "f": 605,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 703,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 773,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 862,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 898,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 1106,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 1275,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 1459,
+   "tag": "SIT / RISE / FALL",
+   "word": "berdiri",
+   "beat": "sit(seat) / rise()",
+   "phrase": 12
+  }
+ ]
+}

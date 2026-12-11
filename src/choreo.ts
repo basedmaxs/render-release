@@ -1,0 +1,83 @@
+// CHOREOGRAPHY: what Bagas and Paman DO, shot by shot (SHOT-LOCAL frames). Anchors match build.ts:
+// chopping block (-2.4, 3.0), fire pit (2.0, 2.4), post tip in the fire (2.5, 2.9), crate with the bottle (-1.0, 5.0), pen front z = -4.
+import { actor, Track, XZ } from "./action";
+const BLK: XZ = [-2.4, 3.0], FIRE: XZ = [2.0, 2.4], TIP: XZ = [1.7, 2.4], BOTTLE: XZ = [-5.2, 5.2], POST: XZ = [0.0, -4.0];
+const BAG0: XZ = [-1.2, 3.4], PAM_AT: XZ = [3.3, 3.6];
+const S: Record<string, Track[]> = {};
+// 1 day: Bagas swings the maul at the block (anticipation, peak, follow-through)
+S.s1 = [actor("bagas", BAG0, { face: BLK, expr: "stern" })
+  .act(null, 25, { hammer: true, face: BLK, expr: "squint", rate: 1.5 }).act(null, 25, { hammer: true, face: BLK, expr: "stern", rate: 1.7 }).act(null, 25, { hammer: true, face: BLK, expr: "squint", rate: 1.6 }).walk([-1.5, 3.7], { speed: 0.9, expr: "nervous" })];
+// 2 insert: the sore palm; he opens the hand, shakes it, grips the maul again
+S.s2 = [actor("bagas", [-1.5, 3.7], { face: BLK, expr: "nervous" })
+  .act("reach", 32, { face: BLK, expr: "nervous", shape: "outback" }).act("shrug", 32, { face: BLK, expr: "stern", rate: 1.6 }).act("point", 31, { face: BLK, item: "tool", expr: "squint", shape: "jab", rate: 1.8 })];
+// 3 golden: the uncle walks to the fire with the posts; Bagas freezes, chest tight, then stares at him
+S.s3 = [
+  actor("bagas", [-1.5, 3.7], { face: BLK, expr: "stern" })
+    .act(null, 26, { hammer: true, face: BLK, expr: "stern", rate: 1.6 }).act("handsUp", 40, { face: PAM_AT, expr: "shock", hops: 1, rate: 2.2 }).act("point", 58, { face: PAM_AT, expr: "shock", shape: "jab", rate: 1.2 }),
+  actor("paman", [-0.4, 4.6], { dir: [1, 0], expr: "deadpan" })
+    .walk(PAM_AT, { carry: "broom", speed: 1.35, expr: "deadpan", via: [[1.2, 4.2]] }).act("lean", 20, { face: FIRE, expr: "deadpan" }),
+];
+// 4 action: the uncle pushes the post tips into the embers; Bagas walks closer, hands up
+S.s4 = [
+  actor("paman", PAM_AT, { face: FIRE, expr: "deadpan" })
+    .act("swing", 37, { item: "tool", face: FIRE, expr: "deadpan", rate: 1.8 }).act("swing", 37, { item: "broom", face: FIRE, expr: "deadpan", rate: 1.6 }).act("swing", 37, { item: "tool", face: FIRE, expr: "deadpan", rate: 1.8 }),
+  actor("bagas", [-0.6, 3.9], { face: FIRE, expr: "shock" })
+    .walk([0.7, 4.0], { speed: 0.95, expr: "shock" }).act("handsUp", 45, { face: FIRE, expr: "shock", rate: 2.0 }),
+];
+// 5 smoke: the uncle stokes, Bagas coughs and waves the smoke away
+S.s5 = [
+  actor("paman", PAM_AT, { face: FIRE, expr: "deadpan" })
+    .act("swing", 42, { item: "broom", face: FIRE, expr: "deadpan", rate: 1.5 }).act("reach", 41, { item: "tool", face: FIRE, expr: "deadpan", shape: "outback" }).act("swing", 42, { item: "broom", face: FIRE, expr: "deadpan", rate: 1.5 }),
+  actor("bagas", [0.9, 4.0], { face: FIRE, expr: "shock" })
+    .act(null, 40, { wave: true, face: FIRE, expr: "squint", rate: 3.0 }).act("handsUp", 42, { face: FIRE, expr: "shock", hops: 1, rate: 2.2 }).act("point", 43, { face: TIP, expr: "squint", shape: "jab", rate: 1.8 }),
+];
+// 6 reaction close-up: Bagas almost shouts
+S.s6 = [actor("bagas", [-1.7, 3.8], { face: "cam", expr: "squint" }).act("point", 28, { item: "tool", face: "cam", expr: "squint", shape: "jab", rate: 2.6 }).act("handsUp", 28, { face: "cam", expr: "shock", rate: 3.0 })];
+// 7 wide: Bagas storms over and jabs at the posts; the uncle keeps working
+S.s7 = [
+  actor("bagas", [-1.4, 3.6], { face: PAM_AT, expr: "squint" })
+    .walk([1.2, 3.9], { speed: 1.7, expr: "squint" }).act("point", 49, { face: TIP, expr: "squint", shape: "jab", rate: 2.2 }),
+  actor("paman", PAM_AT, { face: FIRE, expr: "deadpan" })
+    .act("swing", 33, { item: "broom", face: FIRE, expr: "deadpan", rate: 1.4 }).act("reach", 33, { item: "tool", face: FIRE, expr: "deadpan", shape: "outback" }).act("swing", 32, { item: "broom", face: FIRE, expr: "deadpan", rate: 1.4 }),
+];
+// 8 insert: the uncle does not answer: arms crossed, a slow look, a hand to the chin
+S.s8 = [
+  actor("paman", PAM_AT, { face: [1.5, 3.9], expr: "deadpan" })
+    .act("shrug", 22, { face: [1.5, 3.9], expr: "deadpan", rate: 1.6 }).act("toFace", 24, { face: [1.5, 3.9], expr: "deadpan", rate: 1.4, shape: "pulse" }).act("point", 24, { face: TIP, expr: "deadpan", shape: "jab", rate: 1.6 }),
+  actor("bagas", [1.6, 4.0], { face: PAM_AT, expr: "squint" }).act("handsUp", 70, { face: PAM_AT, expr: "squint", rate: 2.4 }),
+];
+// 9 action: the uncle scrapes the black layer with his nail; Bagas leans in
+S.s9 = [
+  actor("paman", [3.1, 3.5], { face: TIP, expr: "deadpan" })
+    .act("reach", 30, { face: TIP, expr: "deadpan", shape: "outback" }).act("swing", 59, { face: TIP, expr: "deadpan", rate: 3.2 }),
+  actor("bagas", [1.4, 4.1], { face: TIP, expr: "nervous" })
+    .act("shrug", 45, { face: TIP, expr: "nervous", rate: 1.2 }).act("reach", 44, { face: TIP, expr: "shock", shape: "outback" }),
+];
+// 10 "Ternyata,": both lean toward the scraped post
+S.s10 = [
+  actor("bagas", [1.4, 4.1], { face: TIP, expr: "shock" }).act("point", 36, { face: TIP, expr: "shock", shape: "jab", rate: 2.0 }),
+  actor("paman", [3.1, 3.5], { face: TIP, expr: "deadpan" }).act("point", 36, { face: TIP, expr: "smug", shape: "jab", rate: 1.6 }),
+];
+// 11-14: the mechanism lab, no people
+for (const k of [11, 12, 13, 14]) S["s" + k] = [];
+// 15 insert: the poison bottle is waved off; no money spent
+S.s15 = [
+  actor("paman", [-4.3, 3.9], { face: BOTTLE, expr: "deadpan" })
+    .act("point", 40, { face: BOTTLE, expr: "smug", shape: "jab", rate: 1.5 }).act("shrug", 40, { face: BOTTLE, expr: "smug", rate: 1.3 }).act("cross", 20, { face: BOTTLE, expr: "smug" }).act("point", 21, { face: BOTTLE, expr: "smug", shape: "jab", rate: 1.6 }),
+  actor("bagas", [-6.1, 3.9], { face: BOTTLE, expr: "nervous" })
+    .act("reach", 40, { face: BOTTLE, expr: "nervous", shape: "outback" }).act("shrug", 40, { face: BOTTLE, expr: "relief", rate: 1.2 }).act("handsUp", 41, { face: BOTTLE, expr: "grin", rate: 1.8 }),
+];
+// 16 payoff: Bagas holds the post, the uncle drives it into the wet ground with the maul
+S.s16 = [
+  actor("bagas", [0.6, -3.4], { face: POST, expr: "grin" }).act("reach", 91, { item: "tool", face: POST, expr: "grin", shape: "ping", rate: 1.8, lo: 0.4, hi: 1 }),
+  actor("paman", [-0.6, -3.4], { face: POST, expr: "deadpan" })
+    .act(null, 30, { hammer: true, face: POST, expr: "deadpan", rate: 1.6 }).act(null, 30, { hammer: true, face: POST, expr: "deadpan", rate: 1.8 }).act(null, 31, { hammer: true, face: POST, expr: "smile_closed", rate: 1.6 }),
+];
+// 17 wide: the fence stands, they step back and look at it
+S.s17 = [
+  actor("bagas", [0.6, -2.6], { face: [0, -6], expr: "grin" }).act("handsUp", 53, { face: [0, -6], expr: "laugh", hops: 2, hopH: 0.1, rate: 2.4 }).act("clap", 53, { face: [0, -6], expr: "laugh" }),
+  actor("paman", [1.8, -2.4], { face: [0, -6], expr: "smile_closed" }).act("point", 30, { face: [0, -6], expr: "smile_closed", shape: "jab", rate: 1.2 }).act("shrug", 38, { face: [0, -6], expr: "smile", rate: 1.3 }).act("point", 38, { face: [0, -6], expr: "smile_closed", shape: "jab", rate: 1.2 }),
+];
+export const SCENES: Record<string, Track[]> = S;
+export const sceneOfShot = (s: { id: number }) => `s${s.id}`;
+export const ROLES = ["bagas", "paman"] as const;

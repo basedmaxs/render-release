@@ -1,0 +1,257 @@
+{
+ "fps": 30,
+ "total": 1586,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 87,
+   "seconds": 2.9,
+   "size": "MS",
+   "text": "Seharian penuh Bagas membelah puluhan batang kayu kuat sampai"
+  },
+  {
+   "id": 2,
+   "a": 87,
+   "b": 182,
+   "seconds": 3.17,
+   "size": "MS",
+   "text": "telapak tangannya melepuh demi membuat pagar kandang kambing."
+  },
+  {
+   "id": 3,
+   "a": 182,
+   "b": 306,
+   "seconds": 4.13,
+   "size": "INSERT",
+   "text": "Namun sore itu dadanya langsung sesak saat melihat pamannya justru"
+  },
+  {
+   "id": 4,
+   "a": 306,
+   "b": 417,
+   "seconds": 3.7,
+   "size": "WS",
+   "text": "memasukkan semua ujung kayu yang masih baru ke dalam bara api."
+  },
+  {
+   "id": 5,
+   "a": 417,
+   "b": 542,
+   "seconds": 4.17,
+   "size": "MS",
+   "text": "Asap mengepul pekat hingga pangkal kayu berubah hitam hangus seperti arang."
+  },
+  {
+   "id": 6,
+   "a": 542,
+   "b": 598,
+   "seconds": 1.87,
+   "size": "MCU",
+   "text": "Bagas hampir berteriak marah,"
+  },
+  {
+   "id": 7,
+   "a": 598,
+   "b": 696,
+   "seconds": 3.27,
+   "size": "WS",
+   "text": "merasa keringatnya seharian sengaja dirusak tanpa alasan."
+  },
+  {
+   "id": 8,
+   "a": 696,
+   "b": 766,
+   "seconds": 2.33,
+   "size": "INSERT",
+   "text": "Sang paman tidak membalas omelannya,"
+  },
+  {
+   "id": 9,
+   "a": 766,
+   "b": 855,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "melainkan hanya mengikis sedikit lapisan hitam itu dengan kuku."
+  },
+  {
+   "id": 10,
+   "a": 855,
+   "b": 891,
+   "seconds": 1.2,
+   "size": "EWS",
+   "text": "Ternyata,"
+  },
+  {
+   "id": 11,
+   "a": 891,
+   "b": 996,
+   "seconds": 3.5,
+   "size": "WS",
+   "text": "bagian yang hangus tersebut sudah kehilangan hampir seluruh serat selulosa"
+  },
+  {
+   "id": 12,
+   "a": 996,
+   "b": 1099,
+   "seconds": 3.43,
+   "size": "MS",
+   "text": "yang menjadi makanan utama rayap dan jamur tanah."
+  },
+  {
+   "id": 13,
+   "a": 1099,
+   "b": 1179,
+   "seconds": 2.67,
+   "size": "INSERT",
+   "text": "Lapisan karbon murni itu juga menutup pori-pori"
+  },
+  {
+   "id": 14,
+   "a": 1179,
+   "b": 1268,
+   "seconds": 2.97,
+   "size": "WS",
+   "text": "kayu sehingga air hujan tidak mudah meresap ke dalam."
+  },
+  {
+   "id": 15,
+   "a": 1268,
+   "b": 1389,
+   "seconds": 4.03,
+   "size": "MS",
+   "text": "Tanpa mengeluarkan sepeser pun uang untuk cairan antirayap beracun,"
+  },
+  {
+   "id": 16,
+   "a": 1389,
+   "b": 1480,
+   "seconds": 3.03,
+   "size": "MCU",
+   "text": "tiang kayu yang dibakar ujungnya mampu berdiri kokoh di"
+  },
+  {
+   "id": 17,
+   "a": 1480,
+   "b": 1586,
+   "seconds": 3.53,
+   "size": "WS",
+   "text": "dalam tanah basah hingga dua puluh tahun."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 87,
+   "kind": "move",
+   "whoosh_at": 84,
+   "whoosh_s": 2.8
+  },
+  {
+   "into": 3,
+   "at": 182,
+   "kind": "cut on action",
+   "whoosh_at": 179,
+   "whoosh_s": 5.967
+  },
+  {
+   "into": 4,
+   "at": 306,
+   "kind": "move",
+   "whoosh_at": 303,
+   "whoosh_s": 10.1
+  },
+  {
+   "into": 5,
+   "at": 417,
+   "kind": "move",
+   "whoosh_at": 414,
+   "whoosh_s": 13.8
+  },
+  {
+   "into": 6,
+   "at": 542,
+   "kind": "cut on action",
+   "whoosh_at": 539,
+   "whoosh_s": 17.967
+  },
+  {
+   "into": 7,
+   "at": 598,
+   "kind": "move",
+   "whoosh_at": 595,
+   "whoosh_s": 19.833
+  },
+  {
+   "into": 8,
+   "at": 696,
+   "kind": "cut on action",
+   "whoosh_at": 693,
+   "whoosh_s": 23.1
+  },
+  {
+   "into": 9,
+   "at": 766,
+   "kind": "move",
+   "whoosh_at": 763,
+   "whoosh_s": 25.433
+  },
+  {
+   "into": 10,
+   "at": 855,
+   "kind": "move",
+   "whoosh_at": 852,
+   "whoosh_s": 28.4
+  },
+  {
+   "into": 11,
+   "at": 891,
+   "kind": "cut on action",
+   "whoosh_at": 888,
+   "whoosh_s": 29.6
+  },
+  {
+   "into": 12,
+   "at": 996,
+   "kind": "move",
+   "whoosh_at": 993,
+   "whoosh_s": 33.1
+  },
+  {
+   "into": 13,
+   "at": 1099,
+   "kind": "cut on action",
+   "whoosh_at": 1096,
+   "whoosh_s": 36.533
+  },
+  {
+   "into": 14,
+   "at": 1179,
+   "kind": "move",
+   "whoosh_at": 1176,
+   "whoosh_s": 39.2
+  },
+  {
+   "into": 15,
+   "at": 1268,
+   "kind": "move",
+   "whoosh_at": 1265,
+   "whoosh_s": 42.167
+  },
+  {
+   "into": 16,
+   "at": 1389,
+   "kind": "cut on action",
+   "whoosh_at": 1386,
+   "whoosh_s": 46.2
+  },
+  {
+   "into": 17,
+   "at": 1480,
+   "kind": "move",
+   "whoosh_at": 1477,
+   "whoosh_s": 49.233
+  }
+ ]
+}
