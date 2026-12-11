@@ -1,0 +1,287 @@
+{
+ "fps": 30,
+ "total": 1681,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 81,
+   "seconds": 2.7,
+   "size": "MS",
+   "text": "Setiap angin lembah bertiup lewat tengah malam,"
+  },
+  {
+   "id": 2,
+   "a": 81,
+   "b": 187,
+   "seconds": 3.53,
+   "size": "MS",
+   "text": "suara rintihan panjang selalu terdengar menggema dari arah persawahan."
+  },
+  {
+   "id": 3,
+   "a": 187,
+   "b": 276,
+   "seconds": 2.97,
+   "size": "INSERT",
+   "text": "Rina yang baru pertama kali menginap di rumah pamannya"
+  },
+  {
+   "id": 4,
+   "a": 276,
+   "b": 343,
+   "seconds": 2.23,
+   "size": "WS",
+   "text": "langsung menarik selimut rapat-rapat,"
+  },
+  {
+   "id": 5,
+   "a": 343,
+   "b": 439,
+   "seconds": 3.2,
+   "size": "MS",
+   "text": "yakin ada sosok penunggu yang menangis di dekat sungai."
+  },
+  {
+   "id": 6,
+   "a": 439,
+   "b": 486,
+   "seconds": 1.57,
+   "size": "MCU",
+   "text": "Keesokan paginya,"
+  },
+  {
+   "id": 7,
+   "a": 486,
+   "b": 549,
+   "seconds": 2.1,
+   "size": "WS",
+   "text": "rasa penasaran mendorongnya berjalan mengikuti"
+  },
+  {
+   "id": 8,
+   "a": 549,
+   "b": 627,
+   "seconds": 2.6,
+   "size": "INSERT",
+   "text": "arah suara itu hingga ke ujung pematang."
+  },
+  {
+   "id": 9,
+   "a": 627,
+   "b": 680,
+   "seconds": 1.77,
+   "size": "MS",
+   "text": "Di sana tidak ada makhluk halus,"
+  },
+  {
+   "id": 10,
+   "a": 680,
+   "b": 814,
+   "seconds": 4.47,
+   "size": "EWS",
+   "text": "melainkan sebatang bambu tinggi yang dipahat dengan beberapa celah sempit memanjang"
+  },
+  {
+   "id": 11,
+   "a": 814,
+   "b": 865,
+   "seconds": 1.7,
+   "size": "WS",
+   "text": "lalu diikat tegak di puncak pohon."
+  },
+  {
+   "id": 12,
+   "a": 865,
+   "b": 946,
+   "seconds": 2.7,
+   "size": "MS",
+   "text": "Warga menyebutnya suling angin."
+  },
+  {
+   "id": 13,
+   "a": 946,
+   "b": 1027,
+   "seconds": 2.7,
+   "size": "INSERT",
+   "text": "Bagi petani tua yang terbiasa mendengar alam,"
+  },
+  {
+   "id": 14,
+   "a": 1027,
+   "b": 1129,
+   "seconds": 3.4,
+   "size": "WS",
+   "text": "alat sederhana itu adalah radar cuaca paling akurat."
+  },
+  {
+   "id": 15,
+   "a": 1129,
+   "b": 1199,
+   "seconds": 2.33,
+   "size": "MS",
+   "text": "Dari dalam kamar tanpa perlu keluar rumah,"
+  },
+  {
+   "id": 16,
+   "a": 1199,
+   "b": 1320,
+   "seconds": 4.03,
+   "size": "MCU",
+   "text": "mereka bisa membaca kecepatan angin lewat tinggi rendahnya nada."
+  },
+  {
+   "id": 17,
+   "a": 1320,
+   "b": 1422,
+   "seconds": 3.4,
+   "size": "WS",
+   "text": "Dengungan pelan berarti cuaca aman untuk menjemur gabah esok hari,"
+  },
+  {
+   "id": 18,
+   "a": 1422,
+   "b": 1519,
+   "seconds": 3.23,
+   "size": "INSERT",
+   "text": "tetapi begitu suaranya melengking tinggi seperti tangisan,"
+  },
+  {
+   "id": 19,
+   "a": 1519,
+   "b": 1681,
+   "seconds": 5.4,
+   "size": "MS",
+   "text": "seluruh desa segera mengikat atap kandang sebelum badai turun menjelang subuh."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 81,
+   "kind": "move",
+   "whoosh_at": 78,
+   "whoosh_s": 2.6
+  },
+  {
+   "into": 3,
+   "at": 187,
+   "kind": "cut on action",
+   "whoosh_at": 184,
+   "whoosh_s": 6.133
+  },
+  {
+   "into": 4,
+   "at": 276,
+   "kind": "move",
+   "whoosh_at": 273,
+   "whoosh_s": 9.1
+  },
+  {
+   "into": 5,
+   "at": 343,
+   "kind": "move",
+   "whoosh_at": 340,
+   "whoosh_s": 11.333
+  },
+  {
+   "into": 6,
+   "at": 439,
+   "kind": "cut on action",
+   "whoosh_at": 436,
+   "whoosh_s": 14.533
+  },
+  {
+   "into": 7,
+   "at": 486,
+   "kind": "move",
+   "whoosh_at": 483,
+   "whoosh_s": 16.1
+  },
+  {
+   "into": 8,
+   "at": 549,
+   "kind": "cut on action",
+   "whoosh_at": 546,
+   "whoosh_s": 18.2
+  },
+  {
+   "into": 9,
+   "at": 627,
+   "kind": "move",
+   "whoosh_at": 624,
+   "whoosh_s": 20.8
+  },
+  {
+   "into": 10,
+   "at": 680,
+   "kind": "move",
+   "whoosh_at": 677,
+   "whoosh_s": 22.567
+  },
+  {
+   "into": 11,
+   "at": 814,
+   "kind": "cut on action",
+   "whoosh_at": 811,
+   "whoosh_s": 27.033
+  },
+  {
+   "into": 12,
+   "at": 865,
+   "kind": "move",
+   "whoosh_at": 862,
+   "whoosh_s": 28.733
+  },
+  {
+   "into": 13,
+   "at": 946,
+   "kind": "cut on action",
+   "whoosh_at": 943,
+   "whoosh_s": 31.433
+  },
+  {
+   "into": 14,
+   "at": 1027,
+   "kind": "move",
+   "whoosh_at": 1024,
+   "whoosh_s": 34.133
+  },
+  {
+   "into": 15,
+   "at": 1129,
+   "kind": "move",
+   "whoosh_at": 1126,
+   "whoosh_s": 37.533
+  },
+  {
+   "into": 16,
+   "at": 1199,
+   "kind": "cut on action",
+   "whoosh_at": 1196,
+   "whoosh_s": 39.867
+  },
+  {
+   "into": 17,
+   "at": 1320,
+   "kind": "move",
+   "whoosh_at": 1317,
+   "whoosh_s": 43.9
+  },
+  {
+   "into": 18,
+   "at": 1422,
+   "kind": "cut on action",
+   "whoosh_at": 1419,
+   "whoosh_s": 47.3
+  },
+  {
+   "into": 19,
+   "at": 1519,
+   "kind": "move",
+   "whoosh_at": 1516,
+   "whoosh_s": 50.533
+  }
+ ]
+}

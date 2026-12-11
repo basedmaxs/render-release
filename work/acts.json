@@ -1,0 +1,103 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 88,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 292,
+   "tag": "CHEER / LAUGH",
+   "word": "menarik",
+   "beat": "act('handsUp'|'clap', 36, {hops:2, expr:'laugh'})",
+   "phrase": 3
+  },
+  {
+   "f": 350,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 446,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 496,
+   "tag": "THINK / SHRUG",
+   "word": "penasaran",
+   "beat": "act('toFace'|'shrug', 40)",
+   "phrase": 6
+  },
+  {
+   "f": 527,
+   "tag": "WALK",
+   "word": "berjalan",
+   "beat": "walk(to, {via?})",
+   "phrase": 6
+  },
+  {
+   "f": 634,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 687,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 872,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 953,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 1034,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 1174,
+   "tag": "WALK",
+   "word": "keluar",
+   "beat": "walk(to, {via?})",
+   "phrase": 12
+  },
+  {
+   "f": 1219,
+   "tag": "LOOK",
+   "word": "membaca",
+   "beat": "act(null|'hold', 36, {face: thing, glance})",
+   "phrase": 13
+  },
+  {
+   "f": 1327,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1429,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1614,
+   "tag": "WALK",
+   "word": "turun",
+   "beat": "walk(to, {via?})",
+   "phrase": 16
+  }
+ ]
+}

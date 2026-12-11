@@ -1,0 +1,175 @@
+[
+ {
+  "t": 0.0,
+  "file": "clips/crickets_forest.wav",
+  "kind": "bed",
+  "level": -26,
+  "dur": 14.8
+ },
+ {
+  "t": 14.5,
+  "file": "clips/village_day.wav",
+  "kind": "bed",
+  "level": -27,
+  "dur": 23.5
+ },
+ {
+  "t": 20.9,
+  "file": "clips/stream.wav",
+  "kind": "bed",
+  "level": -31,
+  "dur": 8.0
+ },
+ {
+  "t": 37.6,
+  "file": "clips/crickets_porch.wav",
+  "kind": "bed",
+  "level": -26,
+  "dur": 6.6
+ },
+ {
+  "t": 44.0,
+  "file": "clips/village_day.wav",
+  "kind": "bed",
+  "level": -28,
+  "dur": 3.6
+ },
+ {
+  "t": 47.3,
+  "file": "clips/wind_bed.wav",
+  "kind": "bed",
+  "level": -24,
+  "dur": 8.8
+ },
+ {
+  "t": 27.0,
+  "file": "clips/wind_bed.wav",
+  "kind": "bed",
+  "level": -30,
+  "dur": 7.4
+ },
+ {
+  "t": 0.05,
+  "file": "clips/moan_low.wav",
+  "level": -5,
+  "dur": 3.4,
+  "pan": -0.15
+ },
+ {
+  "t": 6.35,
+  "file": "foley/326460_creaking_floor_owi_wav_by_miekyj.mp3",
+  "level": -8,
+  "dur": 1.6,
+  "pan": -0.3
+ },
+ {
+  "t": 9.2,
+  "file": "clips/moan_b.wav",
+  "level": -5,
+  "dur": 3.6,
+  "pan": 0.15
+ },
+ {
+  "t": 10.2,
+  "file": "foley/320144_blanket_movement_6_by_owlstorm.mp3",
+  "level": -5,
+  "dur": 1.2,
+  "pan": -0.2
+ },
+ {
+  "t": 13.0,
+  "file": "clips/ghost.wav",
+  "level": -8,
+  "dur": 2.2
+ },
+ {
+  "t": 14.62,
+  "file": "foley/219499_door_creak_wav_by_jarredgibb.mp3",
+  "level": -6,
+  "dur": 1.0,
+  "pan": 0.1
+ },
+ {
+  "t": 14.8,
+  "file": "day/43382_rooster_chicken_calls_2_wav_by_agfx.mp3",
+  "level": -12,
+  "dur": 3.0,
+  "pan": 0.35
+ },
+ {
+  "t": 15.1,
+  "file": "clips/steps_a.wav",
+  "level": -7,
+  "dur": 1.4,
+  "pan": -0.1
+ },
+ {
+  "t": 16.2,
+  "file": "clips/steps_b.wav",
+  "level": -8,
+  "dur": 2.2,
+  "pan": 0.15
+ },
+ {
+  "t": 18.4,
+  "file": "clips/steps_c.wav",
+  "level": -9,
+  "dur": 2.5
+ },
+ {
+  "t": 23.2,
+  "file": "clips/hum_a.wav",
+  "level": -11,
+  "dur": 4.0
+ },
+ {
+  "t": 34.2,
+  "file": "clips/hum_b.wav",
+  "level": -9,
+  "dur": 3.4
+ },
+ {
+  "t": 38.0,
+  "file": "clips/hum_a.wav",
+  "level": -13,
+  "dur": 5.8
+ },
+ {
+  "t": 47.4,
+  "file": "clips/whistle.wav",
+  "level": -8,
+  "dur": 3.4
+ },
+ {
+  "t": 50.9,
+  "file": "foley/171149_sheep_3_mp3_by_esperar.mp3",
+  "level": -7,
+  "dur": 1.0,
+  "pan": -0.25
+ },
+ {
+  "t": 51.9,
+  "file": "clips/rope_creak.wav",
+  "level": -7,
+  "dur": 3.0
+ },
+ {
+  "t": 52.4,
+  "file": "foley/171151_sheep_2_mp3_by_esperar.mp3",
+  "level": -8,
+  "dur": 1.2,
+  "pan": 0.3
+ },
+ {
+  "t": 53.0,
+  "file": "foley/137711_rope_goes_tight_wav_by_dansotak.mp3",
+  "level": -6,
+  "dur": 1.6
+ },
+ {
+  "t": 54.45,
+  "file": "clips/gust.wav",
+  "level": -7,
+  "dur": 1.6
+ }
+]

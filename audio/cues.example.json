@@ -1,0 +1,6 @@
+[
+  {"t": 0.0, "sfx": "village morning ambience", "kind": "bed", "level": -29, "dur": 12.0},
+  {"t": 0.4, "sfx": "wooden bucket drop", "level": -8},
+  {"t": 3.1, "sfx": "crowd laugh", "level": -9, "pan": -0.3},
+  {"t": 6.8, "sfx": "soft whoosh", "level": -15}
+]

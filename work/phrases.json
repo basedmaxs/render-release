@@ -1,0 +1,170 @@
+{
+ "duration": 55.32,
+ "frames30": 1660,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.274042,
+   2.56162
+  ],
+  [
+   2.78254,
+   6.03479
+  ],
+  [
+   6.36025,
+   9.17696
+  ],
+  [
+   9.35617,
+   11.2051
+  ],
+  [
+   11.6298,
+   14.6062
+  ],
+  [
+   14.9202,
+   19.4515
+  ],
+  [
+   19.6474,
+   20.8156
+  ],
+  [
+   21.1907,
+   22.7104
+  ],
+  [
+   22.9175,
+   27.1447
+  ],
+  [
+   27.3775,
+   29.1615
+  ],
+  [
+   29.5897,
+   31.3117
+  ],
+  [
+   31.6927,
+   34.1292
+  ],
+  [
+   34.4393,
+   36.7503
+  ],
+  [
+   36.8839,
+   37.5332
+  ],
+  [
+   37.8381,
+   39.884
+  ],
+  [
+   40.0628,
+   43.331
+  ],
+  [
+   43.6722,
+   43.9953
+  ],
+  [
+   44.2548,
+   47.4554
+  ],
+  [
+   47.6585,
+   50.5038
+  ],
+  [
+   50.7985,
+   54.9006
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Setiap angin lembah bertiup lewat tengah malam,",
+   "s": 0.0,
+   "e": 2.76
+  },
+  {
+   "text": "suara rintihan panjang selalu terdengar menggema dari arah persawahan.",
+   "s": 3.02,
+   "e": 6.1
+  },
+  {
+   "text": "Rina yang baru pertama kali menginap di rumah pamannya langsung menarik selimut rapat-rapat,",
+   "s": 6.58,
+   "e": 11.6
+  },
+  {
+   "text": "yakin ada sosok penunggu yang menangis di dekat sungai.",
+   "s": 11.76,
+   "e": 14.82
+  },
+  {
+   "text": "Keesokan paginya,",
+   "s": 14.98,
+   "e": 16.12
+  },
+  {
+   "text": "rasa penasaran mendorongnya berjalan mengikuti arah suara itu hingga ke ujung pematang.",
+   "s": 16.52,
+   "e": 21.08
+  },
+  {
+   "text": "Di sana tidak ada makhluk halus,",
+   "s": 21.24,
+   "e": 22.82
+  },
+  {
+   "text": "melainkan sebatang bambu tinggi yang dipahat dengan beberapa celah sempit memanjang lalu diikat tegak di puncak pohon.",
+   "s": 23.0,
+   "e": 29.16
+  },
+  {
+   "text": "Warga menyebutnya suling angin.",
+   "s": 29.16,
+   "e": 31.56
+  },
+  {
+   "text": "Bagi petani tua yang terbiasa mendengar alam,",
+   "s": 31.86,
+   "e": 34.3
+  },
+  {
+   "text": "alat sederhana itu adalah radar cuaca paling akurat.",
+   "s": 34.56,
+   "e": 37.62
+  },
+  {
+   "text": "Dari dalam kamar tanpa perlu keluar rumah,",
+   "s": 37.96,
+   "e": 39.9
+  },
+  {
+   "text": "mereka bisa membaca kecepatan angin lewat tinggi rendahnya nada.",
+   "s": 40.3,
+   "e": 43.34
+  },
+  {
+   "text": "Dengungan pelan berarti cuaca aman untuk menjemur gabah esok hari,",
+   "s": 44.34,
+   "e": 47.44
+  },
+  {
+   "text": "tetapi begitu suaranya melengking tinggi seperti tangisan,",
+   "s": 47.74,
+   "e": 50.5
+  },
+  {
+   "text": "seluruh desa segera mengikat atap kandang sebelum badai turun menjelang subuh.",
+   "s": 50.96,
+   "e": 54.9
+  }
+ ]
+}
