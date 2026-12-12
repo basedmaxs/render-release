@@ -15,6 +15,10 @@ This work is based on "Motorcycle - Custom Bike "JAWA" (LOW-POLY)" (https://sket
 
 Perubahan yang dibuat pada model-model ini: tekstur diganti warna cat polos, material digabung, jumlah segitiga dikurangi, ukuran dan posisi disesuaikan, dan (untuk street props) dipecah menjadi benda terpisah. CC-BY mengizinkan perubahan selama dicantumkan.
 
+## CC0 (tanpa kredit)
+
+Semua isi `kit/assets/originals/cc0/` dan prop `props/prop_*` berlisensi CC0 (Poly Haven, ambientCG): tidak perlu kredit. Sumber tiap aset ada di `assets/originals/cc0/manifest.json`. Kredit sukarela tetap dihargai pembuatnya, tetapi tidak diwajibkan.
+
 ## Sumber dan lisensi belum dikonfirmasi
 
 Tidak ada berkas lisensi di dalam berkas-berkas ini, jadi sumber dan lisensinya belum bisa dipastikan. Mohon diisi pemiliknya:

@@ -3,7 +3,11 @@
   "private": true,
   "type": "module",
   "description": "Mengubah aset 3D mentah (FBX/GLB/GLTF) menjadi prop gaya diorama ricksmatch di kit/props",
-  "scripts": { "build": "node build_props.mjs" },
+  "scripts": {
+    "build": "node build_props.mjs",
+    "build:cc0": "node build_cc0_props.mjs",
+    "fetch:cc0": "python3 fetch_cc0.py"
+  },
   "dependencies": {
     "@gltf-transform/core": "^4.0.0",
     "@gltf-transform/extensions": "^4.0.0",
