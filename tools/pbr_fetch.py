@@ -12,6 +12,9 @@ import io, json, os, re, sys, zipfile, urllib.request
 import numpy as np
 from PIL import Image
 
+# Poly Haven (behind Cloudflare) answers 403 to urllib's default User-Agent, so name ourselves; urlretrieve uses this opener too.
+_op = urllib.request.build_opener(); _op.addheaders = [("User-Agent", "ricksmatch-pbr-fetch/1.0 (CC0 texture download)")]; urllib.request.install_opener(_op)
+
 KEYS = {
     "diff": r"(diff|diffuse|albedo|basecolor|base_color|color)(?!.*(nor|rough|ao))",
     "nor_gl": r"(nor_gl|normal_gl|normal(?!_dx))", "nor_dx": r"(nor_dx|normal_dx)",
@@ -65,8 +68,8 @@ def get(ids, out="tex_dl", res="1k"):
             try:
                 u = files[m][res].get("jpg") or files[m][res].get("png")
                 u = u["url"]; urllib.request.urlretrieve(u, os.path.join(tmp, f"{pid}_{m.lower()}" + os.path.splitext(u)[1]))
-            except Exception:
-                pass
+            except Exception as e:
+                print("skip", pid, m, "-", e)
         pack(tmp, pid, out, int(res.rstrip("k")) * 1024)
 
 if __name__ == "__main__":
