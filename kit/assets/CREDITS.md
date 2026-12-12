@@ -3,6 +3,12 @@
 Berkas asli ada di `kit/assets/originals/`. Versi yang sudah disesuaikan dengan gaya diorama ada di `kit/props/`.
 Video yang memakai prop bertanda **wajib kredit** harus menyertakan baris kreditnya (di deskripsi video atau berkas kredit yang dikirim bersama video).
 
+## Aturan lisensi
+
+- **Aset visual** (model 3D, tekstur, gambar): CC0 dan **CC BY boleh dipakai**. Prop CC BY wajib dikredit.
+- **Audio: tidak boleh ada audio pihak ketiga**, apa pun lisensinya (termasuk CC0 dan CC BY). Semua suara dan musik dibuat dari kode oleh skill.
+- Teks kredit tiap prop CC BY ada di `props/manifest.json` (kolom `credit`). Skill membuat daftarnya otomatis: `node credits.mjs .` menulis `credits.txt` (tempel ke deskripsi video) dan menambahkannya ke `qa_report.txt`. Aset CC BY lain (tekstur, gambar) ditulis satu baris per baris di `work/credits_extra.txt` di proyek.
+
 ## Wajib kredit (CC-BY-4.0)
 
 Teks kredit di bawah disalin dari berkas `license.txt` yang ada di dalam masing-masing zip.

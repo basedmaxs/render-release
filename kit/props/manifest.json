@@ -110,7 +110,8 @@
   "front": "+z",
   "source": "motorcycle_-_custom_bike_jawa_low-poly.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Motorcycle - Custom Bike \"JAWA\" (LOW-POLY)\" (https://sketchfab.com/3d-models/motorcycle-custom-bike-jawa-low-poly-13771fe558604aedae09b5157029e790) by kreems (https://sketchfab.com/kreems) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "set_fort_royale": {
   "file": "set_fort_royale.glb",
@@ -137,7 +138,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_crate": {
   "file": "street_crate.glb",
@@ -151,7 +153,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_carton": {
   "file": "street_carton.glb",
@@ -165,7 +168,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_trashbin": {
   "file": "street_trashbin.glb",
@@ -179,7 +183,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_bin": {
   "file": "street_bin.glb",
@@ -193,7 +198,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_roadblock_a": {
   "file": "street_roadblock_a.glb",
@@ -207,7 +213,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_roadblock_b": {
   "file": "street_roadblock_b.glb",
@@ -221,7 +228,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_barrier_a": {
   "file": "street_barrier_a.glb",
@@ -235,7 +243,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_barrier_b": {
   "file": "street_barrier_b.glb",
@@ -249,7 +258,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_bench": {
   "file": "street_bench.glb",
@@ -263,7 +273,8 @@
   "materials": 2,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_oiltank": {
   "file": "street_oiltank.glb",
@@ -277,7 +288,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_cart": {
   "file": "street_cart.glb",
@@ -291,7 +303,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "street_fence": {
   "file": "street_fence.glb",
@@ -305,7 +318,8 @@
   "materials": 1,
   "source": "street_props.zip",
   "license": "CC-BY-4.0",
-  "credit_required": true
+  "credit_required": true,
+  "credit": "This work is based on \"Street Props\" (https://sketchfab.com/3d-models/street-props-741e544242a9481fa54c1f7bca6e92b2) by syedraza (https://sketchfab.com/syedraza) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)"
  },
  "prop_ember": {
   "file": "prop_ember.glb",

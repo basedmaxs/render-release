@@ -36,7 +36,7 @@ Ukuran, jumlah segitiga, sumber, dan lisensi tiap prop ada di `props/manifest.js
 2. Di `world.ts`: `loadKit = () => loadProps(["car_police", "street_cone", ...])` (hanya nama yang disebut yang dimuat).
 3. Di `build.ts`: `putProp(root, props, "car_police", x, groundY(x, z) - 0.15, z, yaw, scale)`. Ikuti `docs/forma.md` langkah 4 dan 6, lalu periksa dengan still ukuran ponsel.
 4. Prop `prop_*` berlisensi CC0: tidak perlu kredit. Ukurannya ukuran asli (meter), jadi kecil di samping tokoh diorama; skalakan lewat parameter `scale` di `putProp`.
-5. Prop bertanda `credit_required` di manifest (`street_*`, `moto_jawa`) wajib dikredit: lihat `assets/CREDITS.md`.
+5. Prop bertanda `credit_required` di manifest (`street_*`, `moto_jawa`, CC BY) boleh dipakai, tetapi wajib dikredit: jalankan `node credits.mjs .` di proyek, tempel isi `credits.txt` ke deskripsi video. Audio pihak ketiga tidak boleh; lihat `assets/CREDITS.md`.
 
 Batasan: roda tidak berputar (satu mesh per bahan, bukan node roda terpisah), jadi mobil bergerak dengan memindahkan seluruh prop.
 Prop belum diperiksa lewat still di renderer ricksmatch; yang sudah diperiksa: bentuk, ukuran, arah depan, dan aturan gaya (`check.mjs`).
