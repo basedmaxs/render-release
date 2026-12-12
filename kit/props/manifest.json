@@ -1,0 +1,310 @@
+{
+ "car_police": {
+  "file": "car_police.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 2.19,
+   "h": 1.53,
+   "d": 4.6
+  },
+  "triangles": 3232,
+  "materials": 7,
+  "front": "+z",
+  "source": "Cop.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_sedan_blue": {
+  "file": "car_sedan_blue.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 1.97,
+   "h": 1.28,
+   "d": 4.6
+  },
+  "triangles": 2954,
+  "materials": 6,
+  "front": "+z",
+  "source": "NormalCar1.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_hatch_lightblue": {
+  "file": "car_hatch_lightblue.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 1.98,
+   "h": 1.38,
+   "d": 4
+  },
+  "triangles": 3124,
+  "materials": 7,
+  "front": "+z",
+  "source": "NormalCar2.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_suv_white": {
+  "file": "car_suv_white.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 2.41,
+   "h": 1.74,
+   "d": 4.8
+  },
+  "triangles": 3294,
+  "materials": 6,
+  "front": "+z",
+  "source": "SUV.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_sports_orange": {
+  "file": "car_sports_orange.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 2.05,
+   "h": 1.31,
+   "d": 4.5
+  },
+  "triangles": 3075,
+  "materials": 7,
+  "front": "+z",
+  "source": "SportsCar.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_sports_white": {
+  "file": "car_sports_white.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 2.14,
+   "h": 1.38,
+   "d": 4.5
+  },
+  "triangles": 3148,
+  "materials": 6,
+  "front": "+z",
+  "source": "SportsCar2.fbx",
+  "license": "belum dikonfirmasi"
+ },
+ "car_gt_sedan": {
+  "file": "car_gt_sedan.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 2.05,
+   "h": 1.43,
+   "d": 4.6
+  },
+  "triangles": 18786,
+  "materials": 12,
+  "front": "+z",
+  "source": "sedan.glb",
+  "license": "belum dikonfirmasi"
+ },
+ "moto_jawa": {
+  "file": "moto_jawa.glb",
+  "kind": "vehicle",
+  "size_m": {
+   "w": 0.76,
+   "h": 1.13,
+   "d": 2.1
+  },
+  "triangles": 12436,
+  "materials": 12,
+  "front": "+z",
+  "source": "motorcycle_-_custom_bike_jawa_low-poly.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "set_fort_royale": {
+  "file": "set_fort_royale.glb",
+  "kind": "set",
+  "size_m": {
+   "w": 13.49,
+   "h": 2.99,
+   "d": 13.92
+  },
+  "triangles": 18743,
+  "materials": 14,
+  "source": "fort_royale.glb",
+  "license": "belum dikonfirmasi"
+ },
+ "street_cone": {
+  "file": "street_cone.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.56,
+   "h": 0.57,
+   "d": 0.56
+  },
+  "triangles": 3960,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_crate": {
+  "file": "street_crate.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.62,
+   "h": 0.62,
+   "d": 0.62
+  },
+  "triangles": 108,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_carton": {
+  "file": "street_carton.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.73,
+   "h": 0.4,
+   "d": 0.73
+  },
+  "triangles": 64,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_trashbin": {
+  "file": "street_trashbin.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.43,
+   "h": 0.74,
+   "d": 0.53
+  },
+  "triangles": 1200,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_bin": {
+  "file": "street_bin.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.44,
+   "h": 0.66,
+   "d": 0.44
+  },
+  "triangles": 1582,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_roadblock_a": {
+  "file": "street_roadblock_a.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 1.36,
+   "h": 0.63,
+   "d": 0.44
+  },
+  "triangles": 300,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_roadblock_b": {
+  "file": "street_roadblock_b.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.89,
+   "h": 0.99,
+   "d": 0.31
+  },
+  "triangles": 300,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_barrier_a": {
+  "file": "street_barrier_a.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 1.24,
+   "h": 0.43,
+   "d": 1.13
+  },
+  "triangles": 280,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_barrier_b": {
+  "file": "street_barrier_b.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.68,
+   "h": 0.61,
+   "d": 0.64
+  },
+  "triangles": 160,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_bench": {
+  "file": "street_bench.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 1.54,
+   "h": 1.01,
+   "d": 0.93
+  },
+  "triangles": 5048,
+  "materials": 2,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_oiltank": {
+  "file": "street_oiltank.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.26,
+   "h": 0.67,
+   "d": 0.26
+  },
+  "triangles": 1078,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_cart": {
+  "file": "street_cart.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 0.82,
+   "h": 0.25,
+   "d": 0.2
+  },
+  "triangles": 8000,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ },
+ "street_fence": {
+  "file": "street_fence.glb",
+  "kind": "prop",
+  "size_m": {
+   "w": 1.96,
+   "h": 0.98,
+   "d": 0.1
+  },
+  "triangles": 1264,
+  "materials": 1,
+  "source": "street_props.zip",
+  "license": "CC-BY-4.0",
+  "credit_required": true
+ }
+}
