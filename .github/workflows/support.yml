@@ -25,8 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 22 }
       - name: Tools
         run: |
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip
@@ -81,7 +81,7 @@ jobs:
             espeak-ng -v id -s 140 -f "$SCRIPT" -w voice_test.wav
             VOICE=voice_test.wav
           fi
-          # timing.py swallows Whisper errors and falls back to syllable estimates: check Whisper really runs, fail loudly if not
+          # timing.py falls back to syllable estimates when Whisper fails (and now says why); this check shows the full traceback, and --require-whisper below makes timing.py itself fail instead of falling back
           WV="$VOICE" WL="$LANGV" WM="${MODEL:-small}" "$PY" - <<'PYC' 2>&1 | tee work/whisper_check.txt
           import os, sys, traceback
           try:
@@ -95,7 +95,7 @@ jobs:
           except Exception:
               traceback.print_exc(); print("WHISPER FAILED: timings would be syllable estimates only"); sys.exit(3)
           PYC
-          ARGS=(--out work --lang "$LANGV"); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
+          ARGS=(--out work --lang "$LANGV" --require-whisper); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
           "$PY" timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
           "$PY" shots.py --work work || echo "shots.py skipped"
       - name: Publish diagnostics (also on failure)

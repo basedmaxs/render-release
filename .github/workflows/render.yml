@@ -91,7 +91,10 @@ jobs:
         run: node build.mjs .
 
       - id: p
-        run: node ci/plan.mjs "${{ inputs.chunk }}" "${{ inputs.total }}"
+        env:
+          CHUNK: ${{ inputs.chunk }}
+          TOTAL: ${{ inputs.total }}
+        run: node ci/plan.mjs "$CHUNK" "$TOTAL"
 
       - name: Upload built project for render jobs
         uses: actions/upload-artifact@v7
