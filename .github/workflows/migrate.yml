@@ -1,0 +1,60 @@
+# ONE-TIME, run once by hand (Actions -> migrate -> Run workflow): moves the finished videos of the old flow
+# (support-out / final_<run>_<Title>.mp4) into the release "videos" as <short-title>.mp4. The newest render of a title wins.
+# Nothing is deleted unless delete_old = true; set it only after you have looked at the release "videos".
+# delete_old removes from support-out: the old final_* videos and qa sheets, and the old sfx_*.zip Freesound libraries (the kit now synthesizes every sound).
+name: migrate
+on:
+  workflow_dispatch:
+    inputs:
+      delete_old: { description: "after copying, delete the old final_* and sfx_* assets from support-out (true/false)", default: "false" }
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Copy old videos to the release "videos"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DELETE_OLD: ${{ inputs.delete_old }}
+        run: |
+          set -e
+          gh release view videos --repo "$REPO" >/dev/null 2>&1 || gh release create videos --repo "$REPO" --title "Final videos" --notes "Finished videos, one file per video." --prerelease --latest=false
+          mkdir -p old up
+          gh api "repos/$REPO/releases/tags/support-out" --paginate --jq '.assets[] | select(.name|test("^final_[0-9]+_.*\\.mp4$")) | "\(.id)\t\(.name)"' > old/list.tsv
+          python3 - <<'PY'
+          import re, unicodedata
+          best = {}
+          for line in open("old/list.tsv"):
+              aid, name = line.rstrip("\n").split("\t")
+              m = re.match(r"final_(\d+)_(.*)\.mp4$", name)
+              run, title = int(m.group(1)), m.group(2)
+              s = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode().lower()
+              slug = re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60] or "video"
+              if slug not in best or run > best[slug][0]:
+                  best[slug] = (run, aid, name)
+          with open("old/pick.tsv", "w") as f:
+              for slug, (run, aid, name) in sorted(best.items()):
+                  f.write(f"{slug}\t{aid}\t{name}\n")
+          print(len(best), "titles (newest render of each)")
+          PY
+          while IFS=$'\t' read -r SLUG AID NAME; do
+            echo "copy $NAME -> $SLUG.mp4"
+            gh api -H "Accept: application/octet-stream" "repos/$REPO/releases/assets/$AID" > "up/$SLUG.mp4"
+          done < old/pick.tsv
+          if ls up/*.mp4 >/dev/null 2>&1; then
+            gh release upload videos --repo "$REPO" up/*.mp4 --clobber
+            gh api "repos/$REPO/releases/tags/videos" --jq '.assets | sort_by(.created_at) | reverse | .[] | "- [\(.name)](https://github.com/'"$REPO"'/releases/download/videos/\(.name)) - \((.size/1000000*10|floor)/10) MB - \(.created_at[0:10])"' > body.md
+            { echo "Finished videos (newest first). Direct download links:"; echo; cat body.md; } > notes.md
+            gh release edit videos --repo "$REPO" --notes-file notes.md --prerelease --latest=false
+          fi
+          if [ "$DELETE_OLD" = "true" ]; then
+            # only after every picked video is really in "videos"
+            while IFS=$'\t' read -r SLUG AID NAME; do
+              gh api "repos/$REPO/releases/tags/videos" --jq '.assets[].name' | grep -qx "$SLUG.mp4" || { echo "$SLUG.mp4 is not in videos: nothing deleted"; exit 1; }
+            done < old/pick.tsv
+            gh api "repos/$REPO/releases/tags/support-out" --paginate --jq '.assets[] | select(.name|test("^(final_|sfx_)")) | .id' | while read -r ID; do
+              gh api -X DELETE "repos/$REPO/releases/assets/$ID" && echo "deleted asset $ID"
+            done
+          fi
