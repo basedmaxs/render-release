@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Narration -> ACTIONS: what everybody DOES on each word.
+
+Usage:  python3 acts.py [--work work/] [--fps 30] [--lead 3] [--density 1.2]
+Reads work/words.json + work/phrases.json (tools/timing.py), writes work/acts.md (read it) and work/acts.json.
+
+For every phrase it lists the ACTION verbs of the narration (walk, run, take, hand over, point, look, type, hammer, sweep, laugh, jump, ask ...) with
+the frame they must START (`--lead` frames before the word), the choreography beat that draws them (docs/staging.md section 6: `walk` / `run` /
+`act("point")` ... in engine/action.ts) and a camera ANGLE that suits the verb (engine/camera.ts: follow / profile / lead / over / two / low / high /
+close / pov / orbit / wide). The angle changes with the words: two neighbouring cues never share an angle.
+
+A phrase without any action verb is not allowed to be a still picture: the table gives an `INVENT` line (what the figure on screen can do while the
+sentence is spoken: react, move to the thing it talks about, hold and show it). The check at the end counts beats per second against `--density`
+(default one beat per 1.2 s of speech) and lists the phrases that fall short.
+"""
+import argparse, json, os, re, sys
+
+# verb stem -> (action tag, beat that draws it, angles that suit it in order of preference)
+ID = [
+    (r"^(ber)?lari|berlari|kabur|melarikan|bergegas|buru|mengejar|menyusul", "RUN", "run(to, {carry?})", ["follow", "slide", "profile"]),
+    (r"^(ber)?jalan|pergi|menuju|menghampiri|mendekat|datang|masuk|keluar|kembali|pulang|naik|turun|menyeberang|melangkah|menyusuri|berangkat", "WALK", "walk(to, {via?})", ["follow", "profile", "lead"]),
+    (r"^(meng)?ambil|memungut|menerima|membawa|bawa|mengangkat|menggendong|memanggul|menenteng|mengantar", "CARRY", "walk(to, {carry:'box'|'paper'|'bag'})", ["lock", "profile", "over"]),
+    (r"^(meny|mem)?beri|menyerahkan|memberikan|mengulurkan|menawarkan|menunjukkan|memperlihatkan|menyodorkan", "HAND OVER", "act('reach', 36, {item, face})", ["over", "two", "lock"]),
+    (r"^(menaruh|meletakkan|menyimpan|melempar|membuang|menjatuhkan|menendang)", "PUT / THROW", "act('reach'|'swing', 24, {item})", ["two", "lock", "low"]),
+    (r"^(me)?nunjuk|menunjuk|mengarahkan", "POINT", "act('point', 40, {face: target})", ["over", "pov", "two"]),
+    (r"^(me)?lihat|menatap|memandang|mengintip|menoleh|mencari|mengamati|memeriksa|mengecek|membaca|menonton", "LOOK", "act(null|'hold', 36, {face: thing, glance})", ["pov", "over", "close"]),
+    (r"^(meng)?ketik|menulis|mencatat|menggambar|mengisi|menghitung", "TYPE / WRITE", "act('type', 60, {shape:'cycle'})", ["lock", "close", "over"]),
+    (r"^(mem)?(ukul|alu)|memperbaiki|membetulkan|memasang|membongkar|memutar|mengencangkan|mengelas|mengebor", "HAMMER / FIX", "act(null, 60, {hammer:true})", ["lock", "low", "two"]),
+    (r"^(meny)?apu|membersihkan|mengepel|mengelap|mengaduk|menuang|memasak|mencuci|mengecat|menggosok|memotong|menggali|menanam|memeras", "SWING / WORK", "act('swing', 60, {item:'broom'?})", ["slide", "two", "high"]),
+    (r"^(ter)?tawa|tertawa|tersenyum|bersorak|berteriak|teriak|menjerit|bersenang|bergembira|menari|bernyanyi|bertepuk|memuji", "CHEER / LAUGH", "act('handsUp'|'clap', 36, {hops:2, expr:'laugh'})", ["low", "close", "wide"]),
+    (r"^(me)?lompat|loncat|melonjak|terlonjak|tersentak|kaget|terkejut|panik|gemetar|ketakutan|menghindar|bersembunyi", "JUMP / STARTLE", "act('handsUp', 24, {hops:1, expr:'shock'})", ["punch", "low", "high"]),
+    (r"^(ber)?bingung|ragu|mikir|berpikir|memikirkan|menimbang|bertanya-tanya|penasaran|menggaruk", "THINK / SHRUG", "act('toFace'|'shrug', 40)", ["punch", "over", "pov"]),
+    (r"^(ber)?(kata|bilang|tanya|jawab)|bertanya|menjawab|menjelaskan|berbicara|bicara|memanggil|memerintah|menyuruh|memarahi|mengeluh|menyapa|melapor|mengumumkan|memberitahu|berbisik|bercerita|ngomong", "SPEAK", "act('point'|'shrug'|null, 48, {talk:true, face: listener})", ["over", "two", "punch"]),
+    (r"^(duduk|berdiri|bangun|bangkit|jatuh|tersandung|terpeleset|tidur|berbaring|berlutut|membungkuk|bersandar)", "SIT / RISE / FALL", "sit(seat) / rise()", ["wide", "high", "two"]),
+    (r"^(meng)?(buka(?!n)|tutup|tekan|tarik|dorong|tendang|ketuk|mengetuk|memencet|menyalakan|mematikan|menyentuh|memegang|memeluk|menangkap|menahan|menggenggam|menggoyang|mengguncang)", "USE / TOUCH", "act('reach', 30, {item}) / walk to it", ["lock", "over", "two"]),
+]
+EN = [
+    (r"^(run|ran|runs|running|rush|rushed|flee|fled|race|raced|chase|chased|sprint)", "RUN", "run(to, {carry?})", ["follow", "profile", "lead"]),
+    (r"^(walk|walked|walks|walking|go|goes|went|going|come|came|comes|enter|entered|leave|left|arrive|arrived|head|headed|climb|climbed|step|stepped|cross|crossed|return|returned|march|marched)", "WALK", "walk(to, {via?})", ["follow", "slide", "profile"]),
+    (r"^(take|took|takes|grab|grabbed|carry|carried|carries|bring|brought|lift|lifted|pick|picked|haul|hauled|fetch|fetched|deliver|delivered)", "CARRY", "walk(to, {carry:'box'|'paper'|'bag'})", ["lock", "profile", "over"]),
+    (r"^(give|gave|gives|hand|handed|offer|offered|show|showed|shows|pass|passed|present|presented|offer)", "HAND OVER", "act('reach', 36, {item, face})", ["over", "two", "lock"]),
+    (r"^(put|puts|place|placed|drop|dropped|throw|threw|toss|tossed|kick|kicked|dump|dumped|set)", "PUT / THROW", "act('reach'|'swing', 24, {item})", ["two", "lock", "low"]),
+    (r"^(point|pointed|points|aim|aimed|gesture|gestured)", "POINT", "act('point', 40, {face: target})", ["over", "pov", "two"]),
+    (r"^(look|looked|looks|looking|stare|stared|watch|watched|peek|peeked|search|searched|spot|spotted|notice|noticed|check|checked|read|reads|inspect|inspected|glance|glanced)", "LOOK", "act(null|'hold', 36, {face: thing, glance})", ["pov", "over", "close"]),
+    (r"^(type|typed|typing|write|wrote|writes|writing|draw|drew|fill|filled|count|counted|sign|signed)", "TYPE / WRITE", "act('type', 60, {shape:'cycle'})", ["lock", "close", "over"]),
+    (r"^(hammer|hammered|fix|fixed|repair|repaired|build|built|bolt|bolted|weld|welded|tighten|tightened|drill|drilled|assemble|assembled)", "HAMMER / FIX", "act(null, 60, {hammer:true})", ["lock", "low", "two"]),
+    (r"^(sweep|swept|clean|cleaned|mop|mopped|wipe|wiped|stir|stirred|pour|poured|cook|cooked|wash|washed|paint|painted|cut|dig|dug|plant|planted|scrub|scrubbed)", "SWING / WORK", "act('swing', 60, {item:'broom'?})", ["slide", "two", "high"]),
+    (r"^(laugh|laughed|laughs|smile|smiled|cheer|cheered|shout|shouted|scream|screamed|yell|yelled|dance|danced|sing|sang|clap|clapped|celebrate|celebrated|giggle|giggled)", "CHEER / LAUGH", "act('handsUp'|'clap', 36, {hops:2, expr:'laugh'})", ["low", "close", "wide"]),
+    (r"^(jump|jumped|jumps|leap|leapt|startle|startled|gasp|gasped|panic|panicked|freeze|froze|flinch|flinched|duck|ducked|hide|hid|shake|shook|tremble|trembled)", "JUMP / STARTLE", "act('handsUp', 24, {hops:1, expr:'shock'})", ["punch", "low", "high"]),
+    (r"^(think|thought|wonder|wondered|doubt|doubted|hesitate|hesitated|shrug|shrugged|scratch|scratched|ponder|pondered|puzzle|puzzled|confus)", "THINK / SHRUG", "act('toFace'|'shrug', 40)", ["punch", "over", "pov"]),
+    (r"^(say|said|says|ask|asked|asks|answer|answered|tell|told|tells|explain|explained|call|called|order|ordered|complain|complained|announce|announced|whisper|whispered|report|reported|yell|greet|greeted|talk|talked)", "SPEAK", "act('point'|'shrug'|null, 48, {talk:true, face: listener})", ["over", "two", "punch"]),
+    (r"^(sit|sat|sits|stand|stood|stands|rise|rose|fall|fell|falls|trip|tripped|slip|slipped|sleep|slept|lie|lay|kneel|knelt|bend|bent|lean|leaned)", "SIT / RISE / FALL", "sit(seat) / rise()", ["wide", "high", "two"]),
+    (r"^(open|opened|opens|close|closed|press|pressed|pull|pulled|push|pushed|knock|knocked|switch|switched|touch|touched|hold|held|catch|caught|hug|hugged|grip|gripped|shake|turn|turned|flip|flipped)", "USE / TOUCH", "act('reach', 30, {item}) / walk to it", ["lock", "over", "two"]),
+]
+LEX = {"id": ID, "en": EN}
+ANGLE_NOTE = {
+    "follow": "behind and beside the mover, tracks it (coverage `follow`)", "profile": "square to the walk, the mover crosses the picture in side view (`profile`)",
+    "lead": "ahead of the mover, it walks toward the lens (`lead`)", "over": "over the shoulder of the actor toward the one it acts on (`over`)",
+    "two": "side-on two-shot that holds actor and target (`two`)", "low": "worm's eye, the figure towers (`low`)", "high": "high angle, the whole floor plan (`high`)",
+    "close": "chest-up close, arms and face (`close`)", "punch": "snap punch-in: medium -> close-up in 7 frames, fast-in / slow-out (`punch`; a cue AFTER a setup framing, or there is nothing to glide from)", "lock": "action tracking: glides onto the hands / the object in 10 frames, then cut to the reaction (`lock`; also a cue after a setup framing)", "slide": "parallax slide: the lens trucks past a foreground prop (`slide`)", "kinetic": "kinetic orbit: 30-60 deg around the subject while pushing in (`kinetic`)", "pov": "from behind the head: sees what the figure sees (`pov`)", "insert": "the object, hands as edges (`insert`)",
+    "orbit": "a slow orbit around the figure (`orbit`)", "wide": "wide room, pans with the figure (`wide`)",
+}
+STOP = {"id": {"yang", "dan", "itu", "ini", "di", "ke", "dari", "untuk", "dengan", "saya", "dia", "kami", "kita", "mereka", "akan", "sudah", "lagi", "juga", "pun", "bisa"}, "en": set()}
+
+
+def stem(w):
+    return re.sub(r"^[^\w]+|[^\w]+$", "", w.lower())
+
+
+def find_acts(words, lang):
+    out = []
+    for w in words:
+        t = stem(w["w"])
+        if not t or t in STOP.get(lang, ()): continue
+        for rx, tag, beat, angles in LEX.get(lang, EN):
+            if re.match(rx, t):
+                out.append({"word": w["w"], "s": w["s"], "tag": tag, "beat": beat, "angles": angles}); break
+    return out
+
+
+# three phases per verb (anticipation -> peak -> follow-through) and what the world does back (docs/staging.md section 6, "3 phases")
+PHASES = {
+    "RUN": ("lean forward, crouch, plant a foot", "sprint: arms pump, feet glued", "skid / hop at the end, bag or hair swings on", "dust rises, a door or paper flutters"),
+    "WALK": ("shift weight, turn the shoulders", "stride toward the goal", "stop with a small step back, arms settle", "door swings, floor creaks, light changes"),
+    "CARRY": ("bend, grip with both hands", "heave it up and go", "shift the load, shoulders drop", "box scrapes, dust, things on top wobble"),
+    "HAND OVER": ("pull the object back, eyes on the other face", "thrust it out at arm's length", "other hand grabs, the giver steps back", "paper bends, the object swings in the other's grip"),
+    "PUT / THROW": ("wind up, weight on the back foot", "release", "arm follows through, body turns after it", "object lands, bounces, slides, something falls over"),
+    "POINT": ("raise the arm, lean toward the target", "jab the finger out", "freeze one beat, head nods once", "the target flinches, a paper flips"),
+    "LOOK": ("head snaps toward the sound", "eyes lock, lean in", "brow drops, step closer", "what is looked at moves or lights up"),
+    "TYPE / WRITE": ("pull the chair in, hands hover", "fast taps / strokes", "sit back, shoulders drop", "screen flickers, paper scratches"),
+    "HAMMER / FIX": ("raise the tool, plant the feet", "strike / turn", "recoil, shake the hand", "sparks, a part shifts, dust"),
+    "SWING / WORK": ("grip, rock the weight", "full sweep", "turn with the swing, step", "dust billows, water sloshes, paper flies"),
+    "CHEER / LAUGH": ("crouch, fists tight", "jump, arms up", "land, bounce, clap", "things on the table jump, chairs rock"),
+    "JUMP / STARTLE": ("freeze one frame", "jump back, hands up", "shoulders rise, step back", "dropped object, chair scrapes"),
+    "THINK / SHRUG": ("head tilts, hand to chin", "shrug, palms up", "weight shifts, glance away", "(face-only is not enough: add a step or a hand)"),
+    "SPEAK": ("breath, step toward the listener", "hand chops / points while the mouth moves", "other one nods or steps back", "papers shift, listener reacts"),
+    "SIT / RISE / FALL": ("hand on the seat, bend", "drop / push up", "bounce, settle, grab the table", "chair rolls, cushion dents"),
+    "USE / TOUCH": ("reach out, eyes on the thing", "grab / push / pull", "the thing gives, hand recoils or holds", "door swings, lever clicks, light changes"),
+}
+PASSIVE = [r"berdiri di depan kamera", r"menjelaskan (ke|kepada) penonton", r"hanya (melihat|menatap|memandang)", r"diam menunggu", r"menatap kamera",
+           r"stands? (in front of|facing) the camera", r"explains? to the (viewer|audience)", r"just (looks|stands|waits|watches)", r"waits? silently", r"looks? (straight )?(at|into) the (camera|lens)"]
+
+
+def lint_passive(paths):
+    """banned static phrases (docs/staging.md section 7): returns [(file, line_no, text)]"""
+    hits = []
+    for pth in paths:
+        if not os.path.isfile(pth): continue
+        for n, line in enumerate(open(pth, encoding="utf-8", errors="ignore"), 1):
+            if any(re.search(rx, line, re.I) for rx in PASSIVE): hits.append((pth, n, line.strip()))
+    return hits
+
+
+INVENT = ["react to what was just said: turn to the speaker, handsUp / shrug / point", "walk to the thing the sentence names and put a hand on it",
+          "hold the object up and show it (reach + item), then walk away with it", "cross the room while talking (walk + talk:true), stop and point"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work", default="work"); ap.add_argument("--fps", type=int, default=30); ap.add_argument("--lead", type=int, default=3)
+    ap.add_argument("--density", type=float, default=1.2, help="seconds of speech per action beat (default 1.2)")
+    a = ap.parse_args()
+    words = json.load(open(os.path.join(a.work, "words.json"), encoding="utf-8"))
+    ph = json.load(open(os.path.join(a.work, "phrases.json"), encoding="utf-8"))
+    lang, phrases, fps = ph.get("lang", "en"), ph["phrases"], a.fps
+    L = [f"# Actions from the narration ({lang})", "",
+         "Every verb below is something a figure DOES on screen, starting `--lead` frames before the word. The beat column is the choreography call that draws it "
+         "(`engine/action.ts`, docs/staging.md section 6). Camera: shots.py and docs/camera.md.", ""]
+    cues, used_prev, short = [], None, []
+    dur_total = phrases[-1]["e"] - phrases[0]["s"]
+    for i, p in enumerate(phrases, 1):
+        ws = [w for w in words if p["s"] - 1e-3 <= w["s"] <= p["e"] + 1e-3]
+        acts = find_acts(ws, lang)
+        f0, f1 = int(round(p["s"] * fps)), int(round(p["e"] * fps))
+        L.append(f"## {i}. f{f0}-f{f1}  ({p['e'] - p['s']:.1f} s)"); L.append(f"> {p['text']}")
+        need = max(1, int((p["e"] - p["s"]) / a.density))
+        if not acts:
+            L.append(f"- **no action verb** -> INVENT (needs about {need} beat{'s' if need > 1 else ''}): {INVENT[(i - 1) % len(INVENT)]}")
+            ang = next((x for x in ["wide", "over", "close", "two", "pov"] if x != used_prev), "wide")
+            pass
+            cues.append({"f": f0 - a.lead, "tag": "INVENT", "phrase": i})
+            if need > 1: short.append((i, p["text"], need, 1))
+        for k, x in enumerate(acts):
+            f = max(0, int(round(x["s"] * fps)) - a.lead)
+            ang = next((g for g in x["angles"] if g != used_prev), x["angles"][0]); used_prev = ang
+            L.append(f"- [f{f}] **{x['word']}** -> {x['tag']}: `{x['beat']}`")
+            ph3 = PHASES.get(x["tag"])
+            if ph3: L.append(f"  - 3 phases: **anticipate** {ph3[0]} -> **peak** {ph3[1]} -> **follow-through** {ph3[2]}; **world**: {ph3[3]}. If the framing changes by a cut, cut at the peak.")
+            cues.append({"f": f, "tag": x["tag"], "word": x["word"], "beat": x["beat"], "phrase": i})
+        if acts and len(acts) < need:
+            L.append(f"- only {len(acts)} verb{'s' if len(acts) > 1 else ''} for {p['e'] - p['s']:.1f} s: add {need - len(acts)} more beat(s) from context (a reaction, a step toward the thing, a hand on it)")
+            short.append((i, p["text"], need, len(acts)))
+        L.append("")
+    nb = len(cues)
+    L += ["## Check", f"- {nb} cues for {dur_total:.0f} s of speech = one every {dur_total / max(nb, 1):.1f} s (target <= {a.density} s)."]
+    if short: L += [f"- phrase {i} needs {n} beats, has {h}: \"{t}\"" for i, t, n, h in short]
+    L += ["- Every framing holds at least ONE touch of an object (grab, push, pull, open, point at, tap, hold, throw, check) and three phases: anticipation -> peak -> follow-through; the world answers (dust, door, water, paper, light).",
+          "- Nobody stands still for more than 0.7 s and the hands never hang at the sides (`node motion.mjs .` checks it); no cut on a held pose.",
+          ""]
+    hits = lint_passive([os.path.join(a.work, "PLAN.md"), os.path.join(a.work, "script.txt")] + [os.path.join("src", f) for f in (os.listdir("src") if os.path.isdir("src") else []) if f.endswith(".ts")])
+    if hits: L += ["## Static phrases found (banned, docs/staging.md section 7): rewrite each as a kinetic verb with an object"] + [f"- {f}:{n}: {t}" for f, n, t in hits] + [""]
+    open(os.path.join(a.work, "acts.md"), "w", encoding="utf-8").write("\n".join(L))
+    json.dump({"fps": fps, "lang": lang, "cues": cues}, open(os.path.join(a.work, "acts.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("\n".join(L)); print(f"-> {a.work}/acts.md, acts.json")
+
+
+if __name__ == "__main__":
+    main()
