@@ -1,0 +1,26 @@
+name: fetch-cc0
+# Sekali pakai: mengunduh tekstur dan model CC0 (Poly Haven, ambientCG) ke kit/assets/originals/cc0
+# dan meng-commit hasilnya ke cabang ini. Berjalan saat cabang kit-cc0-assets di-push.
+on:
+  push:
+    branches: [kit-cc0-assets]
+    paths: [".github/workflows/fetch-cc0.yml", "kit/tools/fetch_cc0.py"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh aset CC0
+        run: python3 kit/tools/fetch_cc0.py 2>&1 | tee /tmp/fetch.log
+      - name: Commit hasil
+        run: |
+          git config user.name "fetch-cc0"
+          git config user.email "fetch-cc0@users.noreply.github.com"
+          cp /tmp/fetch.log kit/assets/originals/cc0/fetch.log
+          git add kit/assets/originals/cc0
+          git diff --cached --quiet && { echo "tidak ada perubahan"; exit 0; }
+          git commit -m "kit: aset CC0 (Poly Haven, ambientCG) di assets/originals/cc0"
+          git push origin HEAD:kit-cc0-assets
