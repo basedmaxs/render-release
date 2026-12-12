@@ -1,0 +1,28 @@
+Mengambil katalog Poly Haven ...
+
+HASIL
+  OK   kayu_papan       polyhaven:oak_wood_planks ('wood planks')
+  OK   kayu_kulit       polyhaven:palm_tree_bark ('tree bark')
+  OK   jerami_atap      polyhaven:thatch_roof_angled ('thatch')
+  OK   bambu            polyhaven:bamboo_veneer ('bamboo')
+  OK   anyaman_tikar    polyhaven:tatami_mat ('woven')
+  OK   tanah_sawah      polyhaven:aerial_mud_1 ('mud')
+  OK   rumput           polyhaven:aerial_grass_rock ('grass')
+  OK   kerikil_sungai   polyhaven:clean_pebbles ('pebbles')
+  OK   dinding_plester  polyhaven:blue_plaster_wall ('plaster')
+  OK   genteng_tanah    polyhaven:clay_roof_tiles_02 ('roof tiles')
+  OK   kain             polyhaven:quatrefoil_jacquard_fabric ('fabric')
+  OK   tali             ambientcg:Rope001
+  OK   ember            polyhaven:wooden_bucket_01 ('bucket')
+  OK   lentera          polyhaven:Lantern_01 ('lantern')
+  OK   keranjang        polyhaven:wicker_basket_01 ('basket')
+  OK   kendi_pot        polyhaven:planter_pot_clay ('clay pot')
+  OK   bangku           polyhaven:folding_wooden_stool ('stool')
+  OK   peti_kayu        polyhaven:wooden_crate_01 ('wooden crate')
+  OK   karung           polyhaven:hand_truck ('sack')
+  OK   meja_kecil       polyhaven:small_wooden_table_01 ('wooden table')
+  MISS tongkat          tidak ada yang cocok
+  OK   cangkir          polyhaven:brass_goblets ('cup')
+  OK   tong             polyhaven:Barrel_01 ('barrel')
+
+22 berhasil, 1 tidak ketemu. Manifest: /home/runner/work/render-release/render-release/kit/assets/originals/cc0/manifest.json

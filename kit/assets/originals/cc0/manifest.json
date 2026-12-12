@@ -1,0 +1,591 @@
+{
+ "note": "Semua aset CC0: tidak perlu kredit.",
+ "assets": [
+  {
+   "local": "kayu_papan",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "oak_wood_planks",
+   "name": "Oak Wood Planks",
+   "tags": [
+    "wood",
+    "planks",
+    "oak",
+    "wooden floor",
+    "wooden flooring ",
+    "wooden planks",
+    "varnished",
+    "timber",
+    "plank",
+    "coated"
+   ],
+   "page": "https://polyhaven.com/a/oak_wood_planks",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/kayu_papan/diffuse.jpg",
+    "normal": "tekstur/kayu_papan/normal.jpg",
+    "rough": "tekstur/kayu_papan/rough.jpg"
+   }
+  },
+  {
+   "local": "kayu_kulit",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "palm_tree_bark",
+   "name": "Palm Tree Bark",
+   "tags": [
+    "seaside",
+    "palm",
+    "tree",
+    "bark",
+    "damaged",
+    "forest",
+    "tropical",
+    "nature"
+   ],
+   "page": "https://polyhaven.com/a/palm_tree_bark",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/kayu_kulit/diffuse.jpg",
+    "normal": "tekstur/kayu_kulit/normal.jpg",
+    "rough": "tekstur/kayu_kulit/rough.jpg"
+   }
+  },
+  {
+   "local": "jerami_atap",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "thatch_roof_angled",
+   "name": "Thatch Roof Angled",
+   "tags": [
+    "rough",
+    "thatch",
+    "reed",
+    "roof",
+    "roofing",
+    "structure",
+    "structural",
+    "weathered",
+    "straw",
+    "grass",
+    "hut",
+    "medieval",
+    "village",
+    "house",
+    "hay"
+   ],
+   "page": "https://polyhaven.com/a/thatch_roof_angled",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/jerami_atap/diffuse.jpg",
+    "normal": "tekstur/jerami_atap/normal.jpg",
+    "rough": "tekstur/jerami_atap/rough.jpg"
+   }
+  },
+  {
+   "local": "bambu",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "bamboo_veneer",
+   "name": "Bamboo Veneer",
+   "tags": [
+    "bamboo",
+    "bamboo texture",
+    "veneer",
+    "natural grain",
+    "grain",
+    "natural wood grain",
+    "wood grain",
+    "natural wood",
+    "veneer wood",
+    "flat wood surface",
+    "light wood",
+    "blonde"
+   ],
+   "page": "https://polyhaven.com/a/bamboo_veneer",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/bambu/diffuse.jpg",
+    "normal": "tekstur/bambu/normal.jpg",
+    "rough": "tekstur/bambu/rough.jpg"
+   }
+  },
+  {
+   "local": "anyaman_tikar",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "tatami_mat",
+   "name": "Tatami Mat",
+   "tags": [
+    "floor",
+    "mat ",
+    "tatami",
+    "japanese",
+    "woven",
+    "traditional",
+    "padding",
+    "cultural"
+   ],
+   "page": "https://polyhaven.com/a/tatami_mat",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/anyaman_tikar/diffuse.jpg",
+    "normal": "tekstur/anyaman_tikar/normal.jpg",
+    "rough": "tekstur/anyaman_tikar/rough.jpg"
+   }
+  },
+  {
+   "local": "tanah_sawah",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "aerial_mud_1",
+   "name": "Aerial Mud 1",
+   "tags": [
+    "mud",
+    "tracks",
+    "tire tracks",
+    "wet soil",
+    "uneven surface",
+    "ruts",
+    "surface depressions"
+   ],
+   "page": "https://polyhaven.com/a/aerial_mud_1",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/tanah_sawah/diffuse.jpg",
+    "normal": "tekstur/tanah_sawah/normal.jpg",
+    "rough": "tekstur/tanah_sawah/rough.jpg"
+   }
+  },
+  {
+   "local": "rumput",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "aerial_grass_rock",
+   "name": "Aerial Grass Rock",
+   "tags": [
+    "moss",
+    "grass",
+    "cliff",
+    "cave",
+    "rock face"
+   ],
+   "page": "https://polyhaven.com/a/aerial_grass_rock",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/rumput/diffuse.jpg",
+    "normal": "tekstur/rumput/normal.jpg",
+    "rough": "tekstur/rumput/rough.jpg"
+   }
+  },
+  {
+   "local": "kerikil_sungai",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "clean_pebbles",
+   "name": "Clean Pebbles",
+   "tags": [
+    "rock",
+    "gravel",
+    "pebbles",
+    "stones",
+    "uneven",
+    "path"
+   ],
+   "page": "https://polyhaven.com/a/clean_pebbles",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/kerikil_sungai/diffuse.jpg",
+    "normal": "tekstur/kerikil_sungai/normal.jpg",
+    "rough": "tekstur/kerikil_sungai/rough.jpg"
+   }
+  },
+  {
+   "local": "dinding_plester",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "blue_plaster_wall",
+   "name": "Blue Plaster Wall",
+   "tags": [
+    "rough",
+    "painted",
+    "cracking paint",
+    "cracks",
+    "bumpy",
+    "cracking",
+    "plaster",
+    "blue",
+    "plastering",
+    "painted concrete",
+    "chalky"
+   ],
+   "page": "https://polyhaven.com/a/blue_plaster_wall",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/dinding_plester/diffuse.jpg",
+    "normal": "tekstur/dinding_plester/normal.jpg",
+    "rough": "tekstur/dinding_plester/rough.jpg"
+   }
+  },
+  {
+   "local": "genteng_tanah",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "clay_roof_tiles_02",
+   "name": "Clay Roof Tiles 02",
+   "tags": [
+    "weathered",
+    "old",
+    "interlocking",
+    "roof",
+    "roofing",
+    "tile roofing",
+    "clay",
+    "clay tiles",
+    "traditional",
+    "traditional roofing ",
+    "overlapping tiles"
+   ],
+   "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/genteng_tanah/diffuse.jpg",
+    "normal": "tekstur/genteng_tanah/normal.jpg",
+    "rough": "tekstur/genteng_tanah/rough.jpg"
+   }
+  },
+  {
+   "local": "kain",
+   "type": "texture",
+   "source": "polyhaven",
+   "slug": "quatrefoil_jacquard_fabric",
+   "name": "Quatrefoil Jacquard Fabric",
+   "tags": [
+    "red",
+    "patterned",
+    "floral",
+    "jacquard",
+    "quatrefoil pattern",
+    "red fabric",
+    "burgundy",
+    "material",
+    "fabric",
+    "woven",
+    "brocade",
+    "damask",
+    "matelasse",
+    "complex weave"
+   ],
+   "page": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+   "license": "CC0",
+   "files": {
+    "diffuse": "tekstur/kain/diffuse.jpg",
+    "normal": "tekstur/kain/normal.jpg",
+    "rough": "tekstur/kain/rough.jpg"
+   }
+  },
+  {
+   "local": "tali",
+   "type": "texture",
+   "source": "ambientcg",
+   "slug": "Rope001",
+   "page": "https://ambientcg.com/view?id=Rope001",
+   "license": "CC0",
+   "files": [
+    "tekstur/tali/Rope001_1K-JPG_Color.jpg",
+    "tekstur/tali/Rope001_1K-JPG_NormalGL.jpg",
+    "tekstur/tali/Rope001_1K-JPG_Roughness.jpg"
+   ]
+  },
+  {
+   "local": "ember",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "wooden_bucket_01",
+   "name": "Wooden Bucket 01",
+   "tags": [
+    "wooden",
+    "bucket",
+    "old",
+    "worn",
+    "wood",
+    "prop",
+    "container"
+   ],
+   "page": "https://polyhaven.com/a/wooden_bucket_01",
+   "license": "CC0",
+   "files": [
+    "model/ember/wooden_bucket_01.gltf",
+    "model/ember/textures/wooden_bucket_01_arm_1k.jpg",
+    "model/ember/wooden_bucket_01.bin",
+    "model/ember/textures/wooden_bucket_01_diff_1k.jpg",
+    "model/ember/textures/wooden_bucket_01_nor_gl_1k.jpg"
+   ]
+  },
+  {
+   "local": "lentera",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "Lantern_01",
+   "name": "Lantern 01",
+   "tags": [
+    "prop",
+    "metal",
+    "glass",
+    "lantern",
+    "antique",
+    "vintage",
+    "hurricane",
+    "lamp",
+    "bronze",
+    "oldfashioned",
+    "brass",
+    "copper"
+   ],
+   "page": "https://polyhaven.com/a/Lantern_01",
+   "license": "CC0",
+   "files": [
+    "model/lentera/Lantern_01.gltf",
+    "model/lentera/textures/Lantern_01_brass_arm_1k.jpg",
+    "model/lentera/Lantern_01.bin",
+    "model/lentera/textures/Lantern_01_brass_nor_gl_1k.jpg",
+    "model/lentera/textures/Lantern_01_brass_diff_1k.jpg"
+   ]
+  },
+  {
+   "local": "keranjang",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "wicker_basket_01",
+   "name": "Wicker Basket 01",
+   "tags": [
+    "wood",
+    "wicker",
+    "twine",
+    "basket",
+    "picnic",
+    "outdoor",
+    "kitchen",
+    "dining",
+    "table",
+    "shed",
+    "farm"
+   ],
+   "page": "https://polyhaven.com/a/wicker_basket_01",
+   "license": "CC0",
+   "files": [
+    "model/keranjang/wicker_basket_01.gltf",
+    "model/keranjang/textures/wicker_basket_01_arm_1k.jpg",
+    "model/keranjang/textures/wicker_basket_01_nor_gl_1k.jpg",
+    "model/keranjang/textures/wicker_basket_01_diff_1k.jpg",
+    "model/keranjang/wicker_basket_01.bin"
+   ]
+  },
+  {
+   "local": "kendi_pot",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "planter_pot_clay",
+   "name": "Planter Pot Clay",
+   "tags": [
+    "outdoor",
+    "mossy",
+    "dirty",
+    "used",
+    "worn",
+    "shed",
+    "garden",
+    "gardening",
+    "farmhouse",
+    "greenhouse",
+    "landscaping"
+   ],
+   "page": "https://polyhaven.com/a/planter_pot_clay",
+   "license": "CC0",
+   "files": [
+    "model/kendi_pot/planter_pot_clay.gltf",
+    "model/kendi_pot/textures/planter_pot_clay_diff_1k.jpg",
+    "model/kendi_pot/planter_pot_clay.bin",
+    "model/kendi_pot/textures/planter_pot_clay_arm_1k.jpg",
+    "model/kendi_pot/textures/planter_pot_clay_nor_gl_1k.jpg"
+   ]
+  },
+  {
+   "local": "bangku",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "folding_wooden_stool",
+   "name": "Folding Wooden Stool",
+   "tags": [
+    "workshop",
+    "garage",
+    "woodwork",
+    "camping",
+    "folding stool",
+    "portable",
+    "compact",
+    "outdoor",
+    "garden"
+   ],
+   "page": "https://polyhaven.com/a/folding_wooden_stool",
+   "license": "CC0",
+   "files": [
+    "model/bangku/folding_wooden_stool.gltf",
+    "model/bangku/textures/folding_wooden_stool_nor_gl_1k.jpg",
+    "model/bangku/folding_wooden_stool.bin",
+    "model/bangku/textures/folding_wooden_stool_diff_1k.jpg",
+    "model/bangku/textures/folding_wooden_stool_arm_1k.jpg"
+   ]
+  },
+  {
+   "local": "peti_kayu",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "wooden_crate_01",
+   "name": "Wooden Crate 01",
+   "tags": [
+    "vintage",
+    "wood",
+    "old",
+    "wooden",
+    "fancy",
+    "colonial",
+    "chest",
+    "box",
+    "prop",
+    "antique",
+    "farmhouse",
+    "crate",
+    "maritime",
+    "commercial",
+    "container"
+   ],
+   "page": "https://polyhaven.com/a/wooden_crate_01",
+   "license": "CC0",
+   "files": [
+    "model/peti_kayu/wooden_crate_01.gltf",
+    "model/peti_kayu/textures/wooden_crate_01_diff_1k.jpg",
+    "model/peti_kayu/textures/wooden_crate_01_nor_gl_1k.jpg",
+    "model/peti_kayu/wooden_crate_01.bin",
+    "model/peti_kayu/textures/wooden_crate_01_arm_1k.jpg"
+   ]
+  },
+  {
+   "local": "karung",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "hand_truck",
+   "name": "Hand Truck",
+   "tags": [
+    "dolly",
+    "sack truck",
+    "warehouse equipment",
+    "load carrier",
+    "portable trolley",
+    "cart",
+    "storage",
+    "freight",
+    "tool",
+    "garage",
+    "warehouse",
+    "factory"
+   ],
+   "page": "https://polyhaven.com/a/hand_truck",
+   "license": "CC0",
+   "files": [
+    "model/karung/hand_truck.gltf",
+    "model/karung/textures/hand_truck_nor_gl_1k.jpg",
+    "model/karung/textures/hand_truck_diff_1k.jpg",
+    "model/karung/textures/hand_truck_arm_1k.jpg",
+    "model/karung/hand_truck.bin"
+   ]
+  },
+  {
+   "local": "meja_kecil",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "small_wooden_table_01",
+   "name": "Small Wooden Table 01",
+   "tags": [
+    "vintage",
+    "wood",
+    "small",
+    "table",
+    "wooden"
+   ],
+   "page": "https://polyhaven.com/a/small_wooden_table_01",
+   "license": "CC0",
+   "files": [
+    "model/meja_kecil/small_wooden_table_01.gltf",
+    "model/meja_kecil/textures/small_wooden_table_01_arm_1k.jpg",
+    "model/meja_kecil/small_wooden_table_01.bin",
+    "model/meja_kecil/textures/small_wooden_table_01_diff_1k.jpg",
+    "model/meja_kecil/textures/small_wooden_table_01_nor_gl_1k.jpg"
+   ]
+  },
+  {
+   "local": "cangkir",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "brass_goblets",
+   "name": "Brass Goblets",
+   "tags": [
+    "vintage",
+    "old",
+    "antique",
+    "fancy",
+    "brass",
+    "cup",
+    "chalice",
+    "goblet",
+    "engraved",
+    "ornate",
+    "container"
+   ],
+   "page": "https://polyhaven.com/a/brass_goblets",
+   "license": "CC0",
+   "files": [
+    "model/cangkir/brass_goblets.gltf",
+    "model/cangkir/textures/brass_goblet_03_nor_gl_1k.jpg",
+    "model/cangkir/textures/brass_goblet_01_arm_1k.jpg",
+    "model/cangkir/textures/brass_goblet_01_nor_gl_1k.jpg",
+    "model/cangkir/textures/brass_goblet_02_diff_1k.jpg",
+    "model/cangkir/brass_goblets.bin",
+    "model/cangkir/textures/brass_goblet_01_diff_1k.jpg",
+    "model/cangkir/textures/brass_goblet_03_arm_1k.jpg",
+    "model/cangkir/textures/brass_goblet_02_arm_1k.jpg",
+    "model/cangkir/textures/brass_goblet_02_nor_gl_1k.jpg",
+    "model/cangkir/textures/brass_goblet_03_diff_1k.jpg"
+   ]
+  },
+  {
+   "local": "tong",
+   "type": "model",
+   "source": "polyhaven",
+   "slug": "Barrel_01",
+   "name": "Barrel_01",
+   "tags": [
+    "barrel",
+    "oil",
+    "explosive",
+    "radioactive",
+    "metal",
+    "red barrel",
+    "oil barrel",
+    "drums",
+    "fuel barrel",
+    "explosive barrel",
+    "industrial"
+   ],
+   "page": "https://polyhaven.com/a/Barrel_01",
+   "license": "CC0",
+   "files": [
+    "model/tong/Barrel_01.gltf",
+    "model/tong/Barrel_01.bin",
+    "model/tong/textures/Barrel_01_explosive_diff_1k.jpg",
+    "model/tong/textures/Barrel_01_explosive_nor_gl_1k.jpg",
+    "model/tong/textures/Barrel_01_explosive_arm_1k.jpg"
+   ]
+  }
+ ]
+}
