@@ -10,6 +10,7 @@ import { Batch, paint, texMat, plankTex, dirtTex, gravelTex, track, DIO } from "
 import { stoneHD, cobbleHD } from "./paint";
 import { ColorRig } from "./rich";
 import { canyonWall, abyss, trussBridge, crane, strataTex, STRATA, quiltTex, rugTex, pitTex, gothicWindow, roseWindow, jarOfDragons, soldierCrowd, galleon, seaSurface, wavePiece, rain, lightShaft, bar } from "./detail";
+import { dressCanyon, dressHall, dressCourt, dressSea } from "./dress";
 import { hangBanner, carvedWord, newspaper, handSign, moneyBag, tinCan } from "./labels";
 
 export type SetTick = { tick: (t: number, cam: THREE.Vector3) => void };
@@ -63,7 +64,8 @@ export function canyonSet(root: THREE.Group, rig: ColorRig, at: P3 = [0, 0, 0]):
   const vault = mesh(new THREE.CylinderGeometry(13, 13, 90, 24, 1, true, 0, Math.PI).rotateZ(Math.PI / 2).rotateY(Math.PI), new THREE.MeshStandardMaterial({ color: "#7fa6d8", transparent: true, opacity: 0.55, roughness: 0.2, metalness: 0.3, side: THREE.DoubleSide }), false, false); vault.position.set(0, 18, 0); hall.add(vault);
   const un = carvedWord("UNION", { w: 14, h: 2.2 }); un.position.set(0, 14, 12.1); hall.add(un);
   const ban = hangBanner(["FIRST LINE IN", "GETS IT ALL!"], { w: 20, h: 5 }); ban.position.set(0, 7.5, 12.3); hall.add(ban);
-  return { tick: () => { /* static */ void B2; } };
+  const deco = dressCanyon(g);
+  return { tick: (t) => { void B2; deco(t); } };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- 2. throne hall
@@ -117,7 +119,8 @@ export function hallSet(root: THREE.Group, rig: ColorRig, at: P3 = [500, 0, 0]):
   const jar = jarOfDragons(8, 1.5); jar.position.set(0, 0, -9); g.add(jar);
   rig.add({ pos: [at[0], at[1] + 9, at[2] - 6], color: "#ffe2b0", intensity: 120, range: 30, per: { indoor: { k: 1 } } });
   rig.add({ pos: [at[0], at[1] + 6, at[2] + 4], color: "#ffd6a0", intensity: 60, range: 26, per: { indoor: { k: 1 } } });
-  return { tick: () => undefined };
+  const deco = dressHall(g);
+  return { tick: (t) => deco(t) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- 3. courtyard with an army
@@ -148,7 +151,8 @@ export function courtSet(root: THREE.Group, rig: ColorRig, at: P3 = [1000, 0, 0]
   bal.add(box(31, 0.4, 0.8, stoneM, 0, 5.4, 0)); bal.add(box(31, 0.35, 1.0, stoneM, 0, 4.1, 0)); bal.add(box(34, 0.5, 6, stoneM, 0, 3.8, 3)); bal.add(put(mesh(new THREE.PlaneGeometry(34, 6).rotateX(-Math.PI / 2), paint("#c8c0b0", 1), false, true), 0, 4.06, 3.2));
   for (const x of [-12, 12]) { bal.add(box(1.4, 1.8, 1.4, stoneM, x, 5.0, 0)); const pot = mesh(new THREE.CylinderGeometry(0.5, 0.35, 0.7, 12), paint("#b8654a", 0.9)); pot.position.set(x, 6.2, 0); bal.add(pot); const fl = mesh(new THREE.SphereGeometry(0.5, 10, 8), paint("#d8312b", 0.8)); fl.position.set(x, 6.7, 0); bal.add(fl); }
   const flag = hangBanner(["", ""], { w: 2.4, h: 6, bg: "#8a1f2a", trim: "#e9b83a" }); flag.position.set(-6, 9, 12.4); g.add(flag);
-  return { tick: () => undefined };
+  const deco = dressCourt(g);
+  return { tick: (t) => deco(t) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------- 4. storm sea
@@ -161,10 +165,11 @@ export function stormSea(root: THREE.Group, rig: ColorRig, at: P3 = [1500, 0, 0]
   const moon = V(-120, 150, -200); for (const k of [0, 1]) g.add(lightShaft(V(moon.x + k * 30, moon.y + k * 10, moon.z), V(-8 + k * 24, 4, -40), 4, 26, "#c0d4ff", 1.1 - k * 0.3));
   const mo = new THREE.Mesh(new THREE.SphereGeometry(10, 20, 14), new THREE.MeshBasicMaterial({ color: "#f4f8ff", fog: false })); mo.position.copy(moon).multiplyScalar(1.6); g.add(mo);
   const rn = rain(1800, [70, 46, 70]); g.add(rn.mesh);
+  const deco = dressSea(g);
   for (const [x, y, z] of [[-8.6, 5.2, 2.4], [-8.6, 5.2, -2.4], [5.5, 2.6, 0]]) rig.add({ pos: [at[0] + ship.position.x + x * 1.2, at[1] + y * 1.2, at[2] + ship.position.z + z], color: "#ffb458", intensity: 26, range: 14, flicker: 0.25, halo: { size: 2.4 }, per: { night: { k: 1 } } });
   return {
     tick: (t, cam) => {
-      sea.tick(t * 1.1);
+      sea.tick(t * 1.1); deco(t);
       const hs = (x: number, z: number) => { let y = 0; for (const [kx, kz, a, sp] of [[0.045, 0.02, 1.0, 0.8], [0.02, 0.06, 0.8, 1.3], [-0.07, 0.04, 0.5, 1.9], [0.11, -0.09, 0.28, 2.4], [0.16, 0.12, 0.16, 3.1]]) y += a * Math.sin(kx * x + kz * z + t * 1.1 * sp); return y * 1.7; };
       ship.position.y = 0.4 + hs(ship.position.x, ship.position.z) * 0.8; ship.rotation.z = 0.08 * Math.sin(t * 0.9); ship.rotation.x = 0.05 * Math.sin(t * 1.3 + 1);
       rn.mesh.visible = Math.hypot(cam.x - at[0], cam.z - at[2]) < 400;   // rain only where the sea is

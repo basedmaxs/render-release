@@ -3,6 +3,7 @@ import { Batch, paint, texMat, plankTex, dirtTex, gravelTex, track, DIO } from "
 import { stoneHD, cobbleHD } from "./paint.js";
 import { ColorRig } from "./rich.js";
 import { canyonWall, abyss, trussBridge, crane, strataTex, STRATA, quiltTex, rugTex, pitTex, gothicWindow, roseWindow, jarOfDragons, soldierCrowd, galleon, seaSurface, wavePiece, rain, lightShaft, bar } from "./detail.js";
+import { dressCanyon, dressHall, dressCourt, dressSea } from "./dress.js";
 import { hangBanner, carvedWord, newspaper, handSign, moneyBag, tinCan } from "./labels.js";
 const V = (x, y, z)=>new THREE.Vector3(x, y, z);
 const mesh = (g, m, cast = true, recv = true)=>{
@@ -208,9 +209,11 @@ export function canyonSet(root, rig, at = [
     });
     ban.position.set(0, 7.5, 12.3);
     hall.add(ban);
+    const deco = dressCanyon(g);
     return {
-        tick: ()=>{
+        tick: (t)=>{
             void B2;
+            deco(t);
         }
     };
 }
@@ -449,8 +452,9 @@ export function hallSet(root, rig, at = [
             }
         }
     });
+    const deco = dressHall(g);
     return {
-        tick: ()=>undefined
+        tick: (t)=>deco(t)
     };
 }
 export function courtSet(root, rig, at = [
@@ -642,8 +646,9 @@ export function courtSet(root, rig, at = [
     });
     flag.position.set(-6, 9, 12.4);
     g.add(flag);
+    const deco = dressCourt(g);
     return {
-        tick: ()=>undefined
+        tick: (t)=>deco(t)
     };
 }
 export function stormSea(root, rig, at = [
@@ -696,6 +701,7 @@ export function stormSea(root, rig, at = [
         70
     ]);
     g.add(rn.mesh);
+    const deco = dressSea(g);
     for (const [x, y, z] of [
         [
             -8.6,
@@ -734,6 +740,7 @@ export function stormSea(root, rig, at = [
     return {
         tick: (t, cam)=>{
             sea.tick(t * 1.1);
+            deco(t);
             const hs = (x, z)=>{
                 let y = 0;
                 for (const [kx, kz, a, sp] of [
