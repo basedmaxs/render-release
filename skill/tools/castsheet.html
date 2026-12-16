@@ -1,0 +1,28 @@
+<!-- v24: look at the cast before the shots. Copy to <project>/web/, list the characters below (the same `who` / `wear` as src/outfits.ts), serve web/ (python3 -m http.server) and open it;
+     or screenshot it with Playwright (window.done = true when drawn). One row per character: five views (front, 3/4, wide 3/4, side, back), then four poses with their faces.
+     Check: the face reads in every 3/4 view, the hat and hair turn with the head, nothing clips, the colours differ between characters. -->
+<html><body style="margin:0;background:#9aa3b2"><canvas id="c" width="3000" height="1250"></canvas>
+<script type="module">
+import { drawPerson } from "./person.js";
+import { solve } from "./skeleton.js";
+import { WARDROBE } from "./wardrobe.js";
+import { FACES } from "./faces.js";
+import { POSES } from "./poses.js";
+// edit: who = a name of wardrobe.js, wear = what changes for this story
+const CAST = [
+  { who: "woman", wear: { body: "#f08a2c", hat: "hardhat", hatColor: "#f6c21c" } },
+  { who: "adult", wear: { body: "#2c4a7c", hat: "cap", hatColor: "#1f2f50", moustache: "#3a2a22" } },
+  { who: "kid", wear: {} },
+];
+const ARMS = { idle: ["hang", "hang"], point: ["hang", "point"], shrug: ["shrug", "shrug"], armsUp: ["up", "up"], explain: ["explain", "explain"], think: ["hang", "cheek"], offer: ["hang", "offer"] };
+const g = document.getElementById("c").getContext("2d");
+const act = (o, pose) => ({ size: o.size ?? "adult", hands: [0, 1].map((i) => ({ from: ARMS[pose][i], to: ARMS[pose][i], t: 1 })) });
+const cell = (col, row, fn) => { g.save(); g.translate(col * 375 + 40, row * 410 + 20); g.scale(0.36, 0.36); fn(); g.restore(); };
+const VIEWS = [0, 0.55, 1.0, 1.57, 3.14], POSE = ["point", "shrug", "armsUp", "think"], FACE = ["smile", "shocked", "starstruck", "confused"];
+CAST.forEach((c, r) => {
+  const o = { ...WARDROBE[c.who], ...c.wear };
+  VIEWS.forEach((yaw, i) => cell(i, r, () => drawPerson(g, o, solve(act(o, "idle")), { face: FACES.smile, yaw, t: 0 })));
+  POSE.forEach((p, i) => cell(i + 5, r, () => drawPerson(g, o, solve(act(o, p)), { face: FACES[FACE[i]], yaw: 0.45, t: 0 })));
+});
+window.done = true;
+</script></body></html>

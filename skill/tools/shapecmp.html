@@ -1,0 +1,8 @@
+<html><body style="margin:0;background:#12286a"><canvas id="c"></canvas>
+<script type="module">
+import { Pen, bodyFront } from "./toon.js";
+const o = { jacket: "#3a6fd8", pants: "#1c1c26", boots: "#1c1c26", hat: null, belt: null, style: "jacket", build: "adult" };
+const cv = document.getElementById("c"), g = cv.getContext("2d"); cv.width = 1000; cv.height = 500;
+[["neutral", 0], ["grin", 1], ["smile", 2]].forEach(([e, i]) => { g.save(); g.translate(i * 330 - 20, 0); g.scale(0.5, 0.5); bodyFront(new Pen(g), o, { seed: 5, expr: e, rig: true, mode: "stand" }); g.restore(); });
+window.done = true;
+</script></body></html>

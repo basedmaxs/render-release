@@ -1,0 +1,113 @@
+# Support tasks for the ricksmatch skill, run on GitHub's runners (open network, real Chromium).
+# Results are published as assets of the PRE-release "support-out" (never "latest", so render.yml's
+# `gh release download` is not affected). Dispatch with ref = the project branch.
+name: support
+on:
+  workflow_dispatch:
+    inputs:
+      task:        { description: "stills | timing", required: true }
+      frames:      { description: "stills: frames or ranges, e.g. 100,400,900", default: "100,400,900" }
+      overlap:     { description: "stills: also run the #overlap lint (true/false)", default: "true" }
+      allow_example_cast: { description: "stills: kit tests only (true/false)", default: "false" }
+      voice:       { description: "timing: voice file path in the repo (espeak = self-test with a synthetic voice)", default: "voice.mp3" }
+      script:      { description: "timing: script text path in the repo", default: "work/script.txt" }
+      lang:        { description: "timing: id | en | auto", default: "id" }
+      model:       { description: "timing: whisper model (empty = default; medium for noisy audio)", default: "" }
+permissions:
+  contents: write
+env:
+  TAG: support-out
+  RUN: ${{ github.run_id }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  stills:
+    if: inputs.task == 'stills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-pil python3-numpy python3-scipy zip
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build and render stills
+        env:
+          FRAMES: ${{ inputs.frames }}
+          OVERLAP: ${{ inputs.overlap }}
+          ALLOW_EXAMPLE_CAST: ${{ inputs.allow_example_cast == 'true' && '1' || '' }}
+        run: |
+          set -e
+          node build.mjs .
+          rm -rf stills && node render.mjs stills "$FRAMES"
+          python3 sheet.py stills sheet.jpg 6
+          python3 fillcheck.py stills > fill_report.txt || true
+          : > overlap.txt
+          if [ "$OVERLAP" = "true" ]; then
+            HASH="#overlap" node render.mjs stills_ov "$FRAMES" 2>&1 | grep OVERLAP > overlap.txt || true
+          fi
+          [ -s overlap.txt ] || echo "no OVERLAP lines" > overlap.txt
+      - name: Publish
+        run: |
+          set -e
+          zip -qr "stills_${RUN}.zip" stills
+          cp sheet.jpg "stills_${RUN}_sheet.jpg"; cp fill_report.txt "stills_${RUN}_fill.txt"; cp overlap.txt "stills_${RUN}_overlap.txt"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "stills_${RUN}.zip" "stills_${RUN}_sheet.jpg" "stills_${RUN}_fill.txt" "stills_${RUN}_overlap.txt" --clobber
+  timing:
+    if: inputs.task == 'timing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg zip
+          python3 -m venv "$HOME/venv" && "$HOME/venv/bin/pip" install -q faster-whisper "av>=12,<14" numpy scipy   # av 14+ breaks faster-whisper 1.2.1 (metadata_errors), so it is pinned
+      - name: Word timing with Whisper
+        env:
+          VOICE: ${{ inputs.voice }}
+          SCRIPT: ${{ inputs.script }}
+          LANGV: ${{ inputs.lang }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          set -eo pipefail
+          PY="$HOME/venv/bin/python"
+          mkdir -p work
+          if [ "$VOICE" = "espeak" ]; then   # self-test only: synthetic Indonesian voice made from the script
+            sudo apt-get install -y -qq espeak-ng
+            espeak-ng -v id -s 140 -f "$SCRIPT" -w voice_test.wav
+            VOICE=voice_test.wav
+          fi
+          # timing.py falls back to syllable estimates when Whisper fails (and now says why); this check shows the full traceback, and --require-whisper below makes timing.py itself fail instead of falling back
+          WV="$VOICE" WL="$LANGV" WM="${MODEL:-small}" "$PY" - <<'PYC' 2>&1 | tee work/whisper_check.txt
+          import os, sys, traceback
+          try:
+              from faster_whisper import WhisperModel
+              m = WhisperModel(os.environ["WM"] if os.environ["WL"] != "en" else (os.environ["WM"] if os.environ["WM"] != "small" else "base.en"), compute_type="int8")
+              segs, _ = m.transcribe(os.environ["WV"], word_timestamps=True, language=None if os.environ["WL"] == "auto" else os.environ["WL"])
+              ws = [(w.word.strip(), round(w.start, 2), round(w.end, 2)) for s in segs for w in s.words]
+              print("WHISPER OK", len(ws), "words", ws[:8])
+              sys.exit(0 if ws else 3)
+          except SystemExit: raise
+          except Exception:
+              traceback.print_exc(); print("WHISPER FAILED: timings would be syllable estimates only"); sys.exit(3)
+          PYC
+          ARGS=(--out work --lang "$LANGV" --require-whisper); [ -n "$MODEL" ] && ARGS+=(--model "$MODEL")
+          "$PY" timing.py "$VOICE" "$SCRIPT" "${ARGS[@]}"
+          "$PY" shots.py --work work || echo "shots.py skipped"
+      - name: Publish diagnostics (also on failure)
+        if: always()
+        run: |
+          [ -f work/whisper_check.txt ] || echo "no whisper_check.txt (failed before the check)" > work/whisper_check.txt
+          cp work/whisper_check.txt "timing_${RUN}_check.txt"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "timing_${RUN}_check.txt" --clobber
+      - name: Publish
+        run: |
+          set -e
+          zip -qr "timing_${RUN}.zip" work
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Outputs of the support workflow (safe to delete)" --prerelease --latest=false
+          gh release upload "$TAG" "timing_${RUN}.zip" --clobber

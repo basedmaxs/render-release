@@ -1,0 +1,234 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      title: { description: "Output file title", default: "short" }
+      chunk: { description: "Frames per job (ideally total_frames / active_workers for 1 wave)", default: "100" }
+      total: { description: "Frames to render (empty = whole story)", default: "" }
+      release_tag: { description: "GitHub Release tag containing the .zip (empty = latest)", default: "" }
+      zip: { description: "Project zip file name (empty = first .zip found)", default: "" }
+
+permissions:
+  contents: read
+
+env:
+  PLAYWRIGHT_VERSION: "1.63.0"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      total: ${{ steps.p.outputs.total }}
+      has_captions: ${{ steps.check.outputs.has_captions }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download & extract project zip
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ZIP_INPUT: ${{ inputs.zip }}
+        run: |
+          set -e
+          if [ -f build.mjs ] && [ -d src ]; then
+            echo "Project already extracted"
+            exit 0
+          fi
+          Z="$ZIP_INPUT"; [ -n "$Z" ] || Z=$(ls -1 *.zip 2>/dev/null | head -n1 || true)
+          if [ -z "$Z" ] || [ ! -f "$Z" ]; then
+            PATTERN="${ZIP_INPUT:-*.zip}"
+            if [ -n "$RELEASE_TAG" ]; then
+              gh release download "$RELEASE_TAG" --pattern "$PATTERN" --clobber
+            else
+              gh release download --pattern "$PATTERN" --clobber
+            fi
+            Z="$ZIP_INPUT"; [ -n "$Z" ] || Z=$(ls -1 *.zip 2>/dev/null | head -n1 || true)
+          fi
+          [ -n "$Z" ] && [ -f "$Z" ] || { echo "No project .zip found."; exit 1; }
+          rm -rf _unzipped && mkdir _unzipped
+          unzip -q "$Z" -d _unzipped || python3 -c "import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$Z" _unzipped
+          B=$(find _unzipped -name build.mjs -not -path '*/__MACOSX/*' -not -path '*/node_modules/*' | head -n1)
+          [ -n "$B" ] || { echo "build.mjs not found inside $Z"; exit 1; }
+          cp -a "$(dirname "$B")"/. .
+          rm -rf _unzipped "$Z"
+
+      - name: Check project files
+        id: check
+        shell: bash
+        run: |
+          missing=0
+          for f in build.mjs render.mjs src/story.ts ci/plan.mjs ci/encode_chunk.sh ci/stitch.sh mix_final.wav; do
+            [ -f "$f" ] || { echo "::error::missing file: $f"; missing=1; }
+          done
+          if [ -f captions.py ] && [ -f work/words.json ]; then
+            echo "has_captions=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::captions.py or work/words.json not found: NO subtitles"
+            echo "has_captions=false" >> "$GITHUB_OUTPUT"
+          fi
+          exit $missing
+
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+
+      - name: Restore or warm Playwright cache
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Install Playwright & Chromium (cache miss only)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: |
+          npm install --no-save playwright@${{ env.PLAYWRIGHT_VERSION }}
+          npx playwright install chromium
+
+      - name: Build project once
+        run: node build.mjs .
+
+      - id: p
+        env:
+          CHUNK: ${{ inputs.chunk }}
+          TOTAL: ${{ inputs.total }}
+        run: node ci/plan.mjs "$CHUNK" "$TOTAL"
+
+      - name: Upload built project for render jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: render-bundle
+          path: |
+            .
+            !.git
+            !node_modules
+            !mix_final.wav
+            !*.zip
+          compression-level: 1
+          retention-days: 1
+
+      - name: Upload audio & stitch script
+        uses: actions/upload-artifact@v7
+        with:
+          name: stitch-bundle
+          path: |
+            mix_final.wav
+            ci/stitch.sh
+          compression-level: 0
+          retention-days: 1
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: render-bundle
+
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+
+      - name: Restore Playwright cache
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-v${{ env.PLAYWRIGHT_VERSION }}
+
+      - name: Ensure lightweight tools & Chromium libs
+        shell: bash
+        run: |
+          set -e
+          NEED_PKGS=""
+          command -v ffmpeg >/dev/null 2>&1 || NEED_PKGS="$NEED_PKGS ffmpeg"
+          if [ "${{ needs.plan.outputs.has_captions }}" = "true" ]; then
+            python3 -c "import PIL" 2>/dev/null || NEED_PKGS="$NEED_PKGS python3-pil"
+          fi
+          if [ -n "$NEED_PKGS" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends $NEED_PKGS
+          fi
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            npm install --no-save playwright@${{ env.PLAYWRIGHT_VERSION }}
+            npx playwright install chromium
+          fi
+          node -e "import('playwright').then(async ({chromium}) => { const b = await chromium.launch(); await b.close(); })" 2>/dev/null \
+            || npx playwright install-deps chromium
+
+      - run: node render.mjs frames "${{ matrix.a }}-${{ matrix.b }}"
+
+      - name: Captions (subtitle)
+        if: needs.plan.outputs.has_captions == 'true'
+        shell: bash
+        run: |
+          set -e
+          python3 captions.py work/words.json frames --out frames_cap
+          rm -rf frames && mv frames_cap frames
+
+      - run: bash ci/encode_chunk.sh ${{ matrix.a }} ${{ matrix.b }} ${{ matrix.i }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chunk-${{ matrix.i }}
+          path: chunks/*.mp4
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  stitch:
+    needs: [plan, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: stitch-bundle
+
+      - name: Ensure ffmpeg
+        run: |
+          command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Stitch final video
+        shell: bash
+        env:
+          RAW_TITLE: ${{ inputs.title }}
+          RAW_TOTAL: ${{ needs.plan.outputs.total }}
+        run: |
+          set -e
+          TITLE="$(printf '%s' "$RAW_TITLE" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          [ -n "$TITLE" ] || TITLE="short"
+          TOTAL="$(printf '%s' "$RAW_TOTAL" | tr -dc '0-9')"
+          python3 -c '
+          import re
+          p = "ci/stitch.sh"
+          s = open(p).read()
+          s = s.replace("csv=p=0", "default=noprint_wrappers=1:nokey=1")
+          s = re.sub(
+              r"^(\s*(?:local\s+)?)([A-Za-z_][A-Za-z0-9_]*)=.*ffprobe.*$",
+              lambda m: m.group(0) + "\n" + m.group(1) + m.group(2) + "=$(printf %s \"$" + m.group(2) + "\" | tr -dc 0-9)",
+              s,
+              flags=re.M,
+          )
+          open(p, "w").write(s)
+          '
+          bash ci/stitch.sh "$TITLE" "$TOTAL"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: final-video
+          path: out/*
+          compression-level: 0
+          retention-days: 7

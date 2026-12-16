@@ -1,0 +1,17 @@
+# Checks before delivery
+
+Run in the project folder. Report every result honestly, including skipped checks.
+
+| question | command | pass |
+|---|---|---|
+| story-layer lint | `node motion.mjs .` | no FAIL |
+| smooth motion | `python3 motion_check.py frames --plot` | PASS, or each flag looked at |
+| frozen frames | `ffmpeg -i out.mp4 -vf freezedetect=n=0.001:d=0.2 -f null -` | none |
+| flicker | `python3 shimmer.py <folder of consecutive frames>` | advisory (below) |
+| camera feel | `mkdir -p data && python3 camera_measure.py out.mp4 data/x.json && python3 gate.py data/x.json` (needs opencv-python; see the 12 / 15 fps note below) | inside the ranges it prints |
+| edit and sound | `python3 measure_shorts.py work <folder with the mp4> qa` (reads `work/words.json`) | framings 20-30/min (2.1 s framings = 28.6/min), median 1.8-2.5 s, longest 6 s, LUFS -15..-14, true peak <= -1, brightness 130-170, saturation 95-130 |
+
+- `shimmer.py` limits were set on another renderer. Busy textures and moving content can fail it; compare a locked, quiet stretch and judge by eye.
+- `camera_measure.py` samples at 12 fps. From a 30 fps video that spacing is uneven and the MEDIAN speed and zoom read 0.8x of the true value (tested on synthetic motion). `--fps 15` measures a 30 fps video correctly. The gate ranges came from the 12 fps default, and the reference videos' frame rate is not recorded: run both and report both when the result is near a limit.
+- `motion_check.py` thresholds were converted from 24 fps. Every dissolve or cut can raise a flag: check those by eye.
+- A word count or framing rate from the English study is a reference, not a gate, for Indonesian.
