@@ -15,7 +15,7 @@ cp "$KIT"/vendor/three.module.js "$KIT"/vendor/three.core.js "$KIT"/vendor/postp
 cp -r "$KIT"/vendor/jsm/* "$P/web/lib/jsm/"
 mkdir -p "$P/web/props"; cp "$KIT"/props/*.glb "$P/web/props/" 2>/dev/null || true   # Forma props (engine/props.ts); remake with tools/forma/build.mjs
 # no asset files: every texture, tree, sign and light is made in code (engine/diorama.ts, engine/real.ts)
-cp "$KIT"/tools/castsheet.html "$P/web/"; cp "$KIT"/tools/credits.mjs "$P/"; cp "$KIT"/tools/motion.mjs "$KIT"/tools/acts.py "$KIT"/tools/selftest.mjs "$KIT"/tools/physcheck.mjs "$P/"; cp "$KIT"/tools/render.mjs "$KIT"/tools/finish.sh "$KIT"/tools/timing.py "$KIT"/tools/shots.py "$KIT"/tools/sheet.py "$KIT"/tools/fillcheck.py "$KIT"/tools/build.mjs "$KIT"/tools/captions.py "$P/"
+cp "$KIT"/tools/castsheet.html "$P/web/"; cp "$KIT"/tools/credits.mjs "$P/"; cp "$KIT"/tools/places_test.mjs "$KIT"/tools/bench_places.mjs "$KIT"/tools/takecheck.mjs "$P/"; cp "$KIT"/tools/motion.mjs "$KIT"/tools/acts.py "$KIT"/tools/selftest.mjs "$KIT"/tools/physcheck.mjs "$P/"; cp "$KIT"/tools/render.mjs "$KIT"/tools/finish.sh "$KIT"/tools/timing.py "$KIT"/tools/shots.py "$KIT"/tools/sheet.py "$KIT"/tools/fillcheck.py "$KIT"/tools/build.mjs "$KIT"/tools/captions.py "$P/"
 cp "$KIT"/tools/preflight.sh "$P/"; cp "$KIT"/example/patterns/choreo.ts "$P/work/choreo.template.ts"   # preflight: run before a GitHub push; choreo template: copy to src/choreo.ts and adapt (docs/staging.md)
 cp "$KIT"/tools/motion_check.py "$KIT"/tools/shimmer.py "$KIT"/tools/gate.py "$KIT"/tools/camera_measure.py "$KIT"/tools/camera_compare.py "$KIT"/tools/cuts.py "$KIT"/tools/measure_shorts.py "$P/"   # checkers (docs/qa.md)
 mkdir -p "$P/fonts"; cp "$KIT"/tools/fonts/* "$P/fonts/"                    # caption font (Archivo Black, OFL)
@@ -26,7 +26,7 @@ cp "$KIT"/ci/render.yml "$P/.github/workflows/render.yml"; cp "$KIT"/ci/plan.mjs
 mkdir -p "$P/node_modules"; PW="$(npm root -g)/playwright"
 if [ -e "$P/node_modules/playwright" ]; then :; elif [ -e "$PW" ]; then ln -sf "$PW" "$P/node_modules/playwright"; else echo "WARNING: Playwright not found ($PW): run  npm i -g playwright && npx playwright install chromium  before rendering" >&2; fi
 ( cd "$P" && ALLOW_EXAMPLE_CAST=1 node build.mjs . )   # the scaffold is the kit example cast: build.mjs / render.mjs refuse to run on it until EXAMPLE_CAST = false
-if [ "$EX" != sets ]; then
+if [ "$EX" != sets ] && [ "$EX" != onetake ]; then
 echo "NOTE: src/outfits.ts is the kit EXAMPLE cast. Choose and dress the characters of YOUR story (work/PLAN.md cast table, docs/characters.md) and set EXAMPLE_CAST = false, or build.mjs / render.mjs will stop."
 echo "NOTE: src/choreo.ts is the scaffold's choreography (SCENES + sceneOfShot, read by node motion.mjs): rewrite it for YOUR shots; work/choreo.template.ts is a minimal starting point (docs/staging.md). audio/timeline.py reads TOTAL and the shots from src/story.ts; write audio/score.json (music by mood) and audio/cues.json (sounds); python3 audio/cuegen.py scaffolds both (docs/audio.md)."
 fi

@@ -394,7 +394,7 @@ export class InkPass extends Pass {
  *  camera-facing billboard (meshes with a customDepthMaterial cut-out = cast actors; alpha-tested MeshBasicMaterial
  *  effect cards) goes on NOINK. Idempotent, cheap (one traversal), safe to call every frame. */
 export function noInkFallback(root: THREE.Object3D) {
-  root.traverse((o) => {
+  root.traverseVisible((o) => {   // v24.3: hidden places (engine/places.ts) are skipped; they get the same pass on the first frame they are visible
     const m = o as THREE.Mesh;
     if (!(m.isMesh || (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine)) return;
     if (o.layers.mask === 1 << NOINK) return;

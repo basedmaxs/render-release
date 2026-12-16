@@ -16,6 +16,7 @@
 //   AXIS    at a cut at one place the camera stays on the same side of the line between the two people; ShotDef.axis = "why" lets a deliberate cross through
 //   PUSH    no more than 3 push-ins in a row;   RHYTHM  never the same move type (PUSH / PULL / ORBIT / PAN / HOLD) in two shots in a row
 //   VIA     a place change is a preset (ShotDef.via): MATCH (same shape, same spot on screen, hard cut), PUSHTHRU (surface fills the frame at the end of A and at the start of B, 1-4 frame swap), FOLLOW (one camera across the cut), dissolve 4-12 f; TRANS warns when the presets are all the same
+//   TAKE    (v24.3, stories that export TAKE from engine/onetake.ts) SKYMATCH / SKYSAME / SKYCOVER, WHIPSPEED / WHIPBLUR, TRIGGER (pillar hides 100 % of the frame at the swap, same sideways speed), LINKRUN (same link twice in a row), MOVERUN (3 of the same move in a row), LINKLEN
 //   SPEED   a move faster than 0.6 frame widths/s or 25 %/s (warning: needs MOTION_BLUR or a longer glide);   MIX  the share of each size against the reference (warning over 20 points)
 // Writes work/camera_plan.json (sizes, moves, mix) for tools/camera_compare.py.
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { pathToFileURL } from 'url';
@@ -32,6 +33,8 @@ try { [C, S, K, CL] = [await imp('choreo.js'), await imp('story.js'), await imp(
 catch (e) { console.log(`motion: cannot load the choreography (${e.message.split(' imported')[0]}).\n  A story needs src/choreo.ts exporting SCENES (scene key -> CharSpec[]) and sceneOfShot(shot) (docs/staging.md); run node build.mjs . first. Start from work/choreo.template.ts (kit: example/patterns/choreo.ts).`); process.exit(2); }
 const fps = flag('--fps', S.FPS ?? 30), maxStill = flag('--max-still', 2.0), minActive = flag('--min-active', 40), CAM = { x: 0, z: 100 }, MOVE = 0.012;
 let bad = 0; const rows = [];
+// ONE TAKE (v24.3): a story that exports TAKE (engine/onetake.ts buildTake) gets the take checks: hidden swaps match across the swap, the pillar covers the frame, the whip is fast and blurred, no link or move three times in a row
+if (S.TAKE) { const ON = await imp('onetake.js'); for (const x of ON.lintTake(S.TAKE, S, fps)) { console.log(`${x.fail ? 'TAKE   ' : 'TAKE?  '}${x.code}: ${x.msg}`); if (x.fail) bad++; } console.log(`TAKE   ${S.TAKE.legs.length} places, ${S.TAKE.swaps.length} hidden swaps: ${S.TAKE.swaps.map((w) => w.kind).join(', ')}`); }
 const sceneKey = (s) => (C.sceneOfShot ? C.sceneOfShot(s) : (s.scene ?? String(s.id)));
 const specs = (s) => C.SCENES[sceneKey(s)] ?? [];
 const flat = (a) => { const o = []; const walk = (v) => { if (typeof v === 'number') o.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (typeof x === 'number' && k !== 'step') o.push(x); else if (typeof x !== 'string' && typeof x !== 'boolean') walk(x); }); }; walk(a); return o; };
@@ -101,7 +104,7 @@ if (typeof S.camAt === 'function') {
   // a follow arrives in the middle of a move and is judged by FOLLOW below
   camRows.forEach((r, i) => {
     if (i && r.place === camRows[i - 1].place) return;
-    const s = r.s, kind = s.via?.kind, settle = kind === 'match' ? Math.min(r.b - 1, r.a + 45) : kind === 'push' ? Math.min(r.b - 1, r.a + 30) : r.a, w0 = settle - r.a;
+    const s = r.s, kind = s.via?.kind, settle = kind === 'match' ? Math.min(r.b - 1, r.a + 45) : kind === 'push' || kind === 'sky' || kind === 'whip' || kind === 'trigger' ? Math.min(r.b - 1, r.a + 30) : r.a, w0 = settle - r.a;
     if (kind === 'follow') return;
     const A = at(s, settle), size = CL.sizeOf(A.cam, A.sub);
     if (size !== 'WS' && size !== 'EWS') { console.log(`OPEN   shot ${s.id} (${r.place || 'place?'} opens): ${kind && kind !== 'dissolve' ? 'after the ' + kind + ' ' : 'starts '}as ${size}, a new place opens on a wide shot (WS / EWS) with something moving toward the lens (docs/camera.md)`); bad++; }

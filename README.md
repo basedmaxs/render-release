@@ -3,7 +3,7 @@
 Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080×1920, 30 fps, 55-75 detik, dibuat dengan kode):
 
 1. **Server render di GitHub Actions.** Runner GitHub punya Chromium dan Whisper, sandbox tidak. Dari sini dijalankan render per potongan, pengecekan gambar (`stills`), pencocokan suara ke naskah (`timing`), render dunia dan properti kit, serta penerbitan MP4 jadi.
-2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (v24.2), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
+2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (v24.3), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
 
 ![contoh: delapan frame dari proyek contoh "kereta"](images/example_kereta.jpg)
 
@@ -17,12 +17,12 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
 | `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `engine/`, `tools/`, `docs/`, `example/`, `references/`, `props/`, `fonts/`, `ci/` |
-| `skill-releases/ricksmatch_v24_2.skill` | skill sebagai satu file (zip) untuk dipasang |
+| `skill-releases/ricksmatch_v24_3.skill` | skill sebagai satu file (zip) untuk dipasang |
 | `images/` | gambar contoh untuk README ini |
 
 `skill/ci/*.yml` dan `skill/tools/pbr_fetch.py` adalah salinan dari file yang aktif di `.github/workflows/` dan `tools/`. `python3 skill/tools/repo_sync.py status` membandingkan keduanya dengan hash blob git (lihat "Sinkronisasi").
 
-## Skill ricksmatch (v24.2)
+## Skill ricksmatch (v24.3)
 
 Dunia 3D diorama yang digambar dengan three.js, kartu karakter kartun yang menghadap kamera, kamera "pindah, mendarat, tahan" yang mengikuti kata narasi, suara dan musik yang disintesis dengan kode (tidak ada audio berhak cipta). Skill dipakai lewat percakapan: beri ide atau naskah suara, skill membuat cast, rencana shot, render, dan MP4.
 
@@ -31,6 +31,7 @@ Dunia 3D diorama yang digambar dengan three.js, kartu karakter kartun yang mengh
 - **v24.0, cast foziscribe.** Orang kartun di atas kerangka 3D sungguhan (bisa menoleh, berjalan tanpa kaki meluncur, duduk, dan berakting mengikuti wajah dan kata): 53 nama pakaian menurut era, 33 topi, 20 wajah, 22 pose, properti 3D di tangan. Cast lama dihapus.
 - **v24.1, tata bahasa kamera yang dicek.** `node motion.mjs .` memeriksa pembukaan lokasi baru (WS/EWS dengan sesuatu yang bergerak ke arah lensa), jump cut, lompatan sumbu 180°, batas 3 push-in berturut-turut dan ritme gerak. `tools/camera_compare.py` mengukur video hasil render dan membandingkannya dengan 20 video referensi.
 - **v24.2, kamera lebih sinematik.** Rack focus ke benda yang disebut narasi, preset pergantian lokasi (match cut, push-through, follow, di samping dissolve), dan handheld sangat halus (diam pada shot payoff dan reaksi).
+- **v24.3, enam lokasi dalam satu take.** `engine/places.ts` hanya membangun, menyinari, dan menggambar lokasi shot yang sedang tampil (boot contoh `sets` dari 12-18 detik jadi 0,3 detik). `engine/onetake.ts` berpindah lokasi tanpa cut, tanpa dissolve, dan dengan satu slot render: kamera sendiri menyembunyikan pergantian (`sky` tilt ke langit, `whip` pan dengan blur, `trigger` pilar yang menyapu lensa). Lint menggagalkan link yang sama dua kali berturut-turut dan tiga gerakan sejenis berturut-turut. Terukur: pulau yang tak tampil tidak memperlambat frame; yang mahal adalah slot render kedua (sekitar 2 kali waktu, +770 MB).
 
 ![53 nama pakaian dalam wardrobe.ts](images/wardrobe.jpg)
 
@@ -42,11 +43,12 @@ Dunia 3D diorama yang digambar dengan three.js, kartu karakter kartun yang mengh
 
 ## Memakai skill
 
-Pasang `skill-releases/ricksmatch_v24_2.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
+Pasang `skill-releases/ricksmatch_v24_3.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
 
 ```bash
 bash skill/tools/setup.sh ./proyek            # proyek dari contoh "kereta" (cast contoh, tulis cast sendiri)
 bash skill/tools/setup.sh ./proyek sets       # kerangka pengembangan set/dunia, tanpa cast
+bash skill/tools/setup.sh ./proyek onetake    # enam lokasi dalam satu take tanpa cut (node takecheck.mjs .)
 cd proyek
 node build.mjs . && node selftest.mjs .       # build + 38 tes
 node motion.mjs .                             # cek koreografi dan kamera (satu detik, tanpa browser)
@@ -54,7 +56,7 @@ node render.mjs stills 100,400                # gambar uji (butuh Chromium)
 python3 camera_compare.py out/short.mp4       # bandingkan kamera dengan referensi
 ```
 
-Dokumen utama ada di `skill/docs/`: `characters.md` (cast), `staging.md` (akting dan koreografi), `camera.md` (kamera, rack focus, preset transisi, handheld), `story-layer.md` (berkas cerita), `github-support.md` (alur GitHub).
+Dokumen utama ada di `skill/docs/`: `characters.md` (cast), `staging.md` (akting dan koreografi), `camera.md` (kamera, rack focus, preset transisi, handheld, satu take), `story-layer.md` (berkas cerita), `github-support.md` (alur GitHub).
 
 ## Workflow
 
@@ -74,7 +76,7 @@ Dokumen utama ada di `skill/docs/`: `characters.md` (cast), `staging.md` (akting
 | `v1.0` | rilis biasa | zip proyek yang dibaca `render.yml` |
 | `support-out` | pre-release | hasil kecil: lembar gambar, `timing_*.zip`, laporan QA, hasil `world` dan `textures` |
 | `videos` | pre-release | MP4 jadi; belum ada sampai `gh_support.sh setup` dijalankan |
-| `skill-v24.2` | pre-release | catatan rilis skill; file unduhannya ada di `skill-releases/` |
+| `skill-v24.3` | pre-release | catatan rilis skill; file unduhannya ada di `skill-releases/` |
 
 ## Aturan penting
 

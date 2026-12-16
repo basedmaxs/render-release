@@ -113,7 +113,7 @@ class Slot {
     this.target.copy(this.world.update(id, f, cam, this.scene));
     const cs = STORY.camAt ? STORY.camAt(id, f) : null;   // rack focus (landhold.ts rackFocus): camAt() may name a focus point other than the look point
     this.focusPt = cs && cs.focus ? new THREE.Vector3(cs.focus[0], cs.focus[1], cs.focus[2]) : null;
-    if (REAL ? RFLAG.hand : true) { const sh = SHOTS[id - 1], am = handAmount(sh); if (am > 0) { const h = handheld(f - sh.a, sh.seed ?? id * 7919, cam.fov, 30, am); cam.rotateY(h.yaw); cam.rotateX(h.pitch); cam.rotateZ(h.roll); cam.updateMatrixWorld(); } }   // v24.2 hand-held float (engine/handheld.ts)
+    if (REAL ? RFLAG.hand : true) { const sh = SHOTS[id - 1], am = handAmount(sh); if (am > 0) { const h = handheld(f - (sh.hand0 ?? sh.a), sh.seed ?? id * 7919, cam.fov, 30, am); cam.rotateY(h.yaw); cam.rotateX(h.pitch); cam.rotateZ(h.roll); cam.updateMatrixWorld(); } }   // v24.2 hand-held float (engine/handheld.ts)
     noInkFallback(this.world.root);   // sky, clouds, smoke and cards never get lines (both looks)
     if (REAL) this.real(id);
     else gradeFor(fx.grade, SHOTS[id - 1].light);
@@ -141,6 +141,8 @@ const boot = async () => {
     return true;
   };
   window.TOTAL = TOTAL;
+  // v24.3 stats for tools/bench_places.mjs: GPU objects alive, the places each slot has built and shows
+  window.renderStats = () => slots.map((sl) => { const i = sl.renderer.info; return { geometries: i.memory.geometries, textures: i.memory.textures, programs: (i.programs || []).length, places: sl.world.places ? sl.world.places.stats() : null }; });
   window.ready = true;
 };
 boot().catch((e) => { window.err = String(e && e.stack || e); console.log('BOOT ERROR', window.err); });

@@ -32,3 +32,15 @@ The rule is enforced (FAIL), and the fix is in the script, not in the number. In
 8. **Shorter film, fewer places:** 45 s needs 5.
 9. **Last resort, a decision for the owner of the video:** `PLACES_SECONDS=15 node motion.mjs .` (and the same variable for `tools/preflight.sh` and `tools/shots.py`) asks for 1 location per 15 s instead of 10. Default stays 10; a one-set film tends to feel static.
 
+
+## Performance with 6 or more places (v24.3)
+One island per place still holds (`at = [i * 5000, 0, 0]`), but a world must not build, light and tick all of them for every frame. `engine/places.ts`:
+```ts
+this.places = new Places(R, [{ name: "canyon", at: S(0), build: canyonSet }, ...], { keep: 2 });
+// in update(): builds the place on first use, hides all others, lights and ticks only this one
+this.places.show([{ name: s.place, light: s.light }], t, cam.position);
+```
+- Each place gets its own node and its own `ColorRig`: its lights leave the shader when it is hidden (lights are never frustum-culled), `rig.swap()` scans only its island, `noInkFallback` walks only the visible subtree.
+- **Lazy:** a render chunk builds only the places its frames visit (boot of the `sets` example: 12-18 s -> 0.3 s per process). **`keep: 2`:** the 3rd place built disposes the geometry and materials of the oldest one (shared PBR texture maps stay in their cache); a place that comes back is rebuilt identically.
+- `show()` throws on an unknown place name. Every `xxxSet(root, rig, at)` must put everything under `root` (all ready-made sets do).
+- **Measured** (software GL, 1080 x 1920, `tools/bench_places.mjs`, `sets` example): the cost of a frame is the place on screen, not the islands that are out of sight (same frames, 10.4 / 8.9 / 6.8 / 7.6 s before, 11.2 / 8.9 / 6.4 / 7.5 s after), and resident memory is the same at 4 places (1772 vs 1766 MB). Hiding islands makes boot and chunk start-up fast and keeps GPU objects bounded; it does not make a frame faster. What does cost: **a second render slot** (cross-fade / push-through frame: 27-35 s and +770 MB). A take (`docs/camera.md` "One take") never uses one: six places, peak 1.56 GB.
