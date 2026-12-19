@@ -1,0 +1,11 @@
+{
+ "sections": [
+  {
+   "t0": 0.0,
+   "t1": 10.0,
+   "mood": "cheerful",
+   "name": "arrive"
+  }
+ ],
+ "ending": "resolve"
+}

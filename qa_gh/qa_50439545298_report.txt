@@ -1,0 +1,9 @@
+--- QA (empty = no black/frozen spans)
+frame=    0 fps=0.0 q=-0.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    frame=  139 fps=0.0 q=-0.0 size=N/A time=00:00:04.60 bitrate=N/A speed=8.64x    frame=  300 fps=291 q=-0.0 size=N/A time=00:00:10.00 bitrate=N/A speed=9.69x    frame=  460 fps=300 q=-0.0 size=N/A time=00:00:15.33 bitrate=N/A speed=9.99x    frame=  638 fps=314 q=-0.0 size=N/A time=00:00:21.26 bitrate=N/A speed=10.5x    [blackdetect @ 0x7f5230012740] black_start:21.0667 black_end:21.4 black_duration:0.333333
+frame=  801 fps=316 q=-0.0 size=N/A time=00:00:26.70 bitrate=N/A speed=10.5x    frame=  981 fps=323 q=-0.0 size=N/A time=00:00:32.70 bitrate=N/A speed=10.8x    frame= 1144 fps=323 q=-0.0 size=N/A time=00:00:38.13 bitrate=N/A speed=10.8x    frame= 1335 fps=330 q=-0.0 size=N/A time=00:00:44.50 bitrate=N/A speed=  11x    [freezedetect @ 0x56030ee48240] lavfi.freezedetect.freeze_start: 49
+[blackdetect @ 0x7f5230012740] black_start:49 black_end:49.4 black_duration:0.4
+    I:         -14.0 LUFS
+frames: 1627
+size bytes: 84354104
+--- CREDITS (CC BY visual assets: put these lines in the video description)
+credits.txt missing: run node credits.mjs . in the project and commit credits.txt

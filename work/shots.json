@@ -1,0 +1,287 @@
+{
+ "fps": 30,
+ "total": 1627,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 45,
+   "seconds": 1.5,
+   "size": "MS",
+   "text": "Sinta dulu selalu menunduk setiap"
+  },
+  {
+   "id": 2,
+   "a": 45,
+   "b": 122,
+   "seconds": 2.57,
+   "size": "MS",
+   "text": "kali teman sekolahnya melewati kebun di belakang rumah."
+  },
+  {
+   "id": 3,
+   "a": 122,
+   "b": 181,
+   "seconds": 1.97,
+   "size": "INSERT",
+   "text": "Setiap pagi sebelum matahari naik,"
+  },
+  {
+   "id": 4,
+   "a": 181,
+   "b": 288,
+   "seconds": 3.57,
+   "size": "WS",
+   "text": "ibunya selalu berdiri berjam-jam di antara tanaman rambat sambil"
+  },
+  {
+   "id": 5,
+   "a": 288,
+   "b": 403,
+   "seconds": 3.83,
+   "size": "MS",
+   "text": "menusuk-nusuk kelopak bunga pucat menggunakan sebatang lidi kecil."
+  },
+  {
+   "id": 6,
+   "a": 403,
+   "b": 460,
+   "seconds": 1.9,
+   "size": "MCU",
+   "text": "Teman-temannya sering mengejek,"
+  },
+  {
+   "id": 7,
+   "a": 460,
+   "b": 575,
+   "seconds": 3.83,
+   "size": "WS",
+   "text": "menyebut ibunya kurang kerjaan karena bermain dengan bunga di kebun."
+  },
+  {
+   "id": 8,
+   "a": 575,
+   "b": 611,
+   "seconds": 1.2,
+   "size": "INSERT",
+   "text": "Sinta tidak pernah tahu,"
+  },
+  {
+   "id": 9,
+   "a": 611,
+   "b": 730,
+   "seconds": 3.97,
+   "size": "MS",
+   "text": "bahwa setiap sentuhan halus di tangan ibunya bernilai jutaan rupiah."
+  },
+  {
+   "id": 10,
+   "a": 730,
+   "b": 789,
+   "seconds": 1.97,
+   "size": "EWS",
+   "text": "Tanaman itu adalah anggrek vanili,"
+  },
+  {
+   "id": 11,
+   "a": 789,
+   "b": 864,
+   "seconds": 2.5,
+   "size": "WS",
+   "text": "penghasil rempah termahal kedua di dunia."
+  },
+  {
+   "id": 12,
+   "a": 864,
+   "b": 931,
+   "seconds": 2.23,
+   "size": "MS",
+   "text": "Di luar tanah asalnya di Meksiko,"
+  },
+  {
+   "id": 13,
+   "a": 931,
+   "b": 1056,
+   "seconds": 4.17,
+   "size": "INSERT",
+   "text": "lebah alami yang bisa menyerbuki bunga ini tidak hidup di kebun petani kita."
+  },
+  {
+   "id": 14,
+   "a": 1056,
+   "b": 1139,
+   "seconds": 2.77,
+   "size": "WS",
+   "text": "Lebih menegangkan lagi, setiap bunga vanili hanya mekar"
+  },
+  {
+   "id": 15,
+   "a": 1139,
+   "b": 1192,
+   "seconds": 1.77,
+   "size": "MS",
+   "text": "satu pagi seumur hidupnya,"
+  },
+  {
+   "id": 16,
+   "a": 1192,
+   "b": 1258,
+   "seconds": 2.2,
+   "size": "MCU",
+   "text": "lalu layu permanen saat tengah hari tiba."
+  },
+  {
+   "id": 17,
+   "a": 1258,
+   "b": 1356,
+   "seconds": 3.27,
+   "size": "WS",
+   "text": "Tanpa tangan sabar sang ibu yang mengangkat selaput tipis di"
+  },
+  {
+   "id": 18,
+   "a": 1356,
+   "b": 1474,
+   "seconds": 3.93,
+   "size": "INSERT",
+   "text": "dalam bunga lalu mempertemukan serbuk sarinya dengan lidi sebelum siang,"
+  },
+  {
+   "id": 19,
+   "a": 1474,
+   "b": 1627,
+   "seconds": 5.1,
+   "size": "MS",
+   "text": "tidak akan pernah ada satu pun polong vanili yang lahir untuk dapur dunia."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 45,
+   "kind": "move",
+   "whoosh_at": 42,
+   "whoosh_s": 1.4
+  },
+  {
+   "into": 3,
+   "at": 122,
+   "kind": "cut on action",
+   "whoosh_at": 119,
+   "whoosh_s": 3.967
+  },
+  {
+   "into": 4,
+   "at": 181,
+   "kind": "move",
+   "whoosh_at": 178,
+   "whoosh_s": 5.933
+  },
+  {
+   "into": 5,
+   "at": 288,
+   "kind": "move",
+   "whoosh_at": 285,
+   "whoosh_s": 9.5
+  },
+  {
+   "into": 6,
+   "at": 403,
+   "kind": "cut on action",
+   "whoosh_at": 400,
+   "whoosh_s": 13.333
+  },
+  {
+   "into": 7,
+   "at": 460,
+   "kind": "move",
+   "whoosh_at": 457,
+   "whoosh_s": 15.233
+  },
+  {
+   "into": 8,
+   "at": 575,
+   "kind": "cut on action",
+   "whoosh_at": 572,
+   "whoosh_s": 19.067
+  },
+  {
+   "into": 9,
+   "at": 611,
+   "kind": "move",
+   "whoosh_at": 608,
+   "whoosh_s": 20.267
+  },
+  {
+   "into": 10,
+   "at": 730,
+   "kind": "move",
+   "whoosh_at": 727,
+   "whoosh_s": 24.233
+  },
+  {
+   "into": 11,
+   "at": 789,
+   "kind": "cut on action",
+   "whoosh_at": 786,
+   "whoosh_s": 26.2
+  },
+  {
+   "into": 12,
+   "at": 864,
+   "kind": "move",
+   "whoosh_at": 861,
+   "whoosh_s": 28.7
+  },
+  {
+   "into": 13,
+   "at": 931,
+   "kind": "cut on action",
+   "whoosh_at": 928,
+   "whoosh_s": 30.933
+  },
+  {
+   "into": 14,
+   "at": 1056,
+   "kind": "move",
+   "whoosh_at": 1053,
+   "whoosh_s": 35.1
+  },
+  {
+   "into": 15,
+   "at": 1139,
+   "kind": "move",
+   "whoosh_at": 1136,
+   "whoosh_s": 37.867
+  },
+  {
+   "into": 16,
+   "at": 1192,
+   "kind": "cut on action",
+   "whoosh_at": 1189,
+   "whoosh_s": 39.633
+  },
+  {
+   "into": 17,
+   "at": 1258,
+   "kind": "move",
+   "whoosh_at": 1255,
+   "whoosh_s": 41.833
+  },
+  {
+   "into": 18,
+   "at": 1356,
+   "kind": "cut on action",
+   "whoosh_at": 1353,
+   "whoosh_s": 45.1
+  },
+  {
+   "into": 19,
+   "at": 1474,
+   "kind": "move",
+   "whoosh_at": 1471,
+   "whoosh_s": 49.033
+  }
+ ]
+}

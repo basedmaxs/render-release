@@ -1,0 +1,158 @@
+{
+ "duration": 53.52,
+ "frames30": 1606,
+ "lang": "id",
+ "source": "whisper (no prompt) + hand-merged hyphen/space splits",
+ "segments": [
+  [
+   0.299583,
+   4.09346
+  ],
+  [
+   4.41387,
+   6.236
+  ],
+  [
+   6.36533,
+   13.4801
+  ],
+  [
+   13.8508,
+   15.4324
+  ],
+  [
+   15.6739,
+   19.1895
+  ],
+  [
+   19.5505,
+   22.759
+  ],
+  [
+   22.999,
+   24.3399
+  ],
+  [
+   24.7287,
+   26.4639
+  ],
+  [
+   26.6683,
+   29.1774
+  ],
+  [
+   29.4705,
+   31.1476
+  ],
+  [
+   31.3594,
+   35.1985
+  ],
+  [
+   35.5781,
+   39.9178
+  ],
+  [
+   40.0759,
+   41.9743
+  ],
+  [
+   42.3447,
+   45.0757
+  ],
+  [
+   45.2033,
+   46.1377
+  ],
+  [
+   46.3307,
+   49.2347
+  ],
+  [
+   49.5291,
+   53.1625
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Sinta dulu selalu menunduk setiap kali teman sekolahnya melewati kebun di belakang rumah.",
+   "s": 0.0,
+   "e": 3.94
+  },
+  {
+   "text": "Setiap pagi sebelum matahari naik,",
+   "s": 4.4,
+   "e": 6.16
+  },
+  {
+   "text": "ibunya selalu berdiri berjam-jam di antara tanaman rambat sambil menusuk-nusuk kelopak bunga pucat menggunakan sebatang lidi kecil.",
+   "s": 6.38,
+   "e": 13.4
+  },
+  {
+   "text": "Teman-temannya sering mengejek,",
+   "s": 13.76,
+   "e": 15.3
+  },
+  {
+   "text": "menyebut ibunya kurang kerjaan karena bermain dengan bunga di kebun.",
+   "s": 15.66,
+   "e": 19.12
+  },
+  {
+   "text": "Sinta tidak pernah tahu,",
+   "s": 19.5,
+   "e": 20.7
+  },
+  {
+   "text": "bahwa setiap sentuhan halus di tangan ibunya bernilai jutaan rupiah.",
+   "s": 20.7,
+   "e": 24.2
+  },
+  {
+   "text": "Tanaman itu adalah anggrek vanili,",
+   "s": 24.66,
+   "e": 26.36
+  },
+  {
+   "text": "penghasil rempah termahal kedua di dunia.",
+   "s": 26.62,
+   "e": 29.12
+  },
+  {
+   "text": "Di luar tanah asalnya di Meksiko,",
+   "s": 29.12,
+   "e": 31.08
+  },
+  {
+   "text": "lebah alami yang bisa menyerbuki bunga ini tidak hidup di kebun petani kita.",
+   "s": 31.36,
+   "e": 35.08
+  },
+  {
+   "text": "Lebih menegangkan lagi,",
+   "s": 35.54,
+   "e": 36.58
+  },
+  {
+   "text": "setiap bunga vanili hanya mekar satu pagi seumur hidupnya,",
+   "s": 36.82,
+   "e": 39.86
+  },
+  {
+   "text": "lalu layu permanen saat tengah hari tiba.",
+   "s": 40.08,
+   "e": 41.9
+  },
+  {
+   "text": "Tanpa tangan sabar sang ibu yang mengangkat selaput tipis di dalam bunga lalu mempertemukan serbuk sarinya dengan lidi sebelum siang,",
+   "s": 42.28,
+   "e": 49.2
+  },
+  {
+   "text": "tidak akan pernah ada satu pun polong vanili yang lahir untuk dapur dunia.",
+   "s": 49.48,
+   "e": 53.12
+  }
+ ]
+}
