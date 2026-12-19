@@ -1,0 +1,9 @@
+{"sections": [
+ {"t0": 0.0,  "t1": 8.4,   "mood": "tense",     "name": "lari",     "key": "A", "mode": "minor",  "bpm": 112, "intensity": 0.65},
+ {"t0": 8.4,  "t1": 16.0,  "mood": "mystery",   "name": "pompa",    "key": "D", "mode": "dorian", "bpm": 76,  "intensity": 0.55},
+ {"t0": 16.0, "t1": 25.6,  "mood": "sad",       "name": "es",       "key": "E", "mode": "minor",  "bpm": 64,  "intensity": 0.55, "arc": "build"},
+ {"t0": 25.6, "t1": 31.7,  "mood": "warm",      "name": "fajar",    "key": "G", "mode": "major",  "bpm": 84,  "intensity": 0.7},
+ {"t0": 31.7, "t1": 36.5,  "mood": "sad",       "name": "ladang",   "key": "B", "mode": "minor",  "bpm": 60,  "intensity": 0.4},
+ {"t0": 36.5, "t1": 50.0,  "mood": "explainer", "name": "rahasia",  "key": "C", "mode": "major",  "bpm": 100, "intensity": 0.55},
+ {"t0": 50.0, "t1": 58.23, "mood": "wonder",    "name": "selimut",  "key": "C", "mode": "lydian", "bpm": 84,  "intensity": 0.65, "end": "ring"}],
+ "ending": "resolve", "dips": [{"t0": 36.6, "t1": 37.4, "db": -4}]}

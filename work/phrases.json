@@ -1,0 +1,171 @@
+{
+ "duration": 57.546,
+ "frames30": 1726,
+ "lang": "id",
+ "source": "whisper (heard words) snapped to the script by letter alignment",
+ "segments": [
+  [
+   0.296792,
+   4.65417
+  ],
+  [
+   4.77738,
+   8.24958
+  ],
+  [
+   8.5785,
+   10.9437
+  ],
+  [
+   11.2263,
+   14.6729
+  ],
+  [
+   15.1348,
+   16.011
+  ],
+  [
+   16.1458,
+   19.3747
+  ],
+  [
+   19.7585,
+   20.8028
+  ],
+  [
+   20.9275,
+   22.9374
+  ],
+  [
+   23.076,
+   25.3975
+  ],
+  [
+   25.7479,
+   27.0928
+  ],
+  [
+   27.2535,
+   28.668
+  ],
+  [
+   28.8785,
+   31.6006
+  ],
+  [
+   31.837,
+   36.3091
+  ],
+  [
+   36.7148,
+   39.9848
+  ],
+  [
+   40.2556,
+   43.9691
+  ],
+  [
+   44.4163,
+   49.0573
+  ],
+  [
+   49.4217,
+   52.4699
+  ],
+  [
+   52.5982,
+   55.5392
+  ],
+  [
+   55.6649,
+   57.2236
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Tegar berlari menembus kabut malam sambil berteriak meminta pemilik kebun mematikan pompa air.",
+   "s": 0.022,
+   "e": 4.547
+  },
+  {
+   "text": "Suhu di lereng gunung itu baru saja anjlok hingga minus lima derajat celsius.",
+   "s": 4.74,
+   "e": 8.189
+  },
+  {
+   "text": "Bukannya menutup tanaman stroberi dengan terpal,",
+   "s": 8.535,
+   "e": 10.87
+  },
+  {
+   "text": "sang pemilik kebun justru menyalakan penyiram air sepanjang malam.",
+   "s": 11.203,
+   "e": 14.67
+  },
+  {
+   "text": "Dalam satu jam,",
+   "s": 15.042,
+   "e": 15.863
+  },
+  {
+   "text": "seluruh daun dan bunga berubah menjadi patung es bening yang kaku.",
+   "s": 16.251,
+   "e": 19.268
+  },
+  {
+   "text": "Tegar nyaris menangis,",
+   "s": 19.707,
+   "e": 20.739
+  },
+  {
+   "text": "yakin kebun tempat ia mencari nafkah baru saja dihancurkan oleh pemiliknya sendiri.",
+   "s": 21.006,
+   "e": 25.346
+  },
+  {
+   "text": "Namun saat matahari terbit dan lapisan es itu mencair,",
+   "s": 25.684,
+   "e": 28.674
+  },
+  {
+   "text": "seluruh kebun stroberi mereka tetap hijau segar,",
+   "s": 28.696,
+   "e": 31.576
+  },
+  {
+   "text": "sementara ladang kering milik tetangga di seberang bukit menghitam mati terbakar dingin.",
+   "s": 31.87,
+   "e": 36.253
+  },
+  {
+   "text": "Ternyata,",
+   "s": 36.639,
+   "e": 37.101
+  },
+  {
+   "text": "saat air cair membeku menjadi es di permukaan daun,",
+   "s": 37.13,
+   "e": 39.895
+  },
+  {
+   "text": "proses fisika itu melepaskan energi hangat bernama panas laten.",
+   "s": 40.218,
+   "e": 43.87
+  },
+  {
+   "text": "Panas yang dilepaskan terus-menerus itu menahan suhu jaringan daun tepat di angka nol derajat.",
+   "s": 44.296,
+   "e": 49.077
+  },
+  {
+   "text": "Lapisan es di luar justru bekerja seperti selimut pelindung,",
+   "s": 49.41,
+   "e": 52.311
+  },
+  {
+   "text": "mencegah cairan di dalam sel tanaman ikut membeku dan pecah oleh udara beku di sekitarnya.",
+   "s": 52.627,
+   "e": 57.067
+  }
+ ]
+}

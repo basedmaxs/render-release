@@ -1,0 +1,11 @@
+f0024.jpg              flat   61 %   biggest blob   56 %   EMPTY
+f0330.jpg              flat   50 %   biggest blob   48 %   EMPTY
+f0520.jpg              flat   50 %   biggest blob   38 %   EMPTY
+f1260.jpg              flat   64 %   biggest blob   44 %   EMPTY
+f1380.jpg              flat   62 %   biggest blob   60 %   EMPTY
+f1450.jpg              flat   65 %   biggest blob   56 %   EMPTY
+f1520.jpg              flat   45 %   biggest blob   30 %   check
+f1620.jpg              flat   45 %   biggest blob   25 %   ok
+f1700.jpg              flat   36 %   biggest blob   13 %   ok
+worst blob 60 %  (ok <= 27, check <= 37, else EMPTY)
+

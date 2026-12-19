@@ -1,0 +1,8 @@
+--- QA (empty = no black/frozen spans)
+frame=    0 fps=0.0 q=-0.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    frame=  122 fps=0.0 q=-0.0 size=N/A time=00:00:04.06 bitrate=N/A speed= 7.8x    frame=  267 fps=261 q=-0.0 size=N/A time=00:00:08.90 bitrate=N/A speed= 8.7x    frame=  398 fps=261 q=-0.0 size=N/A time=00:00:13.26 bitrate=N/A speed=8.71x    [blackdetect @ 0x7fbc78019540] black_start:15.8333 black_end:16.2333 black_duration:0.4
+frame=  544 fps=268 q=-0.0 size=N/A time=00:00:18.13 bitrate=N/A speed=8.94x    frame=  714 fps=282 q=-0.0 size=N/A time=00:00:23.80 bitrate=N/A speed= 9.4x    frame=  868 fps=286 q=-0.0 size=N/A time=00:00:28.93 bitrate=N/A speed=9.53x    frame= 1018 fps=288 q=-0.0 size=N/A time=00:00:33.93 bitrate=N/A speed=9.59x    [blackdetect @ 0x7fbc78019540] black_start:36.3333 black_end:36.7 black_duration:0.366667
+    I:         -14.0 LUFS
+frames: 1747
+size bytes: 85271260
+--- CREDITS (CC BY visual assets: put these lines in the video description)
+credits.txt missing: run node credits.mjs . in the project and commit credits.txt

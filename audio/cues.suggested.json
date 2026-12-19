@@ -1,0 +1,47 @@
+[
+ {
+  "t": 4.313,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ },
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 13.607,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ },
+ {
+  "t": 15.617,
+  "sfx": "clock_tick",
+  "level": -20,
+  "note": "word 'jam,' (check what the picture shows at this moment)",
+  "params": {
+   "n": 4
+  }
+ },
+ {
+  "t": 36.639,
+  "sfx": "sparkle",
+  "level": -22,
+  "note": "word 'Ternyata,' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 37.593,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ }
+]

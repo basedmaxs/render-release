@@ -1,0 +1,332 @@
+{
+ "fps": 30,
+ "total": 1747,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 54,
+   "seconds": 1.8,
+   "size": "MS",
+   "text": "Tegar berlari menembus kabut malam sambil"
+  },
+  {
+   "id": 2,
+   "a": 54,
+   "b": 132,
+   "seconds": 2.6,
+   "size": "MS",
+   "text": "berteriak meminta pemilik kebun mematikan pompa air."
+  },
+  {
+   "id": 3,
+   "a": 132,
+   "b": 246,
+   "seconds": 3.8,
+   "size": "INSERT",
+   "text": "Suhu di lereng gunung itu baru saja anjlok hingga minus lima derajat celsius."
+  },
+  {
+   "id": 4,
+   "a": 246,
+   "b": 326,
+   "seconds": 2.67,
+   "size": "WS",
+   "text": "Bukannya menutup tanaman stroberi dengan terpal,"
+  },
+  {
+   "id": 5,
+   "a": 326,
+   "b": 441,
+   "seconds": 3.83,
+   "size": "MS",
+   "text": "sang pemilik kebun justru menyalakan penyiram air sepanjang malam."
+  },
+  {
+   "id": 6,
+   "a": 441,
+   "b": 478,
+   "seconds": 1.23,
+   "size": "MCU",
+   "text": "Dalam satu jam,"
+  },
+  {
+   "id": 7,
+   "a": 478,
+   "b": 581,
+   "seconds": 3.43,
+   "size": "WS",
+   "text": "seluruh daun dan bunga berubah menjadi patung es bening yang kaku."
+  },
+  {
+   "id": 8,
+   "a": 581,
+   "b": 620,
+   "seconds": 1.3,
+   "size": "INSERT",
+   "text": "Tegar nyaris menangis,"
+  },
+  {
+   "id": 9,
+   "a": 620,
+   "b": 688,
+   "seconds": 2.27,
+   "size": "MS",
+   "text": "yakin kebun tempat ia mencari nafkah baru"
+  },
+  {
+   "id": 10,
+   "a": 688,
+   "b": 761,
+   "seconds": 2.43,
+   "size": "EWS",
+   "text": "saja dihancurkan oleh pemiliknya sendiri."
+  },
+  {
+   "id": 11,
+   "a": 761,
+   "b": 851,
+   "seconds": 3.0,
+   "size": "WS",
+   "text": "Namun saat matahari terbit dan lapisan es itu mencair,"
+  },
+  {
+   "id": 12,
+   "a": 851,
+   "b": 946,
+   "seconds": 3.17,
+   "size": "MS",
+   "text": "seluruh kebun stroberi mereka tetap hijau segar,"
+  },
+  {
+   "id": 13,
+   "a": 946,
+   "b": 1012,
+   "seconds": 2.2,
+   "size": "INSERT",
+   "text": "sementara ladang kering milik tetangga di seberang"
+  },
+  {
+   "id": 14,
+   "a": 1012,
+   "b": 1089,
+   "seconds": 2.57,
+   "size": "WS",
+   "text": "bukit menghitam mati terbakar dingin."
+  },
+  {
+   "id": 15,
+   "a": 1089,
+   "b": 1197,
+   "seconds": 3.6,
+   "size": "MS",
+   "text": "Ternyata, saat air cair membeku menjadi es di permukaan daun,"
+  },
+  {
+   "id": 16,
+   "a": 1197,
+   "b": 1261,
+   "seconds": 2.13,
+   "size": "MCU",
+   "text": "proses fisika itu melepaskan energi"
+  },
+  {
+   "id": 17,
+   "a": 1261,
+   "b": 1319,
+   "seconds": 1.93,
+   "size": "WS",
+   "text": "hangat bernama panas laten."
+  },
+  {
+   "id": 18,
+   "a": 1319,
+   "b": 1390,
+   "seconds": 2.37,
+   "size": "INSERT",
+   "text": "Panas yang dilepaskan terus-menerus itu menahan"
+  },
+  {
+   "id": 19,
+   "a": 1390,
+   "b": 1472,
+   "seconds": 2.73,
+   "size": "MS",
+   "text": "suhu jaringan daun tepat di angka nol derajat."
+  },
+  {
+   "id": 20,
+   "a": 1472,
+   "b": 1569,
+   "seconds": 3.23,
+   "size": "EWS",
+   "text": "Lapisan es di luar justru bekerja seperti selimut pelindung,"
+  },
+  {
+   "id": 21,
+   "a": 1569,
+   "b": 1638,
+   "seconds": 2.3,
+   "size": "WS",
+   "text": "mencegah cairan di dalam sel tanaman ikut membeku"
+  },
+  {
+   "id": 22,
+   "a": 1638,
+   "b": 1747,
+   "seconds": 3.63,
+   "size": "MS",
+   "text": "dan pecah oleh udara beku di sekitarnya."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 54,
+   "kind": "move",
+   "whoosh_at": 51,
+   "whoosh_s": 1.7
+  },
+  {
+   "into": 3,
+   "at": 132,
+   "kind": "cut on action",
+   "whoosh_at": 129,
+   "whoosh_s": 4.3
+  },
+  {
+   "into": 4,
+   "at": 246,
+   "kind": "move",
+   "whoosh_at": 243,
+   "whoosh_s": 8.1
+  },
+  {
+   "into": 5,
+   "at": 326,
+   "kind": "move",
+   "whoosh_at": 323,
+   "whoosh_s": 10.767
+  },
+  {
+   "into": 6,
+   "at": 441,
+   "kind": "cut on action",
+   "whoosh_at": 438,
+   "whoosh_s": 14.6
+  },
+  {
+   "into": 7,
+   "at": 478,
+   "kind": "move",
+   "whoosh_at": 475,
+   "whoosh_s": 15.833
+  },
+  {
+   "into": 8,
+   "at": 581,
+   "kind": "cut on action",
+   "whoosh_at": 578,
+   "whoosh_s": 19.267
+  },
+  {
+   "into": 9,
+   "at": 620,
+   "kind": "move",
+   "whoosh_at": 617,
+   "whoosh_s": 20.567
+  },
+  {
+   "into": 10,
+   "at": 688,
+   "kind": "move",
+   "whoosh_at": 685,
+   "whoosh_s": 22.833
+  },
+  {
+   "into": 11,
+   "at": 761,
+   "kind": "cut on action",
+   "whoosh_at": 758,
+   "whoosh_s": 25.267
+  },
+  {
+   "into": 12,
+   "at": 851,
+   "kind": "move",
+   "whoosh_at": 848,
+   "whoosh_s": 28.267
+  },
+  {
+   "into": 13,
+   "at": 946,
+   "kind": "cut on action",
+   "whoosh_at": 943,
+   "whoosh_s": 31.433
+  },
+  {
+   "into": 14,
+   "at": 1012,
+   "kind": "move",
+   "whoosh_at": 1009,
+   "whoosh_s": 33.633
+  },
+  {
+   "into": 15,
+   "at": 1089,
+   "kind": "move",
+   "whoosh_at": 1086,
+   "whoosh_s": 36.2
+  },
+  {
+   "into": 16,
+   "at": 1197,
+   "kind": "cut on action",
+   "whoosh_at": 1194,
+   "whoosh_s": 39.8
+  },
+  {
+   "into": 17,
+   "at": 1261,
+   "kind": "move",
+   "whoosh_at": 1258,
+   "whoosh_s": 41.933
+  },
+  {
+   "into": 18,
+   "at": 1319,
+   "kind": "cut on action",
+   "whoosh_at": 1316,
+   "whoosh_s": 43.867
+  },
+  {
+   "into": 19,
+   "at": 1390,
+   "kind": "move",
+   "whoosh_at": 1387,
+   "whoosh_s": 46.233
+  },
+  {
+   "into": 20,
+   "at": 1472,
+   "kind": "move",
+   "whoosh_at": 1469,
+   "whoosh_s": 48.967
+  },
+  {
+   "into": 21,
+   "at": 1569,
+   "kind": "cut on action",
+   "whoosh_at": 1566,
+   "whoosh_s": 52.2
+  },
+  {
+   "into": 22,
+   "at": 1638,
+   "kind": "move",
+   "whoosh_at": 1635,
+   "whoosh_s": 54.5
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 12,
+   "tag": "RUN",
+   "word": "berlari",
+   "beat": "acts: [{kind:'run', from, to}] + walk {from,to,start,end} at 3+ m/s",
+   "phrase": 1
+  },
+  {
+   "f": 61,
+   "tag": "CHEER / LAUGH",
+   "word": "berteriak",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 1
+  },
+  {
+   "f": 101,
+   "tag": "USE / TOUCH",
+   "word": "mematikan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 1
+  },
+  {
+   "f": 139,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 253,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 378,
+   "tag": "USE / TOUCH",
+   "word": "menyalakan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 4
+  },
+  {
+   "f": 448,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 485,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 588,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 663,
+   "tag": "LOOK",
+   "word": "mencari",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 8
+  },
+  {
+   "f": 768,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 858,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 953,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 1096,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1111,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1204,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1385,
+   "tag": "USE / TOUCH",
+   "word": "menahan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 15
+  },
+  {
+   "f": 1479,
+   "tag": "INVENT",
+   "phrase": 16
+  },
+  {
+   "f": 1576,
+   "tag": "INVENT",
+   "phrase": 17
+  }
+ ]
+}
