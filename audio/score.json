@@ -1,0 +1,68 @@
+{
+ "sections": [
+  {
+   "t0": 0.0,
+   "t1": 8.0,
+   "mood": "tense",
+   "name": "asap",
+   "key": "D",
+   "mode": "minor",
+   "bpm": 92,
+   "intensity": 0.55
+  },
+  {
+   "t0": 8.0,
+   "t1": 21.0,
+   "mood": "tense",
+   "name": "busa naik",
+   "intensity": 0.85,
+   "arc": "build"
+  },
+  {
+   "t0": 21.0,
+   "t1": 27.4,
+   "mood": "mystery",
+   "name": "salah paham",
+   "intensity": 0.55,
+   "bpm": 96
+  },
+  {
+   "t0": 27.4,
+   "t1": 31.4,
+   "mood": "silence",
+   "name": "hening"
+  },
+  {
+   "t0": 31.4,
+   "t1": 36.6,
+   "mood": "wonder",
+   "name": "kempis",
+   "intensity": 0.8,
+   "bpm": 88
+  },
+  {
+   "t0": 36.6,
+   "t1": 52.8,
+   "mood": "explainer",
+   "name": "sains",
+   "intensity": 0.6,
+   "bpm": 100
+  },
+  {
+   "t0": 52.8,
+   "t1": 60.0,
+   "mood": "warm",
+   "name": "selamat",
+   "intensity": 0.75,
+   "arc": "flat"
+  }
+ ],
+ "ending": "resolve",
+ "dips": [
+  {
+   "t0": 31.5,
+   "t1": 32.2,
+   "db": -5
+  }
+ ]
+}

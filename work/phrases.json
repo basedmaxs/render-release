@@ -1,0 +1,188 @@
+{
+ "duration": 60.048,
+ "frames30": 1801,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.317042,
+   2.1825
+  ],
+  [
+   2.55833,
+   6.52729
+  ],
+  [
+   6.83763,
+   9.17683
+  ],
+  [
+   9.40746,
+   13.9012
+  ],
+  [
+   14.2729,
+   15.552
+  ],
+  [
+   15.7288,
+   18.5135
+  ],
+  [
+   18.7426,
+   21.271
+  ],
+  [
+   21.6132,
+   22.5246
+  ],
+  [
+   22.7342,
+   23.8607
+  ],
+  [
+   24.0032,
+   24.7077
+  ],
+  [
+   24.8972,
+   27.5264
+  ],
+  [
+   27.8946,
+   28.2828
+  ],
+  [
+   28.5177,
+   29.4611
+  ],
+  [
+   29.7029,
+   31.3888
+  ],
+  [
+   31.5959,
+   36.4321
+  ],
+  [
+   37.0775,
+   42.9327
+  ],
+  [
+   43.5432,
+   45.6335
+  ],
+  [
+   45.82,
+   46.9505
+  ],
+  [
+   47.148,
+   49.8013
+  ],
+  [
+   50.2198,
+   52.4384
+  ],
+  [
+   52.7897,
+   57.2812
+  ],
+  [
+   57.5568,
+   59.6876
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "ngepul pekat di dapur tungku yang sempit.",
+   "s": 0.0,
+   "e": 2.24
+  },
+  {
+   "text": "Nadia mundur dengan wajah pucat saat melihat wajan raksasa berisi air nira mendidih hebat.",
+   "s": 2.36,
+   "e": 6.56
+  },
+  {
+   "text": "Busa putih tebal tiba -tiba naik begitu cepat,",
+   "s": 6.84,
+   "e": 9.2
+  },
+  {
+   "text": "nyaris meluap memadamkan api sekaligus mengancam hasil kerja ibunya selama enam jam penuh.",
+   "s": 9.42,
+   "e": 13.88
+  },
+  {
+   "text": "Ditengah kepanikan itu,",
+   "s": 14.22,
+   "e": 15.42
+  },
+  {
+   "text": "ibunya justru mengambil sejumput parutan kelapa segar lalu menaburkannya langsung ke tengah busa panas.",
+   "s": 15.74,
+   "e": 21.2
+  },
+  {
+   "text": "Nadia sempat menjerit,",
+   "s": 21.6,
+   "e": 22.54
+  },
+  {
+   "text": "mengira ibunya salah ambil bahan dan baru saja mengotori seluruh masakan gula aren mereka.",
+   "s": 22.76,
+   "e": 27.44
+  },
+  {
+   "text": "Namun,",
+   "s": 27.44,
+   "e": 28.22
+  },
+  {
+   "text": "dalam hitungan dua detik,",
+   "s": 28.46,
+   "e": 29.5
+  },
+  {
+   "text": "kejadian mengejutkan terjadi.",
+   "s": 29.5,
+   "e": 31.32
+  },
+  {
+   "text": "Gunungan busa yang nyaris tumpah itu mendadak kempis dan rata kembali seperti ditarik ke bawah.",
+   "s": 31.56,
+   "e": 36.44
+  },
+  {
+   "text": "Ternyata,",
+   "s": 36.98,
+   "e": 37.48
+  },
+  {
+   "text": "busa nira terbentuk oleh protein alami yang mengikat gelembung udara lewat tegangan permukaan air.",
+   "s": 37.88,
+   "e": 42.84
+  },
+  {
+   "text": "Begitu minyak alami dari parutan kelapa menyentuh cairan panas,",
+   "s": 43.44,
+   "e": 46.88
+  },
+  {
+   "text": "lapisan lemaknya langsung memutus tegangan tersebut dan memecahkan ribuan gelembung sekaligus.",
+   "s": 47.16,
+   "e": 52.34
+  },
+  {
+   "text": "Satu cubitan kecil bahan dapur itu menyelamatkan seluruh penghasilan mereka malam itu,",
+   "s": 52.34,
+   "e": 57.18
+  },
+  {
+   "text": "tanpa mengubah rasa manis gula sedikit pun.",
+   "s": 57.18,
+   "e": 59.56
+  }
+ ]
+}

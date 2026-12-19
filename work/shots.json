@@ -1,0 +1,362 @@
+{
+ "fps": 30,
+ "total": 1822,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 61,
+   "seconds": 2.03,
+   "size": "MS",
+   "text": "ngepul pekat di dapur tungku yang sempit."
+  },
+  {
+   "id": 2,
+   "a": 61,
+   "b": 120,
+   "seconds": 1.97,
+   "size": "MS",
+   "text": "Nadia mundur dengan wajah pucat saat melihat"
+  },
+  {
+   "id": 3,
+   "a": 120,
+   "b": 195,
+   "seconds": 2.5,
+   "size": "INSERT",
+   "text": "wajan raksasa berisi air nira mendidih hebat."
+  },
+  {
+   "id": 4,
+   "a": 195,
+   "b": 273,
+   "seconds": 2.6,
+   "size": "WS",
+   "text": "Busa putih tebal tiba -tiba naik begitu cepat,"
+  },
+  {
+   "id": 5,
+   "a": 273,
+   "b": 345,
+   "seconds": 2.4,
+   "size": "MS",
+   "text": "nyaris meluap memadamkan api sekaligus mengancam"
+  },
+  {
+   "id": 6,
+   "a": 345,
+   "b": 417,
+   "seconds": 2.4,
+   "size": "MCU",
+   "text": "hasil kerja ibunya selama enam jam penuh."
+  },
+  {
+   "id": 7,
+   "a": 417,
+   "b": 462,
+   "seconds": 1.5,
+   "size": "WS",
+   "text": "Ditengah kepanikan itu,"
+  },
+  {
+   "id": 8,
+   "a": 462,
+   "b": 550,
+   "seconds": 2.93,
+   "size": "INSERT",
+   "text": "ibunya justru mengambil sejumput parutan kelapa segar"
+  },
+  {
+   "id": 9,
+   "a": 550,
+   "b": 638,
+   "seconds": 2.93,
+   "size": "MS",
+   "text": "lalu menaburkannya langsung ke tengah busa panas."
+  },
+  {
+   "id": 10,
+   "a": 638,
+   "b": 673,
+   "seconds": 1.17,
+   "size": "EWS",
+   "text": "Nadia sempat menjerit,"
+  },
+  {
+   "id": 11,
+   "a": 673,
+   "b": 718,
+   "seconds": 1.5,
+   "size": "WS",
+   "text": "mengira ibunya salah ambil"
+  },
+  {
+   "id": 12,
+   "a": 718,
+   "b": 813,
+   "seconds": 3.17,
+   "size": "MS",
+   "text": "bahan dan baru saja mengotori seluruh masakan gula aren mereka."
+  },
+  {
+   "id": 13,
+   "a": 813,
+   "b": 875,
+   "seconds": 2.07,
+   "size": "INSERT",
+   "text": "Namun, dalam hitungan dua detik,"
+  },
+  {
+   "id": 14,
+   "a": 875,
+   "b": 937,
+   "seconds": 2.07,
+   "size": "WS",
+   "text": "kejadian mengejutkan terjadi."
+  },
+  {
+   "id": 15,
+   "a": 937,
+   "b": 1015,
+   "seconds": 2.6,
+   "size": "MS",
+   "text": "Gunungan busa yang nyaris tumpah itu mendadak kempis"
+  },
+  {
+   "id": 16,
+   "a": 1015,
+   "b": 1099,
+   "seconds": 2.8,
+   "size": "MCU",
+   "text": "dan rata kembali seperti ditarik ke bawah."
+  },
+  {
+   "id": 17,
+   "a": 1099,
+   "b": 1205,
+   "seconds": 3.53,
+   "size": "WS",
+   "text": "Ternyata, busa nira terbentuk oleh protein alami yang mengikat"
+  },
+  {
+   "id": 18,
+   "a": 1205,
+   "b": 1293,
+   "seconds": 2.93,
+   "size": "INSERT",
+   "text": "gelembung udara lewat tegangan permukaan air."
+  },
+  {
+   "id": 19,
+   "a": 1293,
+   "b": 1405,
+   "seconds": 3.73,
+   "size": "MS",
+   "text": "Begitu minyak alami dari parutan kelapa menyentuh cairan panas,"
+  },
+  {
+   "id": 20,
+   "a": 1405,
+   "b": 1484,
+   "seconds": 2.63,
+   "size": "EWS",
+   "text": "lapisan lemaknya langsung memutus tegangan tersebut"
+  },
+  {
+   "id": 21,
+   "a": 1484,
+   "b": 1560,
+   "seconds": 2.53,
+   "size": "WS",
+   "text": "dan memecahkan ribuan gelembung sekaligus."
+  },
+  {
+   "id": 22,
+   "a": 1560,
+   "b": 1608,
+   "seconds": 1.6,
+   "size": "MS",
+   "text": "Satu cubitan kecil"
+  },
+  {
+   "id": 23,
+   "a": 1608,
+   "b": 1705,
+   "seconds": 3.23,
+   "size": "INSERT",
+   "text": "bahan dapur itu menyelamatkan seluruh penghasilan mereka malam itu,"
+  },
+  {
+   "id": 24,
+   "a": 1705,
+   "b": 1822,
+   "seconds": 3.9,
+   "size": "WS",
+   "text": "tanpa mengubah rasa manis gula sedikit pun."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 61,
+   "kind": "move",
+   "whoosh_at": 58,
+   "whoosh_s": 1.933
+  },
+  {
+   "into": 3,
+   "at": 120,
+   "kind": "cut on action",
+   "whoosh_at": 117,
+   "whoosh_s": 3.9
+  },
+  {
+   "into": 4,
+   "at": 195,
+   "kind": "move",
+   "whoosh_at": 192,
+   "whoosh_s": 6.4
+  },
+  {
+   "into": 5,
+   "at": 273,
+   "kind": "move",
+   "whoosh_at": 270,
+   "whoosh_s": 9.0
+  },
+  {
+   "into": 6,
+   "at": 345,
+   "kind": "cut on action",
+   "whoosh_at": 342,
+   "whoosh_s": 11.4
+  },
+  {
+   "into": 7,
+   "at": 417,
+   "kind": "move",
+   "whoosh_at": 414,
+   "whoosh_s": 13.8
+  },
+  {
+   "into": 8,
+   "at": 462,
+   "kind": "cut on action",
+   "whoosh_at": 459,
+   "whoosh_s": 15.3
+  },
+  {
+   "into": 9,
+   "at": 550,
+   "kind": "move",
+   "whoosh_at": 547,
+   "whoosh_s": 18.233
+  },
+  {
+   "into": 10,
+   "at": 638,
+   "kind": "move",
+   "whoosh_at": 635,
+   "whoosh_s": 21.167
+  },
+  {
+   "into": 11,
+   "at": 673,
+   "kind": "cut on action",
+   "whoosh_at": 670,
+   "whoosh_s": 22.333
+  },
+  {
+   "into": 12,
+   "at": 718,
+   "kind": "move",
+   "whoosh_at": 715,
+   "whoosh_s": 23.833
+  },
+  {
+   "into": 13,
+   "at": 813,
+   "kind": "cut on action",
+   "whoosh_at": 810,
+   "whoosh_s": 27.0
+  },
+  {
+   "into": 14,
+   "at": 875,
+   "kind": "move",
+   "whoosh_at": 872,
+   "whoosh_s": 29.067
+  },
+  {
+   "into": 15,
+   "at": 937,
+   "kind": "move",
+   "whoosh_at": 934,
+   "whoosh_s": 31.133
+  },
+  {
+   "into": 16,
+   "at": 1015,
+   "kind": "cut on action",
+   "whoosh_at": 1012,
+   "whoosh_s": 33.733
+  },
+  {
+   "into": 17,
+   "at": 1099,
+   "kind": "move",
+   "whoosh_at": 1096,
+   "whoosh_s": 36.533
+  },
+  {
+   "into": 18,
+   "at": 1205,
+   "kind": "cut on action",
+   "whoosh_at": 1202,
+   "whoosh_s": 40.067
+  },
+  {
+   "into": 19,
+   "at": 1293,
+   "kind": "move",
+   "whoosh_at": 1290,
+   "whoosh_s": 43.0
+  },
+  {
+   "into": 20,
+   "at": 1405,
+   "kind": "move",
+   "whoosh_at": 1402,
+   "whoosh_s": 46.733
+  },
+  {
+   "into": 21,
+   "at": 1484,
+   "kind": "cut on action",
+   "whoosh_at": 1481,
+   "whoosh_s": 49.367
+  },
+  {
+   "into": 22,
+   "at": 1560,
+   "kind": "move",
+   "whoosh_at": 1557,
+   "whoosh_s": 51.9
+  },
+  {
+   "into": 23,
+   "at": 1608,
+   "kind": "cut on action",
+   "whoosh_at": 1605,
+   "whoosh_s": 53.5
+  },
+  {
+   "into": 24,
+   "at": 1705,
+   "kind": "move",
+   "whoosh_at": 1702,
+   "whoosh_s": 56.733
+  }
+ ]
+}
