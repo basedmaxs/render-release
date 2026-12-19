@@ -1,0 +1,40 @@
+[
+ {
+  "t": 4.5,
+  "sfx": "slam",
+  "level": -11,
+  "note": "word 'pintu' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 19.44,
+  "sfx": "clock_tick",
+  "level": -20,
+  "note": "word 'jam' (check what the picture shows at this moment)",
+  "params": {
+   "n": 4
+  }
+ },
+ {
+  "t": 19.62,
+  "sfx": "snore",
+  "level": -22,
+  "note": "word 'tidur,' (check what the picture shows at this moment)",
+  "params": {
+   "n": 2
+  }
+ },
+ {
+  "t": 32.22,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ }
+]

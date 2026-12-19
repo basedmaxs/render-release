@@ -1,0 +1,260 @@
+[
+ {
+  "t": 0.0,
+  "sfx": "crickets",
+  "kind": "bed",
+  "dur": 13.7,
+  "level": -28,
+  "note": "night outside, kamar to jalan"
+ },
+ {
+  "t": 0.0,
+  "sfx": "room",
+  "kind": "bed",
+  "dur": 6.6,
+  "level": -30,
+  "note": "quiet room tone, the house asleep"
+ },
+ {
+  "t": 0.3,
+  "sfx": "clock_tick",
+  "level": -15,
+  "params": {
+   "n": 6
+  },
+  "note": "the wall clock at three"
+ },
+ {
+  "t": 0.8,
+  "sfx": "step",
+  "level": -19,
+  "params": {
+   "n": 8,
+   "mat": "wood",
+   "gap": 0.8,
+   "weight": 0.3
+  },
+  "note": "Ilham shuffles across the room"
+ },
+ {
+  "t": 4.95,
+  "sfx": "door_creak",
+  "level": -9,
+  "dist": 0.6,
+  "note": "pintu depan dibuka pelan (off screen)"
+ },
+ {
+  "t": 6.45,
+  "sfx": "whoosh",
+  "level": -13,
+  "note": "whip: kamar -> teras"
+ },
+ {
+  "t": 8.25,
+  "sfx": "camera_click",
+  "level": -10,
+  "note": "the headlamp is switched on (f250)"
+ },
+ {
+  "t": 8.7,
+  "sfx": "step",
+  "level": -17,
+  "params": {
+   "n": 3,
+   "mat": "wood",
+   "gap": 0.6
+  },
+  "note": "he steps off the porch"
+ },
+ {
+  "t": 9.6,
+  "sfx": "riser",
+  "level": -19,
+  "dur": 1.0,
+  "anchor": "end",
+  "note": "sky tilt teras -> jalan"
+ },
+ {
+  "t": 10.1,
+  "sfx": "step",
+  "level": -16,
+  "params": {
+   "n": 6,
+   "mat": "gravel",
+   "gap": 0.62
+  },
+  "note": "alone on the path in the fog"
+ },
+ {
+  "t": 13.5,
+  "sfx": "whoosh",
+  "level": -13,
+  "note": "whip: jalan -> dapur"
+ },
+ {
+  "t": 14.3,
+  "sfx": "stomp",
+  "level": -15,
+  "note": "Ilham is angry (marah, f428-466)"
+ },
+ {
+  "t": 17.4,
+  "sfx": "step",
+  "level": -17,
+  "params": {
+   "n": 3,
+   "mat": "wood",
+   "gap": 0.7,
+   "weight": 0.5
+  },
+  "note": "the tired father comes in"
+ },
+ {
+  "t": 19.35,
+  "sfx": "thunk",
+  "level": -13,
+  "params": {
+   "mat": "hollow"
+  },
+  "note": "the bucket is put down"
+ },
+ {
+  "t": 22.9,
+  "sfx": "time_warp",
+  "level": -13,
+  "anchor": "end",
+  "note": "sky tilt dapur -> kuliah: years pass"
+ },
+ {
+  "t": 24.7,
+  "sfx": "chime",
+  "level": -11,
+  "note": "ia mengerti (f744)"
+ },
+ {
+  "t": 29.0,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "trigger: kuliah -> kebun"
+ },
+ {
+  "t": 29.2,
+  "sfx": "wind",
+  "kind": "bed",
+  "dur": 16.6,
+  "level": -29,
+  "params": {
+   "whistle": 0.1
+  },
+  "note": "before dawn in the plantation"
+ },
+ {
+  "t": 29.6,
+  "sfx": "step",
+  "level": -18,
+  "params": {
+   "n": 14,
+   "mat": "grass",
+   "gap": 0.62
+  },
+  "note": "the father walks to the tree"
+ },
+ {
+  "t": 30.5,
+  "sfx": "leaves",
+  "level": -21,
+  "note": "the leaves (pores shut)"
+ },
+ {
+  "t": 33.9,
+  "sfx": "riser",
+  "level": -17,
+  "dur": 4.1,
+  "anchor": "end",
+  "note": "the pressure builds in the vessels (turgor at its highest, f1139)"
+ },
+ {
+  "t": 39.6,
+  "sfx": "scrape",
+  "level": -11,
+  "note": "the first slash"
+ },
+ {
+  "t": 41.0,
+  "sfx": "scrape",
+  "level": -11,
+  "note": "the second slash"
+ },
+ {
+  "t": 42.5,
+  "sfx": "scrape",
+  "level": -11,
+  "note": "the third slash"
+ },
+ {
+  "t": 44.2,
+  "sfx": "drip",
+  "level": -15,
+  "note": "the latex runs"
+ },
+ {
+  "t": 44.5,
+  "sfx": "drip",
+  "level": -15,
+  "seed": 2
+ },
+ {
+  "t": 44.8,
+  "sfx": "drip",
+  "level": -14,
+  "seed": 3
+ },
+ {
+  "t": 45.1,
+  "sfx": "drip",
+  "level": -14,
+  "seed": 4
+ },
+ {
+  "t": 45.4,
+  "sfx": "water_pour",
+  "level": -19,
+  "dur": 0.8,
+  "note": "deras dan jernih"
+ },
+ {
+  "t": 45.45,
+  "sfx": "time_warp",
+  "level": -14,
+  "anchor": "end",
+  "note": "sky tilt: the night turns to noon"
+ },
+ {
+  "t": 45.8,
+  "sfx": "birds",
+  "kind": "bed",
+  "dur": 7.5,
+  "level": -26,
+  "note": "daylight"
+ },
+ {
+  "t": 49.3,
+  "sfx": "downer",
+  "level": -12,
+  "note": "the pressure collapses (anjlok, f1478)"
+ },
+ {
+  "t": 50.0,
+  "sfx": "drip",
+  "level": -20,
+  "seed": 7,
+  "note": "a thin drip at noon"
+ },
+ {
+  "t": 52.2,
+  "sfx": "drip",
+  "level": -21,
+  "seed": 9,
+  "note": "the half-empty cup"
+ }
+]

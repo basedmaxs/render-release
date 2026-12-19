@@ -1,0 +1,8 @@
+{"sections": [
+  {"t0": 0.0,  "t1": 13.7, "mood": "mystery", "name": "tiga pagi", "key": "A", "mode": "dorian", "bpm": 72, "intensity": 0.45},
+  {"t0": 13.7, "t1": 23.3, "mood": "tense",   "name": "marah",     "key": "A", "mode": "minor",  "bpm": 84, "intensity": 0.4},
+  {"t0": 23.3, "t1": 29.2, "mood": "wonder",  "name": "mengerti",  "key": "C", "mode": "lydian", "bpm": 80, "intensity": 0.5},
+  {"t0": 29.2, "t1": 45.8, "mood": "explainer", "name": "tekanan turgor", "key": "C", "mode": "major", "bpm": 92, "intensity": 0.5, "arc": "build"},
+  {"t0": 45.8, "t1": 53.3, "mood": "warm",    "name": "siang",     "key": "C", "mode": "major",  "bpm": 72, "intensity": 0.35, "arc": "fade", "end": "ring"}],
+ "ending": "none",
+ "dips": [{"t0": 49.1, "t1": 49.7, "db": -4}]}

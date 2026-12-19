@@ -1,0 +1,302 @@
+{
+ "fps": 30,
+ "total": 1600,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 81,
+   "seconds": 2.7,
+   "size": "MS",
+   "text": "Setiap pukul tiga pagi saat seluruh rumah masih terlelap,"
+  },
+  {
+   "id": 2,
+   "a": 81,
+   "b": 199,
+   "seconds": 3.93,
+   "size": "MS",
+   "text": "Ilham kecil selalu mendengar bunyi pintu depan dibuka pelan. Dari balik jendela,"
+  },
+  {
+   "id": 3,
+   "a": 199,
+   "b": 252,
+   "seconds": 1.77,
+   "size": "INSERT",
+   "text": "ia melihat ayahnya menyalakan lampu"
+  },
+  {
+   "id": 4,
+   "a": 252,
+   "b": 342,
+   "seconds": 3.0,
+   "size": "WS",
+   "text": "kepala lalu berjalan sendirian menembus kabut dingin"
+  },
+  {
+   "id": 5,
+   "a": 342,
+   "b": 411,
+   "seconds": 2.3,
+   "size": "MS",
+   "text": "menuju kebun karet yang gelap gulita."
+  },
+  {
+   "id": 6,
+   "a": 411,
+   "b": 474,
+   "seconds": 2.1,
+   "size": "MCU",
+   "text": "Hati Ilham dulu sering terasa marah."
+  },
+  {
+   "id": 7,
+   "a": 474,
+   "b": 589,
+   "seconds": 3.83,
+   "size": "WS",
+   "text": "Ia tidak mengerti mengapa ayahnya harus menyiksa diri bekerja di jam tidur,"
+  },
+  {
+   "id": 8,
+   "a": 589,
+   "b": 688,
+   "seconds": 3.3,
+   "size": "INSERT",
+   "text": "padahal pekerjaan itu bisa dilakukan saat matahari sudah hangat."
+  },
+  {
+   "id": 9,
+   "a": 688,
+   "b": 728,
+   "seconds": 1.33,
+   "size": "MS",
+   "text": "Baru setelah dewasa,"
+  },
+  {
+   "id": 10,
+   "a": 728,
+   "b": 834,
+   "seconds": 3.53,
+   "size": "EWS",
+   "text": "ia mengerti bahwa ayahnya sedang berpacu dengan tekanan alam."
+  },
+  {
+   "id": 11,
+   "a": 834,
+   "b": 876,
+   "seconds": 1.4,
+   "size": "WS",
+   "text": "Sebelum fajar menyingsing,"
+  },
+  {
+   "id": 12,
+   "a": 876,
+   "b": 977,
+   "seconds": 3.37,
+   "size": "MS",
+   "text": "pori -pori daun pohon karet belum terbuka untuk menguapkan air."
+  },
+  {
+   "id": 13,
+   "a": 977,
+   "b": 1072,
+   "seconds": 3.17,
+   "size": "INSERT",
+   "text": "Akibatnya, tekanan cairan di dalam pembuluh batang atau"
+  },
+  {
+   "id": 14,
+   "a": 1072,
+   "b": 1153,
+   "seconds": 2.7,
+   "size": "WS",
+   "text": "tekanan turgor berada di titik paling tinggi."
+  },
+  {
+   "id": 15,
+   "a": 1153,
+   "b": 1245,
+   "seconds": 3.07,
+   "size": "MS",
+   "text": "Sayatan tipis dari kiri atas ke kanan bawah memotong"
+  },
+  {
+   "id": 16,
+   "a": 1245,
+   "b": 1307,
+   "seconds": 2.07,
+   "size": "MCU",
+   "text": "arah pembuluh lateks secara maksimal,"
+  },
+  {
+   "id": 17,
+   "a": 1307,
+   "b": 1365,
+   "seconds": 1.93,
+   "size": "WS",
+   "text": "membuat getah mengalir deras dan jernih."
+  },
+  {
+   "id": 18,
+   "a": 1365,
+   "b": 1428,
+   "seconds": 2.1,
+   "size": "INSERT",
+   "text": "Jika menunggu hingga siang hari,"
+  },
+  {
+   "id": 19,
+   "a": 1428,
+   "b": 1487,
+   "seconds": 1.97,
+   "size": "MS",
+   "text": "tekanan di dalam batang langsung anjlok dan"
+  },
+  {
+   "id": 20,
+   "a": 1487,
+   "b": 1600,
+   "seconds": 3.77,
+   "size": "EWS",
+   "text": "hasil sadapan menyusut hampir separuhnya."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 81,
+   "kind": "move",
+   "whoosh_at": 78,
+   "whoosh_s": 2.6
+  },
+  {
+   "into": 3,
+   "at": 199,
+   "kind": "cut on action",
+   "whoosh_at": 196,
+   "whoosh_s": 6.533
+  },
+  {
+   "into": 4,
+   "at": 252,
+   "kind": "move",
+   "whoosh_at": 249,
+   "whoosh_s": 8.3
+  },
+  {
+   "into": 5,
+   "at": 342,
+   "kind": "move",
+   "whoosh_at": 339,
+   "whoosh_s": 11.3
+  },
+  {
+   "into": 6,
+   "at": 411,
+   "kind": "cut on action",
+   "whoosh_at": 408,
+   "whoosh_s": 13.6
+  },
+  {
+   "into": 7,
+   "at": 474,
+   "kind": "move",
+   "whoosh_at": 471,
+   "whoosh_s": 15.7
+  },
+  {
+   "into": 8,
+   "at": 589,
+   "kind": "cut on action",
+   "whoosh_at": 586,
+   "whoosh_s": 19.533
+  },
+  {
+   "into": 9,
+   "at": 688,
+   "kind": "move",
+   "whoosh_at": 685,
+   "whoosh_s": 22.833
+  },
+  {
+   "into": 10,
+   "at": 728,
+   "kind": "move",
+   "whoosh_at": 725,
+   "whoosh_s": 24.167
+  },
+  {
+   "into": 11,
+   "at": 834,
+   "kind": "cut on action",
+   "whoosh_at": 831,
+   "whoosh_s": 27.7
+  },
+  {
+   "into": 12,
+   "at": 876,
+   "kind": "move",
+   "whoosh_at": 873,
+   "whoosh_s": 29.1
+  },
+  {
+   "into": 13,
+   "at": 977,
+   "kind": "cut on action",
+   "whoosh_at": 974,
+   "whoosh_s": 32.467
+  },
+  {
+   "into": 14,
+   "at": 1072,
+   "kind": "move",
+   "whoosh_at": 1069,
+   "whoosh_s": 35.633
+  },
+  {
+   "into": 15,
+   "at": 1153,
+   "kind": "move",
+   "whoosh_at": 1150,
+   "whoosh_s": 38.333
+  },
+  {
+   "into": 16,
+   "at": 1245,
+   "kind": "cut on action",
+   "whoosh_at": 1242,
+   "whoosh_s": 41.4
+  },
+  {
+   "into": 17,
+   "at": 1307,
+   "kind": "move",
+   "whoosh_at": 1304,
+   "whoosh_s": 43.467
+  },
+  {
+   "into": 18,
+   "at": 1365,
+   "kind": "cut on action",
+   "whoosh_at": 1362,
+   "whoosh_s": 45.4
+  },
+  {
+   "into": 19,
+   "at": 1428,
+   "kind": "move",
+   "whoosh_at": 1425,
+   "whoosh_s": 47.5
+  },
+  {
+   "into": 20,
+   "at": 1487,
+   "kind": "move",
+   "whoosh_at": 1484,
+   "whoosh_s": 49.467
+  }
+ ]
+}

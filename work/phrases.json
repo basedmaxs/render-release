@@ -1,0 +1,167 @@
+{
+ "duration": 52.634667,
+ "frames30": 1579,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.313333,
+   5.62354
+  ],
+  [
+   5.9345,
+   6.77371
+  ],
+  [
+   7.0485,
+   9.26437
+  ],
+  [
+   9.46171,
+   13.6986
+  ],
+  [
+   14.0727,
+   15.8857
+  ],
+  [
+   16.1647,
+   20.016
+  ],
+  [
+   20.1465,
+   22.9829
+  ],
+  [
+   23.3755,
+   24.4711
+  ],
+  [
+   24.6444,
+   27.7492
+  ],
+  [
+   28.1038,
+   29.3597
+  ],
+  [
+   29.5688,
+   32.6153
+  ],
+  [
+   32.9828,
+   33.6793
+  ],
+  [
+   33.9364,
+   37.7341
+  ],
+  [
+   37.8552,
+   38.4406
+  ],
+  [
+   38.7713,
+   43.7458
+  ],
+  [
+   43.9252,
+   45.8439
+  ],
+  [
+   46.2324,
+   47.8413
+  ],
+  [
+   48.0025,
+   52.3188
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Setiap pukul tiga pagi saat seluruh rumah masih terlelap,",
+   "s": 0.0,
+   "e": 2.9
+  },
+  {
+   "text": "Ilham kecil selalu mendengar bunyi pintu depan dibuka pelan.",
+   "s": 3.02,
+   "e": 5.58
+  },
+  {
+   "text": "Dari balik jendela,",
+   "s": 5.88,
+   "e": 6.62
+  },
+  {
+   "text": "ia melihat ayahnya menyalakan lampu kepala lalu berjalan sendirian menembus kabut dingin menuju kebun karet yang gelap gulita.",
+   "s": 6.96,
+   "e": 13.6
+  },
+  {
+   "text": "Hati Ilham dulu sering terasa marah.",
+   "s": 14.02,
+   "e": 15.9
+  },
+  {
+   "text": "Ia tidak mengerti mengapa ayahnya harus menyiksa diri bekerja di jam tidur,",
+   "s": 16.12,
+   "e": 19.98
+  },
+  {
+   "text": "padahal pekerjaan itu bisa dilakukan saat matahari sudah hangat.",
+   "s": 19.98,
+   "e": 23.06
+  },
+  {
+   "text": "Baru setelah dewasa,",
+   "s": 23.28,
+   "e": 24.46
+  },
+  {
+   "text": "ia mengerti bahwa ayahnya sedang berpacu dengan tekanan alam.",
+   "s": 24.6,
+   "e": 27.74
+  },
+  {
+   "text": "Sebelum fajar menyingsing,",
+   "s": 28.14,
+   "e": 29.26
+  },
+  {
+   "text": "pori -pori daun pohon karet belum terbuka untuk menguapkan air.",
+   "s": 29.54,
+   "e": 32.48
+  },
+  {
+   "text": "Akibatnya,",
+   "s": 32.9,
+   "e": 33.54
+  },
+  {
+   "text": "tekanan cairan di dalam pembuluh batang atau tekanan turgor berada di titik paling tinggi.",
+   "s": 33.94,
+   "e": 38.4
+  },
+  {
+   "text": "Sayatan tipis dari kiri atas ke kanan bawah memotong arah pembuluh lateks secara maksimal,",
+   "s": 38.76,
+   "e": 43.7
+  },
+  {
+   "text": "membuat getah mengalir deras dan jernih.",
+   "s": 43.9,
+   "e": 45.84
+  },
+  {
+   "text": "Jika menunggu hingga siang hari,",
+   "s": 45.84,
+   "e": 47.76
+  },
+  {
+   "text": "tekanan di dalam batang langsung anjlok dan hasil sadapan menyusut hampir separuhnya.",
+   "s": 47.94,
+   "e": 52.24
+  }
+ ]
+}

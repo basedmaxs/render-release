@@ -1,0 +1,138 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 88,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 173,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 212,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 4
+  },
+  {
+   "f": 237,
+   "tag": "USE / TOUCH",
+   "word": "menyalakan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 4
+  },
+  {
+   "f": 286,
+   "tag": "WALK",
+   "word": "berjalan",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 4
+  },
+  {
+   "f": 349,
+   "tag": "WALK",
+   "word": "menuju",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 4
+  },
+  {
+   "f": 418,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 586,
+   "tag": "SIT / RISE / FALL",
+   "word": "tidur,",
+   "beat": "sit(seat) / rise()",
+   "phrase": 6
+  },
+  {
+   "f": 596,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 695,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 807,
+   "tag": "USE / TOUCH",
+   "word": "tekanan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 9
+  },
+  {
+   "f": 841,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 883,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 984,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1015,
+   "tag": "USE / TOUCH",
+   "word": "tekanan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 13
+  },
+  {
+   "f": 1079,
+   "tag": "USE / TOUCH",
+   "word": "tekanan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 13
+  },
+  {
+   "f": 1222,
+   "tag": "CARRY",
+   "word": "bawah",
+   "beat": "walk + hold: [prop]",
+   "phrase": 14
+  },
+  {
+   "f": 1235,
+   "tag": "SWING / WORK",
+   "word": "memotong",
+   "beat": "wear.right: 'broom', poses: water | offer every ~12 f",
+   "phrase": 14
+  },
+  {
+   "f": 1314,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1372,
+   "tag": "INVENT",
+   "phrase": 16
+  },
+  {
+   "f": 1435,
+   "tag": "USE / TOUCH",
+   "word": "tekanan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 17
+  }
+ ]
+}
