@@ -1,0 +1,447 @@
+[
+ {
+  "t": 0,
+  "sfx": "room",
+  "level": -32,
+  "note": "train interior",
+  "kind": "bed",
+  "dur": 5.3
+ },
+ {
+  "t": 0,
+  "sfx": "crowd",
+  "level": -34,
+  "note": "passengers murmur",
+  "kind": "bed",
+  "dur": 5.3,
+  "params": {
+   "size": 0.6
+  }
+ },
+ {
+  "t": 0,
+  "sfx": "engine_hum",
+  "level": -36,
+  "note": "idling train",
+  "kind": "bed",
+  "dur": 5.3,
+  "params": {
+   "rpm": 0.2
+  }
+ },
+ {
+  "t": 5.1,
+  "sfx": "room",
+  "level": -32,
+  "note": "meeting room",
+  "kind": "bed",
+  "dur": 3.4
+ },
+ {
+  "t": 8.3,
+  "sfx": "crickets",
+  "level": -34,
+  "note": "night platform",
+  "kind": "bed",
+  "dur": 39.9
+ },
+ {
+  "t": 8.3,
+  "sfx": "wind",
+  "level": -36,
+  "note": "night air",
+  "kind": "bed",
+  "dur": 39.9,
+  "params": {
+   "whistle": 0.1
+  }
+ },
+ {
+  "t": 21.6,
+  "sfx": "crowd",
+  "level": -30,
+  "note": "concourse crowd",
+  "kind": "bed",
+  "dur": 3.9,
+  "params": {
+   "size": 1.2
+  }
+ },
+ {
+  "t": 48.0,
+  "sfx": "engine_hum",
+  "level": -34,
+  "note": "depot",
+  "kind": "bed",
+  "dur": 3.9,
+  "params": {
+   "rpm": 0.3
+  }
+ },
+ {
+  "t": 48.0,
+  "sfx": "crowd",
+  "level": -34,
+  "note": "passengers leaving",
+  "kind": "bed",
+  "dur": 3.9,
+  "params": {
+   "size": 0.5
+  }
+ },
+ {
+  "t": 51.7,
+  "sfx": "room",
+  "level": -32,
+  "note": "carriage quiet",
+  "kind": "bed",
+  "dur": 6.9
+ },
+ {
+  "t": 0.6,
+  "sfx": "knock",
+  "level": -14,
+  "note": "Reno taps the window",
+  "params": {
+   "n": 5,
+   "gap": 0.42
+  },
+  "hp": 500,
+  "pitch": 8
+ },
+ {
+  "t": 2.2,
+  "sfx": "clink",
+  "level": -24,
+  "note": "glass tap",
+  "pan": 0.2
+ },
+ {
+  "t": 4.56,
+  "sfx": "clock_tick",
+  "level": -26,
+  "note": "ten minutes",
+  "params": {
+   "n": 4
+  }
+ },
+ {
+  "t": 5.3,
+  "sfx": "clock_tick",
+  "level": -24,
+  "note": "wall clock in the meeting room",
+  "params": {
+   "n": 5
+  }
+ },
+ {
+  "t": 6.6,
+  "sfx": "chime",
+  "level": -30,
+  "note": "destination in sight"
+ },
+ {
+  "t": 4.83,
+  "sfx": "whoosh",
+  "level": -20,
+  "note": "hidden camera link"
+ },
+ {
+  "t": 8.1,
+  "sfx": "swish",
+  "level": -20,
+  "note": "hidden camera link"
+ },
+ {
+  "t": 21.37,
+  "sfx": "whoosh",
+  "level": -20,
+  "note": "hidden camera link"
+ },
+ {
+  "t": 25.0,
+  "sfx": "swish",
+  "level": -20,
+  "note": "hidden camera link"
+ },
+ {
+  "t": 51.47,
+  "sfx": "whoosh",
+  "level": -20,
+  "note": "hidden camera link"
+ },
+ {
+  "t": 47.8,
+  "sfx": "whoosh",
+  "level": -18,
+  "note": "sky link up",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 8.5,
+  "sfx": "step",
+  "level": -26,
+  "note": "Pak Ujang strolls along the rails",
+  "params": {
+   "n": 12,
+   "mat": "gravel",
+   "gap": 0.55,
+   "weight": 0.7
+  },
+  "pan": -0.3,
+  "pan_to": 0.2
+ },
+ {
+  "t": 15.9,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1300
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 16.62,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1330
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 17.34,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1360
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 18.06,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1300
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 18.78,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1330
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 19.5,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1360
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 20.22,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1300
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 20.94,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1330
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 21.66,
+  "sfx": "clang",
+  "level": -20,
+  "note": "small hammer taps a wheel",
+  "params": {
+   "f": 1360
+  },
+  "dist": 0.3
+ },
+ {
+  "t": 18.0,
+  "sfx": "cloth",
+  "level": -30,
+  "note": "Reno's reaction"
+ },
+ {
+  "t": 24.0,
+  "sfx": "cloth",
+  "level": -32,
+  "note": "nenek fans herself"
+ },
+ {
+  "t": 28.2,
+  "sfx": "step",
+  "level": -26,
+  "note": "Ujang stops at carriage three",
+  "params": {
+   "n": 3,
+   "mat": "gravel",
+   "gap": 0.5
+  }
+ },
+ {
+  "t": 29.83,
+  "sfx": "clang",
+  "level": -13,
+  "note": "first strike: ringing",
+  "params": {
+   "f": 1500
+  },
+  "reverb": 0.3
+ },
+ {
+  "t": 29.83,
+  "sfx": "ting",
+  "level": -24,
+  "note": "ring"
+ },
+ {
+  "t": 35.17,
+  "sfx": "thunk",
+  "level": -12,
+  "note": "second strike: dull",
+  "params": {
+   "mat": "metal"
+  }
+ },
+ {
+  "t": 35.17,
+  "sfx": "thunk",
+  "level": -15,
+  "note": "dull heavy sound",
+  "params": {
+   "mat": "hollow"
+  },
+  "lp": 900
+ },
+ {
+  "t": 37.0,
+  "sfx": "clang",
+  "level": -15,
+  "note": "healthy steel resonates",
+  "params": {
+   "f": 1700
+  },
+  "reverb": 0.4
+ },
+ {
+  "t": 37.0,
+  "sfx": "sparkle",
+  "level": -26,
+  "note": "resonance glints"
+ },
+ {
+  "t": 39.0,
+  "sfx": "ting",
+  "level": -24,
+  "note": "clean high tone"
+ },
+ {
+  "t": 43.85,
+  "sfx": "riser",
+  "level": -22,
+  "note": "tension build",
+  "anchor": "end",
+  "params": {
+   "d": 3.5
+  }
+ },
+ {
+  "t": 43.9,
+  "sfx": "sting_dread",
+  "level": -14,
+  "note": "hidden crack revealed"
+ },
+ {
+  "t": 44.0,
+  "sfx": "creak",
+  "level": -24,
+  "note": "metal strain",
+  "params": {
+   "f0": 160
+  }
+ },
+ {
+  "t": 44.6,
+  "sfx": "snap",
+  "level": -26,
+  "note": "fissure",
+  "pitch": -5
+ },
+ {
+  "t": 49.2,
+  "sfx": "steam_hiss",
+  "level": -26,
+  "note": "depot air"
+ },
+ {
+  "t": 50.2,
+  "sfx": "clang",
+  "level": -22,
+  "note": "coupling released",
+  "params": {
+   "f": 500
+  },
+  "dist": 0.4
+ },
+ {
+  "t": 50.4,
+  "sfx": "step",
+  "level": -26,
+  "note": "passengers walking out",
+  "params": {
+   "n": 6,
+   "mat": "stone",
+   "gap": 0.45
+  }
+ },
+ {
+  "t": 51.0,
+  "sfx": "train_whistle",
+  "level": -26,
+  "note": "far whistle",
+  "dist": 0.8
+ },
+ {
+  "t": 53.0,
+  "sfx": "heartbeat",
+  "level": -22,
+  "note": "Reno frozen",
+  "params": {
+   "n": 6
+  }
+ },
+ {
+  "t": 56.4,
+  "sfx": "chime",
+  "level": -24,
+  "note": "the hammer saved his life"
+ }
+]

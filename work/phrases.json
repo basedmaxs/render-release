@@ -1,0 +1,189 @@
+{
+ "duration": 57.864,
+ "frames30": 1736,
+ "lang": "id",
+ "source": "whisper (words snapped to the script by fixwords.py)",
+ "segments": [
+  [
+   0.304917,
+   2.80921
+  ],
+  [
+   3.01954,
+   5.17512
+  ],
+  [
+   5.39775,
+   8.24817
+  ],
+  [
+   8.59362,
+   9.60246
+  ],
+  [
+   9.84687,
+   12.9602
+  ],
+  [
+   13.2549,
+   14.8627
+  ],
+  [
+   15.046,
+   20.7106
+  ],
+  [
+   21.0786,
+   21.6697
+  ],
+  [
+   21.8707,
+   25.2598
+  ],
+  [
+   25.3899,
+   26.9898
+  ],
+  [
+   27.2222,
+   29.0142
+  ],
+  [
+   29.4163,
+   32.0776
+  ],
+  [
+   32.2987,
+   35.896
+  ],
+  [
+   36.2249,
+   38.2764
+  ],
+  [
+   38.6374,
+   41.8315
+  ],
+  [
+   42.438,
+   45.7161
+  ],
+  [
+   46.0306,
+   48.2752
+  ],
+  [
+   48.6471,
+   49.7169
+  ],
+  [
+   49.9116,
+   51.5798
+  ],
+  [
+   51.837,
+   52.6962
+  ],
+  [
+   53.1396,
+   57.5014
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Reno mengetuk kaca jendela kereta dengan wajah kesal.",
+   "s": 0.31,
+   "e": 2.76
+  },
+  {
+   "text": "Keberangkatan kereta malam sudah tertahan sepuluh menit,",
+   "s": 3.02,
+   "e": 5.22
+  },
+  {
+   "text": "sementara ia harus tiba di kota tujuan sebelum rapat pagi dimulai.",
+   "s": 5.38,
+   "e": 8.22
+  },
+  {
+   "text": "Saat melongok keluar,",
+   "s": 8.59,
+   "e": 9.6
+  },
+  {
+   "text": "emosinya makin memuncak melihat seorang petugas berseragam berjalan santai di tepi rel.",
+   "s": 9.85,
+   "e": 14.8
+  },
+  {
+   "text": "Pria itu hanya memukul-mukul roda baja raksasa kereta api menggunakan sebatang palu kecil bergagang panjang.",
+   "s": 15.05,
+   "e": 20.66
+  },
+  {
+   "text": "Bagi Reno,",
+   "s": 20.66,
+   "e": 21.58
+  },
+  {
+   "text": "pekerjaan kuno itu terlihat seperti membuang waktu ratusan penumpang.",
+   "s": 21.84,
+   "e": 25.2
+  },
+  {
+   "text": "Namun tepat di gerbong ketiga,",
+   "s": 25.4,
+   "e": 26.88
+  },
+  {
+   "text": "langkah sang petugas mendadak berhenti.",
+   "s": 27.26,
+   "e": 28.94
+  },
+  {
+   "text": "Alih-alih berdenting nyaring seperti lonceng baja,",
+   "s": 29.36,
+   "e": 31.92
+  },
+  {
+   "text": "satu roda di depan mereka justru mengeluarkan bunyi tumpul yang berat.",
+   "s": 32.34,
+   "e": 35.92
+  },
+  {
+   "text": "Dalam pemeriksaan resonansi suara,",
+   "s": 36.14,
+   "e": 38.12
+  },
+  {
+   "text": "baja utuh selalu bergetar bersih menghasilkan nada tinggi.",
+   "s": 38.58,
+   "e": 41.78
+  },
+  {
+   "text": "Suara sumbang itu menandakan adanya retakan rambut tersembunyi di dalam besi yang tidak terlihat oleh mata telanjang.",
+   "s": 42.38,
+   "e": 48.22
+  },
+  {
+   "text": "Sepuluh menit kemudian,",
+   "s": 48.22,
+   "e": 49.64
+  },
+  {
+   "text": "gerbong itu dikosongkan dan diganti,",
+   "s": 49.64,
+   "e": 51.52
+  },
+  {
+   "text": "sementara Reno terdiam kaku di kursinya,",
+   "s": 51.86,
+   "e": 54.28
+  },
+  {
+   "text": "menyadari ketukan palu kecil tadi baru saja menyelamatkan nyawanya.",
+   "s": 54.44,
+   "e": 57.4
+  }
+ ]
+}

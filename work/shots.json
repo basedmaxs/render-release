@@ -1,0 +1,332 @@
+{
+ "fps": 30,
+ "total": 1757,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 81,
+   "seconds": 2.7,
+   "size": "MS",
+   "text": "Reno mengetuk kaca jendela kereta dengan wajah kesal."
+  },
+  {
+   "id": 2,
+   "a": 81,
+   "b": 151,
+   "seconds": 2.33,
+   "size": "MS",
+   "text": "Keberangkatan kereta malam sudah tertahan sepuluh menit,"
+  },
+  {
+   "id": 3,
+   "a": 151,
+   "b": 248,
+   "seconds": 3.23,
+   "size": "INSERT",
+   "text": "sementara ia harus tiba di kota tujuan sebelum rapat pagi dimulai."
+  },
+  {
+   "id": 4,
+   "a": 248,
+   "b": 286,
+   "seconds": 1.27,
+   "size": "WS",
+   "text": "Saat melongok keluar,"
+  },
+  {
+   "id": 5,
+   "a": 286,
+   "b": 354,
+   "seconds": 2.27,
+   "size": "MS",
+   "text": "emosinya makin memuncak melihat seorang petugas"
+  },
+  {
+   "id": 6,
+   "a": 354,
+   "b": 442,
+   "seconds": 2.93,
+   "size": "MCU",
+   "text": "berseragam berjalan santai di tepi rel."
+  },
+  {
+   "id": 7,
+   "a": 442,
+   "b": 526,
+   "seconds": 2.8,
+   "size": "WS",
+   "text": "Pria itu hanya memukul-mukul roda baja raksasa kereta"
+  },
+  {
+   "id": 8,
+   "a": 526,
+   "b": 610,
+   "seconds": 2.8,
+   "size": "INSERT",
+   "text": "api menggunakan sebatang palu kecil bergagang panjang."
+  },
+  {
+   "id": 9,
+   "a": 610,
+   "b": 645,
+   "seconds": 1.17,
+   "size": "MS",
+   "text": "Bagi Reno,"
+  },
+  {
+   "id": 10,
+   "a": 645,
+   "b": 752,
+   "seconds": 3.57,
+   "size": "EWS",
+   "text": "pekerjaan kuno itu terlihat seperti membuang waktu ratusan penumpang."
+  },
+  {
+   "id": 11,
+   "a": 752,
+   "b": 808,
+   "seconds": 1.87,
+   "size": "WS",
+   "text": "Namun tepat di gerbong ketiga,"
+  },
+  {
+   "id": 12,
+   "a": 808,
+   "b": 871,
+   "seconds": 2.1,
+   "size": "MS",
+   "text": "langkah sang petugas mendadak berhenti."
+  },
+  {
+   "id": 13,
+   "a": 871,
+   "b": 960,
+   "seconds": 2.97,
+   "size": "INSERT",
+   "text": "Alih-alih berdenting nyaring seperti lonceng baja,"
+  },
+  {
+   "id": 14,
+   "a": 960,
+   "b": 1074,
+   "seconds": 3.8,
+   "size": "WS",
+   "text": "satu roda di depan mereka justru mengeluarkan bunyi tumpul yang berat."
+  },
+  {
+   "id": 15,
+   "a": 1074,
+   "b": 1147,
+   "seconds": 2.43,
+   "size": "MS",
+   "text": "Dalam pemeriksaan resonansi suara,"
+  },
+  {
+   "id": 16,
+   "a": 1147,
+   "b": 1261,
+   "seconds": 3.8,
+   "size": "MCU",
+   "text": "baja utuh selalu bergetar bersih menghasilkan nada tinggi."
+  },
+  {
+   "id": 17,
+   "a": 1261,
+   "b": 1369,
+   "seconds": 3.6,
+   "size": "WS",
+   "text": "Suara sumbang itu menandakan adanya retakan rambut tersembunyi"
+  },
+  {
+   "id": 18,
+   "a": 1369,
+   "b": 1437,
+   "seconds": 2.27,
+   "size": "INSERT",
+   "text": "di dalam besi yang tidak terlihat oleh mata telanjang."
+  },
+  {
+   "id": 19,
+   "a": 1437,
+   "b": 1479,
+   "seconds": 1.4,
+   "size": "MS",
+   "text": "Sepuluh menit kemudian,"
+  },
+  {
+   "id": 20,
+   "a": 1479,
+   "b": 1546,
+   "seconds": 2.23,
+   "size": "EWS",
+   "text": "gerbong itu dikosongkan dan diganti,"
+  },
+  {
+   "id": 21,
+   "a": 1546,
+   "b": 1623,
+   "seconds": 2.57,
+   "size": "WS",
+   "text": "sementara Reno terdiam kaku di kursinya,"
+  },
+  {
+   "id": 22,
+   "a": 1623,
+   "b": 1757,
+   "seconds": 4.47,
+   "size": "MS",
+   "text": "menyadari ketukan palu kecil tadi baru saja menyelamatkan nyawanya."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 81,
+   "kind": "move",
+   "whoosh_at": 78,
+   "whoosh_s": 2.6
+  },
+  {
+   "into": 3,
+   "at": 151,
+   "kind": "cut on action",
+   "whoosh_at": 148,
+   "whoosh_s": 4.933
+  },
+  {
+   "into": 4,
+   "at": 248,
+   "kind": "move",
+   "whoosh_at": 245,
+   "whoosh_s": 8.167
+  },
+  {
+   "into": 5,
+   "at": 286,
+   "kind": "move",
+   "whoosh_at": 283,
+   "whoosh_s": 9.433
+  },
+  {
+   "into": 6,
+   "at": 354,
+   "kind": "cut on action",
+   "whoosh_at": 351,
+   "whoosh_s": 11.7
+  },
+  {
+   "into": 7,
+   "at": 442,
+   "kind": "move",
+   "whoosh_at": 439,
+   "whoosh_s": 14.633
+  },
+  {
+   "into": 8,
+   "at": 526,
+   "kind": "cut on action",
+   "whoosh_at": 523,
+   "whoosh_s": 17.433
+  },
+  {
+   "into": 9,
+   "at": 610,
+   "kind": "move",
+   "whoosh_at": 607,
+   "whoosh_s": 20.233
+  },
+  {
+   "into": 10,
+   "at": 645,
+   "kind": "move",
+   "whoosh_at": 642,
+   "whoosh_s": 21.4
+  },
+  {
+   "into": 11,
+   "at": 752,
+   "kind": "cut on action",
+   "whoosh_at": 749,
+   "whoosh_s": 24.967
+  },
+  {
+   "into": 12,
+   "at": 808,
+   "kind": "move",
+   "whoosh_at": 805,
+   "whoosh_s": 26.833
+  },
+  {
+   "into": 13,
+   "at": 871,
+   "kind": "cut on action",
+   "whoosh_at": 868,
+   "whoosh_s": 28.933
+  },
+  {
+   "into": 14,
+   "at": 960,
+   "kind": "move",
+   "whoosh_at": 957,
+   "whoosh_s": 31.9
+  },
+  {
+   "into": 15,
+   "at": 1074,
+   "kind": "move",
+   "whoosh_at": 1071,
+   "whoosh_s": 35.7
+  },
+  {
+   "into": 16,
+   "at": 1147,
+   "kind": "cut on action",
+   "whoosh_at": 1144,
+   "whoosh_s": 38.133
+  },
+  {
+   "into": 17,
+   "at": 1261,
+   "kind": "move",
+   "whoosh_at": 1258,
+   "whoosh_s": 41.933
+  },
+  {
+   "into": 18,
+   "at": 1369,
+   "kind": "cut on action",
+   "whoosh_at": 1366,
+   "whoosh_s": 45.533
+  },
+  {
+   "into": 19,
+   "at": 1437,
+   "kind": "move",
+   "whoosh_at": 1434,
+   "whoosh_s": 47.8
+  },
+  {
+   "into": 20,
+   "at": 1479,
+   "kind": "move",
+   "whoosh_at": 1476,
+   "whoosh_s": 49.2
+  },
+  {
+   "into": 21,
+   "at": 1546,
+   "kind": "cut on action",
+   "whoosh_at": 1543,
+   "whoosh_s": 51.433
+  },
+  {
+   "into": 22,
+   "at": 1623,
+   "kind": "move",
+   "whoosh_at": 1620,
+   "whoosh_s": 54.0
+  }
+ ]
+}

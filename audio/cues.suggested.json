@@ -1,0 +1,92 @@
+[
+ {
+  "t": 0.86,
+  "sfx": "glass_break",
+  "level": -12,
+  "note": "word 'kaca' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 1.54,
+  "sfx": "chuff",
+  "level": -17,
+  "note": "word 'kereta' (check what the picture shows at this moment)",
+  "params": {
+   "n": 6
+  }
+ },
+ {
+  "t": 5.033,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (rapat)"
+ },
+ {
+  "t": 8.3,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 3: change of place (peron)"
+ },
+ {
+  "t": 17.4,
+  "sfx": "chuff",
+  "level": -17,
+  "note": "word 'kereta' (check what the picture shows at this moment)",
+  "params": {
+   "n": 6
+  }
+ },
+ {
+  "t": 17.86,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 21.567,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 4: change of place (aula)"
+ },
+ {
+  "t": 25.2,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 5: change of place (bogie)"
+ },
+ {
+  "t": 27.26,
+  "sfx": "step",
+  "level": -18,
+  "note": "word 'langkah' (check what the picture shows at this moment)",
+  "params": {
+   "n": 4,
+   "mat": "stone"
+  }
+ },
+ {
+  "t": 31.08,
+  "sfx": "bell",
+  "level": -15,
+  "note": "word 'lonceng' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 48.033,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 6: change of place (depo)"
+ },
+ {
+  "t": 51.667,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 7: change of place (gerbong2)"
+ },
+ {
+  "t": 54.82,
+  "sfx": "knock",
+  "level": -12,
+  "note": "word 'ketukan' (check what the picture shows at this moment)"
+ }
+]

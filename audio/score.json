@@ -1,0 +1,89 @@
+{
+ "sections": [
+  {
+   "t0": 0.0,
+   "t1": 8.4,
+   "mood": "tense",
+   "name": "delay",
+   "key": "D",
+   "mode": "minor",
+   "bpm": 96,
+   "intensity": 0.35
+  },
+  {
+   "t0": 8.4,
+   "t1": 25.3,
+   "mood": "mystery",
+   "name": "watching",
+   "key": "D",
+   "mode": "dorian",
+   "bpm": 84,
+   "intensity": 0.4
+  },
+  {
+   "t0": 25.3,
+   "t1": 35.0,
+   "mood": "tense",
+   "name": "the strike",
+   "key": "E",
+   "mode": "minor",
+   "bpm": 88,
+   "intensity": 0.5,
+   "arc": "build"
+  },
+  {
+   "t0": 35.0,
+   "t1": 43.8,
+   "mood": "explainer",
+   "name": "how steel sings",
+   "key": "A",
+   "mode": "dorian",
+   "bpm": 92,
+   "intensity": 0.45
+  },
+  {
+   "t0": 43.8,
+   "t1": 48.1,
+   "mood": "dread",
+   "name": "the crack",
+   "intensity": 0.7,
+   "arc": "build",
+   "end": "ring"
+  },
+  {
+   "t0": 48.1,
+   "t1": 51.8,
+   "mood": "calm",
+   "name": "emptied",
+   "key": "C",
+   "mode": "major",
+   "bpm": 72,
+   "intensity": 0.35
+  },
+  {
+   "t0": 51.8,
+   "t1": 58.6,
+   "mood": "wonder",
+   "name": "payoff",
+   "key": "C",
+   "mode": "major",
+   "bpm": 66,
+   "intensity": 0.45,
+   "arc": "fade",
+   "end": "ring"
+  }
+ ],
+ "ending": "none",
+ "dips": [
+  {
+   "t0": 35.0,
+   "t1": 36.2,
+   "db": -6
+  },
+  {
+   "t0": 43.8,
+   "t1": 44.6,
+   "db": -5
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 14,
+   "tag": "USE / TOUCH",
+   "word": "mengetuk",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 1
+  },
+  {
+   "f": 88,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 158,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 274,
+   "tag": "WALK",
+   "word": "keluar,",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 4
+  },
+  {
+   "f": 328,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 5
+  },
+  {
+   "f": 383,
+   "tag": "WALK",
+   "word": "berjalan",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 5
+  },
+  {
+   "f": 472,
+   "tag": "HAMMER",
+   "word": "memukul-mukul",
+   "beat": "acts: [{kind:'hammer', from, to}] + hold: [hammer()]",
+   "phrase": 6
+  },
+  {
+   "f": 617,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 704,
+   "tag": "PUT / THROW",
+   "word": "membuang",
+   "beat": "poses: offer | water + hold {from,to}",
+   "phrase": 8
+  },
+  {
+   "f": 759,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 815,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 878,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 967,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1081,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1154,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1268,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1444,
+   "tag": "INVENT",
+   "phrase": 16
+  },
+  {
+   "f": 1486,
+   "tag": "INVENT",
+   "phrase": 17
+  },
+  {
+   "f": 1553,
+   "tag": "INVENT",
+   "phrase": 18
+  },
+  {
+   "f": 1642,
+   "tag": "USE / TOUCH",
+   "word": "ketukan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 19
+  }
+ ]
+}
