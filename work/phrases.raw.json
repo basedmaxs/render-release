@@ -1,0 +1,195 @@
+{
+ "duration": 58.644898,
+ "frames30": 1759,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.308322,
+   2.35737
+  ],
+  [
+   2.53365,
+   7.74871
+  ],
+  [
+   8.09295,
+   12.7723
+  ],
+  [
+   13.1549,
+   13.9733
+  ],
+  [
+   14.3021,
+   19.5331
+  ],
+  [
+   19.9117,
+   20.8292
+  ],
+  [
+   21.1173,
+   23.0285
+  ],
+  [
+   23.4493,
+   25.7323
+  ],
+  [
+   26.0348,
+   29.4422
+  ],
+  [
+   29.5773,
+   31.1362
+  ],
+  [
+   31.5457,
+   32.1415
+  ],
+  [
+   32.3383,
+   35.0631
+  ],
+  [
+   35.2823,
+   35.5959
+  ],
+  [
+   35.8482,
+   38.1173
+  ],
+  [
+   38.6825,
+   39.8545
+  ],
+  [
+   40.103,
+   42.4521
+  ],
+  [
+   42.8333,
+   44.5641
+  ],
+  [
+   44.7102,
+   50.6692
+  ],
+  [
+   51.0143,
+   54.6135
+  ],
+  [
+   54.8873,
+   58.2888
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "kandit rasa berat dan keluar dengan seekor gurita besar yang masakkan ke lebar.",
+   "s": 0.0,
+   "e": 0.44
+  },
+  {
+   "text": "Jadi,",
+   "s": 0.44,
+   "e": 0.44
+  },
+  {
+   "text": "tawanya di bekerja di kawasan.",
+   "s": 0.44,
+   "e": 0.46
+  },
+  {
+   "text": "Tawa keras pecah di dermaga kecil pagi itu.",
+   "s": 0.46,
+   "e": 2.26
+  },
+  {
+   "text": "Beberapa nelayan muda menatap iba melihat Pak Harun mengikat puluhan kanditaan liat kosong di sepanjang tali tambang.",
+   "s": 2.52,
+   "e": 7.72
+  },
+  {
+   "text": "Tidak ada kail tajam.",
+   "s": 8.0,
+   "e": 9.1
+  },
+  {
+   "text": "Tidak ada jaring.",
+   "s": 9.1,
+   "e": 9.94
+  },
+  {
+   "text": "Bahkan tidak ada sepotong pun ikan umpan di dalamnya.",
+   "s": 9.94,
+   "e": 12.72
+  },
+  {
+   "text": "квар Mereka berbisik,",
+   "s": 13.08,
+   "e": 13.94
+  },
+  {
+   "text": "mengira lelaki tua itu sudah kehabisan uang untuk membeli umpan sampai harus membuang gerabah ke laut.",
+   "s": 14.24,
+   "e": 19.5
+  },
+  {
+   "text": "Keesokan paginya,",
+   "s": 19.5,
+   "e": 20.68
+  },
+  {
+   "text": "tawa di dermaga itu mendadak berhenti.",
+   "s": 21.12,
+   "e": 22.92
+  },
+  {
+   "text": "Saat Pak Harun menarik talinya satu persatu.",
+   "s": 23.4,
+   "e": 25.66
+  },
+  {
+   "text": "hampir setiap kendi terasa berat dan keluar dengan seekor gurita besar yang masih hidup segar di dalamnya.",
+   "s": 26.0,
+   "e": 31.1
+  },
+  {
+   "text": "Ternyata,",
+   "s": 31.5,
+   "e": 31.94
+  },
+  {
+   "text": "gurita adalah penghuni dasar laut yang selalu mencari celah gelap dan sempit untuk bersembunyi dari pemangsa.",
+   "s": 32.34,
+   "e": 38.04
+  },
+  {
+   "text": "Kendi kosong di dasar laut terlihat seperti gua paling aman bagi mereka.",
+   "s": 38.6,
+   "e": 42.28
+  },
+  {
+   "text": "Begitu tali ditarik kepermukaan.",
+   "s": 42.28,
+   "e": 44.54
+  },
+  {
+   "text": "insting bertahan hidup membuat gurita justru mencengkeram erat dinding dalam kendi alih -alih melarikan diri.",
+   "s": 44.68,
+   "e": 50.76
+  },
+  {
+   "text": "Tanpa melukai terumbu karang dan tanpa keluar biaya umpan sepeser pun,",
+   "s": 50.94,
+   "e": 54.56
+  },
+  {
+   "text": "Pak Harun membawa pulang tangkapan utuh dengan harga jual tertinggi.",
+   "s": 54.82,
+   "e": 58.26
+  }
+ ]
+}

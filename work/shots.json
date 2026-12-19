@@ -1,0 +1,317 @@
+{
+ "fps": 30,
+ "total": 1780,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 66,
+   "seconds": 2.2,
+   "size": "MS",
+   "text": "Tawa keras pecah di dermaga kecil pagi itu."
+  },
+  {
+   "id": 2,
+   "a": 66,
+   "b": 143,
+   "seconds": 2.57,
+   "size": "MS",
+   "text": "Beberapa nelayan muda menatap iba melihat Pak Harun mengikat"
+  },
+  {
+   "id": 3,
+   "a": 143,
+   "b": 230,
+   "seconds": 2.9,
+   "size": "INSERT",
+   "text": "puluhan kendi tanah liat kosong di sepanjang tali tambang."
+  },
+  {
+   "id": 4,
+   "a": 230,
+   "b": 288,
+   "seconds": 1.93,
+   "size": "WS",
+   "text": "Tidak ada kail tajam. Tidak ada jaring."
+  },
+  {
+   "id": 5,
+   "a": 288,
+   "b": 388,
+   "seconds": 3.33,
+   "size": "MS",
+   "text": "Bahkan tidak ada sepotong pun ikan umpan di dalamnya."
+  },
+  {
+   "id": 6,
+   "a": 388,
+   "b": 495,
+   "seconds": 3.57,
+   "size": "MCU",
+   "text": "Mereka berbisik, mengira lelaki tua itu sudah kehabisan uang untuk"
+  },
+  {
+   "id": 7,
+   "a": 495,
+   "b": 575,
+   "seconds": 2.67,
+   "size": "WS",
+   "text": "membeli umpan sampai harus membuang gerabah ke laut."
+  },
+  {
+   "id": 8,
+   "a": 575,
+   "b": 624,
+   "seconds": 1.63,
+   "size": "INSERT",
+   "text": "Keesokan paginya,"
+  },
+  {
+   "id": 9,
+   "a": 624,
+   "b": 692,
+   "seconds": 2.27,
+   "size": "MS",
+   "text": "tawa di dermaga itu mendadak berhenti."
+  },
+  {
+   "id": 10,
+   "a": 692,
+   "b": 770,
+   "seconds": 2.6,
+   "size": "EWS",
+   "text": "Saat Pak Harun menarik talinya satu per satu,"
+  },
+  {
+   "id": 11,
+   "a": 770,
+   "b": 852,
+   "seconds": 2.73,
+   "size": "WS",
+   "text": "hampir setiap kendi terasa berat dan keluar dengan seekor"
+  },
+  {
+   "id": 12,
+   "a": 852,
+   "b": 935,
+   "seconds": 2.77,
+   "size": "MS",
+   "text": "gurita besar yang masih hidup segar di dalamnya."
+  },
+  {
+   "id": 13,
+   "a": 935,
+   "b": 1049,
+   "seconds": 3.8,
+   "size": "INSERT",
+   "text": "Ternyata, gurita adalah penghuni dasar laut yang selalu mencari celah"
+  },
+  {
+   "id": 14,
+   "a": 1049,
+   "b": 1148,
+   "seconds": 3.3,
+   "size": "WS",
+   "text": "gelap dan sempit untuk bersembunyi dari pemangsa."
+  },
+  {
+   "id": 15,
+   "a": 1148,
+   "b": 1192,
+   "seconds": 1.47,
+   "size": "MS",
+   "text": "Kendi kosong di dasar laut"
+  },
+  {
+   "id": 16,
+   "a": 1192,
+   "b": 1258,
+   "seconds": 2.2,
+   "size": "MCU",
+   "text": "terlihat seperti gua paling aman bagi mereka."
+  },
+  {
+   "id": 17,
+   "a": 1258,
+   "b": 1330,
+   "seconds": 2.4,
+   "size": "WS",
+   "text": "Begitu tali ditarik ke permukaan,"
+  },
+  {
+   "id": 18,
+   "a": 1330,
+   "b": 1443,
+   "seconds": 3.77,
+   "size": "INSERT",
+   "text": "insting bertahan hidup membuat gurita justru mencengkeram erat dinding"
+  },
+  {
+   "id": 19,
+   "a": 1443,
+   "b": 1518,
+   "seconds": 2.5,
+   "size": "MS",
+   "text": "dalam kendi alih-alih melarikan diri."
+  },
+  {
+   "id": 20,
+   "a": 1518,
+   "b": 1635,
+   "seconds": 3.9,
+   "size": "EWS",
+   "text": "Tanpa melukai terumbu karang dan tanpa keluar biaya umpan sepeser pun,"
+  },
+  {
+   "id": 21,
+   "a": 1635,
+   "b": 1780,
+   "seconds": 4.83,
+   "size": "WS",
+   "text": "Pak Harun membawa pulang tangkapan utuh dengan harga jual tertinggi."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 66,
+   "kind": "move",
+   "whoosh_at": 63,
+   "whoosh_s": 2.1
+  },
+  {
+   "into": 3,
+   "at": 143,
+   "kind": "cut on action",
+   "whoosh_at": 140,
+   "whoosh_s": 4.667
+  },
+  {
+   "into": 4,
+   "at": 230,
+   "kind": "move",
+   "whoosh_at": 227,
+   "whoosh_s": 7.567
+  },
+  {
+   "into": 5,
+   "at": 288,
+   "kind": "move",
+   "whoosh_at": 285,
+   "whoosh_s": 9.5
+  },
+  {
+   "into": 6,
+   "at": 388,
+   "kind": "cut on action",
+   "whoosh_at": 385,
+   "whoosh_s": 12.833
+  },
+  {
+   "into": 7,
+   "at": 495,
+   "kind": "move",
+   "whoosh_at": 492,
+   "whoosh_s": 16.4
+  },
+  {
+   "into": 8,
+   "at": 575,
+   "kind": "cut on action",
+   "whoosh_at": 572,
+   "whoosh_s": 19.067
+  },
+  {
+   "into": 9,
+   "at": 624,
+   "kind": "move",
+   "whoosh_at": 621,
+   "whoosh_s": 20.7
+  },
+  {
+   "into": 10,
+   "at": 692,
+   "kind": "move",
+   "whoosh_at": 689,
+   "whoosh_s": 22.967
+  },
+  {
+   "into": 11,
+   "at": 770,
+   "kind": "cut on action",
+   "whoosh_at": 767,
+   "whoosh_s": 25.567
+  },
+  {
+   "into": 12,
+   "at": 852,
+   "kind": "move",
+   "whoosh_at": 849,
+   "whoosh_s": 28.3
+  },
+  {
+   "into": 13,
+   "at": 935,
+   "kind": "cut on action",
+   "whoosh_at": 932,
+   "whoosh_s": 31.067
+  },
+  {
+   "into": 14,
+   "at": 1049,
+   "kind": "move",
+   "whoosh_at": 1046,
+   "whoosh_s": 34.867
+  },
+  {
+   "into": 15,
+   "at": 1148,
+   "kind": "move",
+   "whoosh_at": 1145,
+   "whoosh_s": 38.167
+  },
+  {
+   "into": 16,
+   "at": 1192,
+   "kind": "cut on action",
+   "whoosh_at": 1189,
+   "whoosh_s": 39.633
+  },
+  {
+   "into": 17,
+   "at": 1258,
+   "kind": "move",
+   "whoosh_at": 1255,
+   "whoosh_s": 41.833
+  },
+  {
+   "into": 18,
+   "at": 1330,
+   "kind": "cut on action",
+   "whoosh_at": 1327,
+   "whoosh_s": 44.233
+  },
+  {
+   "into": 19,
+   "at": 1443,
+   "kind": "move",
+   "whoosh_at": 1440,
+   "whoosh_s": 48.0
+  },
+  {
+   "into": 20,
+   "at": 1518,
+   "kind": "move",
+   "whoosh_at": 1515,
+   "whoosh_s": 50.5
+  },
+  {
+   "into": 21,
+   "at": 1635,
+   "kind": "cut on action",
+   "whoosh_at": 1632,
+   "whoosh_s": 54.4
+  }
+ ]
+}

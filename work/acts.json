@@ -1,0 +1,139 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 0,
+   "tag": "CHEER / LAUGH",
+   "word": "Tawa",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 1
+  },
+  {
+   "f": 100,
+   "tag": "LOOK",
+   "word": "menatap",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 2
+  },
+  {
+   "f": 116,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 2
+  },
+  {
+   "f": 237,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 270,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 295,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 400,
+   "tag": "SPEAK",
+   "word": "berbisik,",
+   "beat": "talk: [[from,to]] while the voice says it, poses: explain | point | shrug, look: listener",
+   "phrase": 6
+  },
+  {
+   "f": 545,
+   "tag": "PUT / THROW",
+   "word": "membuang",
+   "beat": "poses: offer | water + hold {from,to}",
+   "phrase": 7
+  },
+  {
+   "f": 582,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 631,
+   "tag": "CHEER / LAUGH",
+   "word": "tawa",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 9
+  },
+  {
+   "f": 724,
+   "tag": "CHEER / LAUGH",
+   "word": "menarik",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 10
+  },
+  {
+   "f": 829,
+   "tag": "WALK",
+   "word": "keluar",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 11
+  },
+  {
+   "f": 942,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1031,
+   "tag": "LOOK",
+   "word": "mencari",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 13
+  },
+  {
+   "f": 1097,
+   "tag": "JUMP / STARTLE",
+   "word": "bersembunyi",
+   "beat": "poses: jump | cower, faces: shocked | scared",
+   "phrase": 13
+  },
+  {
+   "f": 1155,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1265,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1494,
+   "tag": "RUN",
+   "word": "melarikan",
+   "beat": "acts: [{kind:'run', from, to}] + walk {from,to,start,end} at 3+ m/s",
+   "phrase": 16
+  },
+  {
+   "f": 1590,
+   "tag": "WALK",
+   "word": "keluar",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 17
+  },
+  {
+   "f": 1656,
+   "tag": "CARRY",
+   "word": "membawa",
+   "beat": "walk + hold: [prop]",
+   "phrase": 18
+  },
+  {
+   "f": 1667,
+   "tag": "WALK",
+   "word": "pulang",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 18
+  }
+ ]
+}

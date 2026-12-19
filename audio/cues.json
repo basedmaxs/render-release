@@ -1,0 +1,630 @@
+[
+ {
+  "t": 0,
+  "sfx": "waves",
+  "level": -30,
+  "kind": "bed",
+  "dur": 20.6,
+  "note": "the harbour sea, days 1"
+ },
+ {
+  "t": 0,
+  "sfx": "birds",
+  "level": -34,
+  "kind": "bed",
+  "dur": 7.7,
+  "params": {
+   "density": 0.4
+  },
+  "note": "morning gulls and birds on the dock"
+ },
+ {
+  "t": 13.0,
+  "sfx": "crowd",
+  "level": -33,
+  "kind": "bed",
+  "dur": 3.6,
+  "params": {
+   "size": 0.4
+  },
+  "note": "murmur of the coffee stall"
+ },
+ {
+  "t": 20.6,
+  "sfx": "waves",
+  "level": -30,
+  "kind": "bed",
+  "dur": 10.8,
+  "note": "next morning, the same sea, calmer"
+ },
+ {
+  "t": 20.6,
+  "sfx": "birds",
+  "level": -32,
+  "kind": "bed",
+  "dur": 10.8,
+  "params": {
+   "density": 0.6
+  },
+  "note": "dawn birds"
+ },
+ {
+  "t": 31.4,
+  "sfx": "waves",
+  "level": -27,
+  "kind": "bed",
+  "dur": 13.2,
+  "lp": 420,
+  "note": "under the water: the sea heard from below"
+ },
+ {
+  "t": 44.6,
+  "sfx": "waves",
+  "level": -27,
+  "kind": "bed",
+  "dur": 10.2,
+  "lp": 420,
+  "note": "under the water"
+ },
+ {
+  "t": 54.8,
+  "sfx": "crowd",
+  "level": -28,
+  "kind": "bed",
+  "dur": 4.6,
+  "params": {
+   "size": 0.8
+  },
+  "note": "the fish market"
+ },
+ {
+  "t": 0.0,
+  "sfx": "laugh",
+  "level": -13,
+  "params": {
+   "d": 2.2,
+   "f": 150,
+   "syl": 9
+  },
+  "pan": -0.3,
+  "note": "Rudi roars"
+ },
+ {
+  "t": 0.5,
+  "sfx": "laugh",
+  "level": -15,
+  "params": {
+   "d": 1.9,
+   "f": 128,
+   "syl": 8
+  },
+  "seed": 7,
+  "pan": 0.3,
+  "note": "Joko joins"
+ },
+ {
+  "t": 2.6,
+  "sfx": "laugh",
+  "level": -19,
+  "params": {
+   "d": 1.4,
+   "f": 140,
+   "syl": 6
+  },
+  "seed": 3,
+  "note": "the laughing goes on"
+ },
+ {
+  "t": 0.2,
+  "sfx": "step",
+  "level": -24,
+  "params": {
+   "mat": "wood",
+   "n": 8,
+   "gap": 0.3,
+   "weight": 0.7
+  },
+  "note": "Harun walks in with the rope"
+ },
+ {
+  "t": 2.87,
+  "sfx": "cloth",
+  "level": -24,
+  "note": "he kneels"
+ },
+ {
+  "t": 4.9,
+  "sfx": "cloth",
+  "level": -26,
+  "seed": 1,
+  "note": "rope pulled and tied round a jar"
+ },
+ {
+  "t": 5.6,
+  "sfx": "cloth",
+  "level": -26,
+  "seed": 2,
+  "note": "rope pulled and tied round a jar"
+ },
+ {
+  "t": 6.3,
+  "sfx": "cloth",
+  "level": -26,
+  "seed": 3,
+  "note": "rope pulled and tied round a jar"
+ },
+ {
+  "t": 7.0,
+  "sfx": "cloth",
+  "level": -26,
+  "seed": 4,
+  "note": "rope pulled and tied round a jar"
+ },
+ {
+  "t": 5.4,
+  "sfx": "thunk",
+  "level": -24,
+  "params": {
+   "mat": "hollow"
+  },
+  "note": "a clay jar set down"
+ },
+ {
+  "t": 7.4,
+  "sfx": "whoosh",
+  "level": -15,
+  "params": {
+   "dir": "none"
+  },
+  "note": "whip to the boat"
+ },
+ {
+  "t": 8.55,
+  "sfx": "knock",
+  "level": -22,
+  "params": {
+   "n": 2,
+   "gap": 0.25
+  },
+  "note": "he taps the bare hook board"
+ },
+ {
+  "t": 9.35,
+  "sfx": "cloth",
+  "level": -24,
+  "note": "shrug at the empty net frame"
+ },
+ {
+  "t": 11.7,
+  "sfx": "thunk",
+  "level": -18,
+  "params": {
+   "mat": "hollow"
+  },
+  "note": "a knuckle on the empty jar"
+ },
+ {
+  "t": 11.95,
+  "sfx": "drip",
+  "level": -30,
+  "note": "nothing inside"
+ },
+ {
+  "t": 12.73,
+  "sfx": "whoosh",
+  "level": -15,
+  "params": {
+   "dir": "down"
+  },
+  "note": "trigger wipe to the stall"
+ },
+ {
+  "t": 13.5,
+  "sfx": "clink",
+  "level": -24,
+  "note": "coffee glass"
+ },
+ {
+  "t": 14.55,
+  "sfx": "cloth",
+  "level": -22,
+  "note": "the empty purse is shaken"
+ },
+ {
+  "t": 15.9,
+  "sfx": "sad_trombone",
+  "level": -24,
+  "note": "what they think: poor old man"
+ },
+ {
+  "t": 16.23,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip to the sea"
+ },
+ {
+  "t": 18.27,
+  "sfx": "swish",
+  "level": -17,
+  "note": "Harun throws a jar"
+ },
+ {
+  "t": 18.8,
+  "sfx": "splash",
+  "level": -14,
+  "params": {
+   "size": 0.5
+  },
+  "note": "the jar hits the water"
+ },
+ {
+  "t": 18.87,
+  "sfx": "swish",
+  "level": -17,
+  "note": "Harun throws a jar"
+ },
+ {
+  "t": 19.4,
+  "sfx": "splash",
+  "level": -14,
+  "params": {
+   "size": 0.5
+  },
+  "note": "the jar hits the water"
+ },
+ {
+  "t": 19.47,
+  "sfx": "swish",
+  "level": -17,
+  "note": "Harun throws a jar"
+ },
+ {
+  "t": 20.0,
+  "sfx": "splash",
+  "level": -14,
+  "params": {
+   "size": 0.5
+  },
+  "note": "the jar hits the water"
+ },
+ {
+  "t": 20.0,
+  "sfx": "swish",
+  "level": -17,
+  "note": "Harun throws a jar"
+ },
+ {
+  "t": 20.53,
+  "sfx": "splash",
+  "level": -14,
+  "params": {
+   "size": 0.5
+  },
+  "note": "the jar hits the water"
+ },
+ {
+  "t": 19.9,
+  "sfx": "time_warp",
+  "level": -15,
+  "note": "the lens looks up: the sky turns to next dawn"
+ },
+ {
+  "t": 19.2,
+  "sfx": "riser",
+  "level": -24,
+  "params": {
+   "d": 2.0
+  },
+  "note": "time passes"
+ },
+ {
+  "t": 21.13,
+  "sfx": "downer",
+  "level": -22,
+  "params": {
+   "d": 1.5
+  },
+  "note": "the laughter dies"
+ },
+ {
+  "t": 23.3,
+  "sfx": "creak",
+  "level": -22,
+  "params": {
+   "f0": 90
+  },
+  "note": "the rope takes weight"
+ },
+ {
+  "t": 24.17,
+  "sfx": "scrape",
+  "level": -22,
+  "seed": 1,
+  "note": "a heavy jar drags over the planks"
+ },
+ {
+  "t": 25.5,
+  "sfx": "thunk",
+  "level": -17,
+  "params": {
+   "mat": "wood"
+  },
+  "note": "it comes to rest at his feet"
+ },
+ {
+  "t": 24.5,
+  "sfx": "creak",
+  "level": -26,
+  "seed": 3,
+  "note": "rope strain"
+ },
+ {
+  "t": 25.83,
+  "sfx": "scrape",
+  "level": -22,
+  "seed": 2,
+  "note": "a heavy jar drags over the planks"
+ },
+ {
+  "t": 27.17,
+  "sfx": "thunk",
+  "level": -17,
+  "params": {
+   "mat": "wood"
+  },
+  "note": "it comes to rest at his feet"
+ },
+ {
+  "t": 26.17,
+  "sfx": "creak",
+  "level": -26,
+  "seed": 4,
+  "note": "rope strain"
+ },
+ {
+  "t": 27.33,
+  "sfx": "scrape",
+  "level": -22,
+  "seed": 3,
+  "note": "a heavy jar drags over the planks"
+ },
+ {
+  "t": 28.67,
+  "sfx": "thunk",
+  "level": -17,
+  "params": {
+   "mat": "wood"
+  },
+  "note": "it comes to rest at his feet"
+ },
+ {
+  "t": 27.67,
+  "sfx": "creak",
+  "level": -26,
+  "seed": 5,
+  "note": "rope strain"
+ },
+ {
+  "t": 27.5,
+  "sfx": "octo_slide",
+  "level": -15,
+  "note": "the octopus climbs out of the jar"
+ },
+ {
+  "t": 27.9,
+  "sfx": "splat",
+  "level": -19,
+  "note": "it lands on the planks"
+ },
+ {
+  "t": 27.95,
+  "sfx": "boing",
+  "level": -22,
+  "note": "the two jump"
+ },
+ {
+  "t": 28.73,
+  "sfx": "sting_hit",
+  "level": -13,
+  "note": "'gurita' - the reveal"
+ },
+ {
+  "t": 31.0,
+  "sfx": "whoosh",
+  "level": -15,
+  "params": {
+   "dir": "down"
+  },
+  "note": "trigger wipe into the water"
+ },
+ {
+  "t": 31.4,
+  "sfx": "impact",
+  "level": -16,
+  "note": "Ternyata,"
+ },
+ {
+  "t": 32.4,
+  "sfx": "bubbles",
+  "level": -24,
+  "seed": 324,
+  "note": "bubbles"
+ },
+ {
+  "t": 34.6,
+  "sfx": "bubbles",
+  "level": -24,
+  "seed": 346,
+  "note": "bubbles"
+ },
+ {
+  "t": 38.2,
+  "sfx": "bubbles",
+  "level": -24,
+  "seed": 382,
+  "note": "bubbles"
+ },
+ {
+  "t": 41.5,
+  "sfx": "bubbles",
+  "level": -24,
+  "seed": 415,
+  "note": "bubbles"
+ },
+ {
+  "t": 43.7,
+  "sfx": "bubbles",
+  "level": -24,
+  "seed": 437,
+  "note": "bubbles"
+ },
+ {
+  "t": 35.2,
+  "sfx": "riser",
+  "level": -24,
+  "params": {
+   "d": 1.6
+  },
+  "note": "something large is coming"
+ },
+ {
+  "t": 36.6,
+  "sfx": "sting_dread",
+  "level": -13,
+  "note": "the predator passes"
+ },
+ {
+  "t": 36.7,
+  "sfx": "heartbeat",
+  "level": -22,
+  "params": {
+   "n": 6
+  },
+  "note": "the octopus hides"
+ },
+ {
+  "t": 40.7,
+  "sfx": "thunk",
+  "level": -24,
+  "params": {
+   "mat": "hollow"
+  },
+  "note": "it slips into the jar"
+ },
+ {
+  "t": 41.7,
+  "sfx": "chime",
+  "level": -26,
+  "note": "safe in its cave"
+ },
+ {
+  "t": 42.4,
+  "sfx": "creak",
+  "level": -18,
+  "params": {
+   "f0": 70
+  },
+  "note": "the rope tightens"
+ },
+ {
+  "t": 42.7,
+  "sfx": "chain",
+  "level": -24,
+  "note": "rope dragging on sand"
+ },
+ {
+  "t": 43.6,
+  "sfx": "whoosh",
+  "level": -20,
+  "params": {
+   "dir": "up"
+  },
+  "note": "the jar lifts"
+ },
+ {
+  "t": 44.27,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip to the reef"
+ },
+ {
+  "t": 45.0,
+  "sfx": "heartbeat",
+  "level": -26,
+  "params": {
+   "n": 4
+  },
+  "note": "inside the jar"
+ },
+ {
+  "t": 47.2,
+  "sfx": "creak",
+  "level": -24,
+  "params": {
+   "f0": 120
+  },
+  "note": "the arms grip the wall"
+ },
+ {
+  "t": 49.9,
+  "sfx": "bubbles",
+  "level": -22,
+  "seed": 77,
+  "note": "it does not flee"
+ },
+ {
+  "t": 50.9,
+  "sfx": "chime",
+  "level": -24,
+  "note": "the reef is untouched"
+ },
+ {
+  "t": 51.8,
+  "sfx": "sparkle",
+  "level": -26,
+  "note": "no bait, no cost"
+ },
+ {
+  "t": 53.2,
+  "sfx": "riser",
+  "level": -22,
+  "params": {
+   "d": 1.6
+  },
+  "note": "up to the light"
+ },
+ {
+  "t": 54.57,
+  "sfx": "whoosh",
+  "level": -15,
+  "params": {
+   "dir": "up"
+  },
+  "note": "trigger wipe to the market"
+ },
+ {
+  "t": 56.97,
+  "sfx": "coin",
+  "level": -15,
+  "note": "Bu Siti counts out the notes"
+ },
+ {
+  "t": 57.77,
+  "sfx": "chime",
+  "level": -13,
+  "note": "'tertinggi'"
+ },
+ {
+  "t": 57.82,
+  "sfx": "sting_hit",
+  "level": -15,
+  "note": "the payoff"
+ },
+ {
+  "t": 58.3,
+  "sfx": "coin",
+  "level": -19,
+  "seed": 5,
+  "note": "more notes"
+ }
+]

@@ -1,0 +1,71 @@
+[
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 7.1,
+  "sfx": "creak",
+  "level": -14,
+  "note": "word 'tali' (check what the picture shows at this moment)",
+  "params": {
+   "f0": 160
+  }
+ },
+ {
+  "t": 16.2,
+  "sfx": "coin",
+  "level": -17,
+  "note": "word 'uang' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 19.26,
+  "sfx": "waves",
+  "level": -31,
+  "note": "word 'laut.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 8
+ },
+ {
+  "t": 24.68,
+  "sfx": "creak",
+  "level": -14,
+  "note": "word 'talinya' (check what the picture shows at this moment)",
+  "params": {
+   "f0": 160
+  }
+ },
+ {
+  "t": 31.5,
+  "sfx": "sparkle",
+  "level": -22,
+  "note": "word 'Ternyata,' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 33.72,
+  "sfx": "waves",
+  "level": -31,
+  "note": "word 'laut' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 8
+ },
+ {
+  "t": 39.56,
+  "sfx": "waves",
+  "level": -31,
+  "note": "word 'laut' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 8
+ },
+ {
+  "t": 43.14,
+  "sfx": "creak",
+  "level": -14,
+  "note": "word 'tali' (check what the picture shows at this moment)",
+  "params": {
+   "f0": 160
+  }
+ }
+]
