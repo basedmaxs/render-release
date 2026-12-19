@@ -1,1 +1,0 @@
-{ "private": true, "description": "Forma (GPL-3.0) is used only as a local modelling tool: npm i here, then node build.mjs", "dependencies": { "forma-3d": "^0.4.5" } }

@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 75,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 1
+  },
+  {
+   "f": 180,
+   "tag": "WALK",
+   "word": "naik",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 2
+  },
+  {
+   "f": 206,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 447,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 494,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 610,
+   "tag": "SPEAK",
+   "word": "menjelaskan,",
+   "beat": "talk: [[from,to]] while the voice says it, poses: explain | point | shrug, look: listener",
+   "phrase": 6
+  },
+  {
+   "f": 635,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 823,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 964,
+   "tag": "JUMP / STARTLE",
+   "word": "panik",
+   "beat": "poses: jump | cower, faces: shocked | scared",
+   "phrase": 9
+  },
+  {
+   "f": 1081,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 1170,
+   "tag": "INVENT",
+   "phrase": 11
+  },
+  {
+   "f": 1200,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1244,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1333,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1396,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1461,
+   "tag": "INVENT",
+   "phrase": 16
+  },
+  {
+   "f": 1596,
+   "tag": "INVENT",
+   "phrase": 17
+  },
+  {
+   "f": 1616,
+   "tag": "INVENT",
+   "phrase": 18
+  }
+ ]
+}

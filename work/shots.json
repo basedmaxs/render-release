@@ -1,0 +1,347 @@
+{
+ "fps": 30,
+ "total": 1682,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 63,
+   "seconds": 2.1,
+   "size": "MS",
+   "text": "Fajar langsung memalingkan wajah dengan rasa mual"
+  },
+  {
+   "id": 2,
+   "a": 63,
+   "b": 134,
+   "seconds": 2.37,
+   "size": "MS",
+   "text": "saat melihat proses di atas kapal nelayan itu."
+  },
+  {
+   "id": 3,
+   "a": 134,
+   "b": 199,
+   "seconds": 2.17,
+   "size": "INSERT",
+   "text": "Baru saja seekor tuna besar naik ke dek,"
+  },
+  {
+   "id": 4,
+   "a": 199,
+   "b": 282,
+   "seconds": 2.77,
+   "size": "WS",
+   "text": "seorang nelayan senior segera melumpuhkan otaknya"
+  },
+  {
+   "id": 5,
+   "a": 282,
+   "b": 381,
+   "seconds": 3.3,
+   "size": "MS",
+   "text": "lalu memasukkan seutas kawat baja tipis memanjang tepat ke"
+  },
+  {
+   "id": 6,
+   "a": 381,
+   "b": 440,
+   "seconds": 1.97,
+   "size": "MCU",
+   "text": "dalam tulang belakang ikan tersebut."
+  },
+  {
+   "id": 7,
+   "a": 440,
+   "b": 487,
+   "seconds": 1.57,
+   "size": "WS",
+   "text": "Fajar sempat menegur,"
+  },
+  {
+   "id": 8,
+   "a": 487,
+   "b": 578,
+   "seconds": 3.03,
+   "size": "INSERT",
+   "text": "mengira cara itu kejam dan justru merusak daging ikan mahal."
+  },
+  {
+   "id": 9,
+   "a": 578,
+   "b": 628,
+   "seconds": 1.67,
+   "size": "MS",
+   "text": "Namun sang nelayan menjelaskan,"
+  },
+  {
+   "id": 10,
+   "a": 628,
+   "b": 729,
+   "seconds": 3.37,
+   "size": "EWS",
+   "text": "bahwa yang ia lakukan adalah teknik ikejime yang justru"
+  },
+  {
+   "id": 11,
+   "a": 729,
+   "b": 816,
+   "seconds": 2.9,
+   "size": "WS",
+   "text": "menghentikan penderitaan ikan dalam sepersekian detik."
+  },
+  {
+   "id": 12,
+   "a": 816,
+   "b": 881,
+   "seconds": 2.17,
+   "size": "MS",
+   "text": "Saat ikan dibiarkan menggelepar"
+  },
+  {
+   "id": 13,
+   "a": 881,
+   "b": 944,
+   "seconds": 2.1,
+   "size": "INSERT",
+   "text": "hingga kehabisan napas di dek kapal,"
+  },
+  {
+   "id": 14,
+   "a": 944,
+   "b": 1015,
+   "seconds": 2.37,
+   "size": "WS",
+   "text": "ototnya panik dan membakar seluruh cadangan"
+  },
+  {
+   "id": 15,
+   "a": 1015,
+   "b": 1074,
+   "seconds": 1.97,
+   "size": "MS",
+   "text": "energi menjadi asam laktat."
+  },
+  {
+   "id": 16,
+   "a": 1074,
+   "b": 1163,
+   "seconds": 2.97,
+   "size": "MCU",
+   "text": "Asam inilah yang membuat daging ikan cepat lembek,"
+  },
+  {
+   "id": 17,
+   "a": 1163,
+   "b": 1237,
+   "seconds": 2.47,
+   "size": "WS",
+   "text": "terasa asam, dan berbau amis menyengat."
+  },
+  {
+   "id": 18,
+   "a": 1237,
+   "b": 1326,
+   "seconds": 2.97,
+   "size": "INSERT",
+   "text": "Dengan memutus jalur saraf di tulang belakang seketika,"
+  },
+  {
+   "id": 19,
+   "a": 1326,
+   "b": 1389,
+   "seconds": 2.1,
+   "size": "MS",
+   "text": "sinyal kejang langsung berhenti total."
+  },
+  {
+   "id": 20,
+   "a": 1389,
+   "b": 1454,
+   "seconds": 2.17,
+   "size": "EWS",
+   "text": "Cadangan energi di dalam otot tetap utuh,"
+  },
+  {
+   "id": 21,
+   "a": 1454,
+   "b": 1519,
+   "seconds": 2.17,
+   "size": "WS",
+   "text": "lalu perlahan berubah menjadi senyawa gurih"
+  },
+  {
+   "id": 22,
+   "a": 1519,
+   "b": 1609,
+   "seconds": 3.0,
+   "size": "MS",
+   "text": "alami yang menjaga daging ikan tetap kencang, manis,"
+  },
+  {
+   "id": 23,
+   "a": 1609,
+   "b": 1682,
+   "seconds": 2.43,
+   "size": "INSERT",
+   "text": "dan segar berhari-hari."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 63,
+   "kind": "move",
+   "whoosh_at": 60,
+   "whoosh_s": 2.0
+  },
+  {
+   "into": 3,
+   "at": 134,
+   "kind": "cut on action",
+   "whoosh_at": 131,
+   "whoosh_s": 4.367
+  },
+  {
+   "into": 4,
+   "at": 199,
+   "kind": "move",
+   "whoosh_at": 196,
+   "whoosh_s": 6.533
+  },
+  {
+   "into": 5,
+   "at": 282,
+   "kind": "move",
+   "whoosh_at": 279,
+   "whoosh_s": 9.3
+  },
+  {
+   "into": 6,
+   "at": 381,
+   "kind": "cut on action",
+   "whoosh_at": 378,
+   "whoosh_s": 12.6
+  },
+  {
+   "into": 7,
+   "at": 440,
+   "kind": "move",
+   "whoosh_at": 437,
+   "whoosh_s": 14.567
+  },
+  {
+   "into": 8,
+   "at": 487,
+   "kind": "cut on action",
+   "whoosh_at": 484,
+   "whoosh_s": 16.133
+  },
+  {
+   "into": 9,
+   "at": 578,
+   "kind": "move",
+   "whoosh_at": 575,
+   "whoosh_s": 19.167
+  },
+  {
+   "into": 10,
+   "at": 628,
+   "kind": "move",
+   "whoosh_at": 625,
+   "whoosh_s": 20.833
+  },
+  {
+   "into": 11,
+   "at": 729,
+   "kind": "cut on action",
+   "whoosh_at": 726,
+   "whoosh_s": 24.2
+  },
+  {
+   "into": 12,
+   "at": 816,
+   "kind": "move",
+   "whoosh_at": 813,
+   "whoosh_s": 27.1
+  },
+  {
+   "into": 13,
+   "at": 881,
+   "kind": "cut on action",
+   "whoosh_at": 878,
+   "whoosh_s": 29.267
+  },
+  {
+   "into": 14,
+   "at": 944,
+   "kind": "move",
+   "whoosh_at": 941,
+   "whoosh_s": 31.367
+  },
+  {
+   "into": 15,
+   "at": 1015,
+   "kind": "move",
+   "whoosh_at": 1012,
+   "whoosh_s": 33.733
+  },
+  {
+   "into": 16,
+   "at": 1074,
+   "kind": "cut on action",
+   "whoosh_at": 1071,
+   "whoosh_s": 35.7
+  },
+  {
+   "into": 17,
+   "at": 1163,
+   "kind": "move",
+   "whoosh_at": 1160,
+   "whoosh_s": 38.667
+  },
+  {
+   "into": 18,
+   "at": 1237,
+   "kind": "cut on action",
+   "whoosh_at": 1234,
+   "whoosh_s": 41.133
+  },
+  {
+   "into": 19,
+   "at": 1326,
+   "kind": "move",
+   "whoosh_at": 1323,
+   "whoosh_s": 44.1
+  },
+  {
+   "into": 20,
+   "at": 1389,
+   "kind": "move",
+   "whoosh_at": 1386,
+   "whoosh_s": 46.2
+  },
+  {
+   "into": 21,
+   "at": 1454,
+   "kind": "cut on action",
+   "whoosh_at": 1451,
+   "whoosh_s": 48.367
+  },
+  {
+   "into": 22,
+   "at": 1519,
+   "kind": "move",
+   "whoosh_at": 1516,
+   "whoosh_s": 50.533
+  },
+  {
+   "into": 23,
+   "at": 1609,
+   "kind": "cut on action",
+   "whoosh_at": 1606,
+   "whoosh_s": 53.533
+  }
+ ]
+}

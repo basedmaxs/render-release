@@ -1,0 +1,425 @@
+[
+ {
+  "t": 0.0,
+  "sfx": "waves",
+  "level": -30,
+  "note": "laut tenang di sekitar kapal",
+  "kind": "bed",
+  "dur": 27.7
+ },
+ {
+  "t": 0.0,
+  "sfx": "engine_hum",
+  "level": -36,
+  "note": "mesin kapal pelan",
+  "kind": "bed",
+  "dur": 16.4,
+  "params": {
+   "rpm": 0.3
+  }
+ },
+ {
+  "t": 0.0,
+  "sfx": "birds",
+  "level": -34,
+  "note": "burung laut subuh",
+  "kind": "bed",
+  "dur": 14.0
+ },
+ {
+  "t": 16.4,
+  "sfx": "crowd",
+  "level": -30,
+  "note": "balai lelang ramai",
+  "kind": "bed",
+  "dur": 3.4,
+  "params": {
+   "size": 1.2
+  }
+ },
+ {
+  "t": 27.7,
+  "sfx": "wind",
+  "level": -34,
+  "note": "angin panas siang",
+  "kind": "bed",
+  "dur": 4.4
+ },
+ {
+  "t": 36.0,
+  "sfx": "crowd",
+  "level": -30,
+  "note": "pasar ikan",
+  "kind": "bed",
+  "dur": 5.5,
+  "params": {
+   "size": 0.8
+  }
+ },
+ {
+  "t": 36.4,
+  "sfx": "fly_buzz",
+  "level": -22,
+  "note": "lalat mengerumuni ikan",
+  "kind": "bed",
+  "dur": 5.0
+ },
+ {
+  "t": 52.0,
+  "sfx": "room",
+  "level": -34,
+  "note": "dapur sushi",
+  "kind": "bed",
+  "dur": 4.1
+ },
+ {
+  "t": 0.4,
+  "sfx": "step",
+  "level": -26,
+  "note": "Fajar mundur",
+  "params": {
+   "n": 3,
+   "mat": "wood",
+   "gap": 0.3
+  }
+ },
+ {
+  "t": 1.35,
+  "sfx": "cloth",
+  "level": -24,
+  "note": "Fajar memalingkan wajah"
+ },
+ {
+  "t": 2.1,
+  "sfx": "downer",
+  "level": -22,
+  "note": "mual"
+ },
+ {
+  "t": 4.5,
+  "sfx": "whoosh",
+  "level": -20,
+  "note": "tuna terayun ke dek",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 6.8,
+  "sfx": "thunk",
+  "level": -9,
+  "note": "tuna jatuh ke dek",
+  "params": {
+   "mat": "flesh"
+  }
+ },
+ {
+  "t": 6.85,
+  "sfx": "splat",
+  "level": -16,
+  "note": "tuna jatuh ke dek"
+ },
+ {
+  "t": 7.3,
+  "sfx": "fish_flop",
+  "level": -12,
+  "note": "tuna menggelepar"
+ },
+ {
+  "t": 7.6,
+  "sfx": "fish_flop",
+  "level": -14,
+  "note": "tuna menggelepar"
+ },
+ {
+  "t": 7.9,
+  "sfx": "fish_flop",
+  "level": -16,
+  "note": "tuna menggelepar"
+ },
+ {
+  "t": 8.2,
+  "sfx": "fish_flop",
+  "level": -18,
+  "note": "tuna menggelepar"
+ },
+ {
+  "t": 8.5,
+  "sfx": "thunk",
+  "level": -8,
+  "note": "pukulan palu kecil ke kepala ikan",
+  "params": {
+   "mat": "hollow"
+  }
+ },
+ {
+  "t": 8.52,
+  "sfx": "sting_hit",
+  "level": -18,
+  "note": "ikan lumpuh"
+ },
+ {
+  "t": 10.2,
+  "sfx": "scrape",
+  "level": -22,
+  "note": "kawat mulai masuk"
+ },
+ {
+  "t": 11.5,
+  "sfx": "scrape",
+  "level": -24,
+  "note": "kawat meluncur di tulang belakang"
+ },
+ {
+  "t": 14.1,
+  "sfx": "ting",
+  "level": -20,
+  "note": "kawat tuntas"
+ },
+ {
+  "t": 15.5,
+  "sfx": "swish",
+  "level": -24,
+  "note": "Fajar menunjuk menegur"
+ },
+ {
+  "t": 15.9,
+  "sfx": "whoosh",
+  "level": -17,
+  "note": "langit ke balai lelang",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 19.07,
+  "sfx": "knock",
+  "level": -9,
+  "note": "palu lelang",
+  "params": {
+   "n": 1
+  }
+ },
+ {
+  "t": 19.55,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip ke dek",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 27.2,
+  "sfx": "whoosh",
+  "level": -17,
+  "note": "langit ke dek siang",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 27.9,
+  "sfx": "fish_flop",
+  "level": -11,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 28.32,
+  "sfx": "fish_flop",
+  "level": -12.1,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 28.79,
+  "sfx": "fish_flop",
+  "level": -13.2,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 29.31,
+  "sfx": "fish_flop",
+  "level": -14.299999999999999,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 29.88,
+  "sfx": "fish_flop",
+  "level": -15.399999999999999,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 30.5,
+  "sfx": "fish_flop",
+  "level": -16.5,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 31.17,
+  "sfx": "fish_flop",
+  "level": -17.6,
+  "note": "ikan menggelepar di dek besi"
+ },
+ {
+  "t": 31.3,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip ke dalam ikan",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 32.0,
+  "sfx": "heartbeat",
+  "level": -16,
+  "note": "jantung ikan panik",
+  "params": {
+   "n": 8
+  }
+ },
+ {
+  "t": 32.4,
+  "sfx": "riser",
+  "level": -22,
+  "note": "energi terbakar"
+ },
+ {
+  "t": 34.2,
+  "sfx": "bubbles",
+  "level": -24,
+  "note": "asam laktat menggelegak"
+ },
+ {
+  "t": 35.7,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip ke pasar",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 37.4,
+  "sfx": "splat",
+  "level": -14,
+  "note": "daging lembek"
+ },
+ {
+  "t": 38.8,
+  "sfx": "drip",
+  "level": -20,
+  "note": "asam menetes"
+ },
+ {
+  "t": 41.1,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip kembali ke dalam ikan",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 42.1,
+  "sfx": "snap",
+  "level": -9,
+  "note": "jalur saraf diputus"
+ },
+ {
+  "t": 42.15,
+  "sfx": "sparkle",
+  "level": -16,
+  "note": "percikan sinyal terakhir"
+ },
+ {
+  "t": 42.3,
+  "sfx": "downer",
+  "level": -22,
+  "note": "kejang berhenti"
+ },
+ {
+  "t": 44.9,
+  "sfx": "chime",
+  "level": -20,
+  "note": "tenang"
+ },
+ {
+  "t": 49.0,
+  "sfx": "sparkle",
+  "level": -15,
+  "note": "energi berubah gurih"
+ },
+ {
+  "t": 50.0,
+  "sfx": "ting",
+  "level": -16,
+  "note": "daging gurih berkilau"
+ },
+ {
+  "t": 51.7,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "whip ke dapur",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 52.3,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "pisau memotong",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 52.72,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "pisau memotong",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 53.14,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "pisau memotong",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 53.56,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "pisau memotong",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 53.98,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "pisau memotong",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 54.65,
+  "sfx": "ting",
+  "level": -14,
+  "note": "irisan tuna segar berkilau"
+ },
+ {
+  "t": 54.8,
+  "sfx": "chime",
+  "level": -16,
+  "note": "segar berhari-hari"
+ }
+]

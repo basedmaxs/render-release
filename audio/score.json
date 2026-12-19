@@ -1,0 +1,57 @@
+{
+ "sections": [
+  {
+   "t0": 0.0,
+   "t1": 16.4,
+   "mood": "tense",
+   "name": "mual",
+   "key": "A",
+   "mode": "minor",
+   "bpm": 84,
+   "intensity": 0.45
+  },
+  {
+   "t0": 16.4,
+   "t1": 27.7,
+   "mood": "explainer",
+   "name": "penjelasan",
+   "intensity": 0.5
+  },
+  {
+   "t0": 27.7,
+   "t1": 41.4,
+   "mood": "dread",
+   "name": "ikan menderita",
+   "intensity": 0.55
+  },
+  {
+   "t0": 41.4,
+   "t1": 50.4,
+   "mood": "wonder",
+   "name": "ikejime",
+   "intensity": 0.5,
+   "arc": "build"
+  },
+  {
+   "t0": 50.4,
+   "t1": 56.07,
+   "mood": "warm",
+   "name": "segar",
+   "intensity": 0.7,
+   "arc": "flat"
+  }
+ ],
+ "ending": "none",
+ "dips": [
+  {
+   "t0": 42.0,
+   "t1": 42.8,
+   "db": -5
+  },
+  {
+   "t0": 8.3,
+   "t1": 9.0,
+   "db": -3
+  }
+ ]
+}
