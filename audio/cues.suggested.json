@@ -1,0 +1,70 @@
+[
+ {
+  "t": 4.58,
+  "sfx": "wind",
+  "level": -31,
+  "note": "word 'angin.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 7.96,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 27.32,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 34.62,
+  "sfx": "sparkle",
+  "level": -22,
+  "note": "word 'Ternyata,' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 35.1,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 40.32,
+  "sfx": "wind",
+  "level": -31,
+  "note": "word 'angin' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 43.62,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 50.76,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ }
+]

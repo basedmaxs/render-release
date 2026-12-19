@@ -1,0 +1,302 @@
+{
+ "fps": 30,
+ "total": 1758,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 64,
+   "seconds": 2.13,
+   "size": "MS",
+   "text": "Langit desa sudah berubah merah menyala oleh kepulan"
+  },
+  {
+   "id": 2,
+   "a": 64,
+   "b": 153,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "asap kebakaran hutan yang bergerak cepat terbawa angin."
+  },
+  {
+   "id": 3,
+   "a": 153,
+   "b": 267,
+   "seconds": 3.8,
+   "size": "INSERT",
+   "text": "Warga berlarian menyelamatkan keluarga mereka saat dinding api hanya berjarak beberapa"
+  },
+  {
+   "id": 4,
+   "a": 267,
+   "b": 323,
+   "seconds": 1.87,
+   "size": "WS",
+   "text": "ratus meter dari pinggir kampung."
+  },
+  {
+   "id": 5,
+   "a": 323,
+   "b": 382,
+   "seconds": 1.97,
+   "size": "MS",
+   "text": "Namun suasana mendadak ricuh saat"
+  },
+  {
+   "id": 6,
+   "a": 382,
+   "b": 472,
+   "seconds": 3.0,
+   "size": "MCU",
+   "text": "kepala regu pemadam kebakaran justru menyalakan obor,"
+  },
+  {
+   "id": 7,
+   "a": 472,
+   "b": 543,
+   "seconds": 2.37,
+   "size": "WS",
+   "text": "lalu dengan sengaja membakar deretan rumput"
+  },
+  {
+   "id": 8,
+   "a": 543,
+   "b": 608,
+   "seconds": 2.17,
+   "size": "INSERT",
+   "text": "kering tepat di depan batas rumah warga."
+  },
+  {
+   "id": 9,
+   "a": 608,
+   "b": 670,
+   "seconds": 2.07,
+   "size": "MS",
+   "text": "Dua orang pemuda langsung menarik kerah"
+  },
+  {
+   "id": 10,
+   "a": 670,
+   "b": 737,
+   "seconds": 2.23,
+   "size": "EWS",
+   "text": "bajunya dengan mata merah penuh amarah,"
+  },
+  {
+   "id": 11,
+   "a": 737,
+   "b": 865,
+   "seconds": 4.27,
+   "size": "WS",
+   "text": "menuduh petugas itu gila karena malah membantu api melahap desa mereka."
+  },
+  {
+   "id": 12,
+   "a": 865,
+   "b": 956,
+   "seconds": 3.03,
+   "size": "MS",
+   "text": "Sang komandan bertahan tanpa mundur sedikit pun,"
+  },
+  {
+   "id": 13,
+   "a": 956,
+   "b": 1029,
+   "seconds": 2.43,
+   "size": "INSERT",
+   "text": "meminta warga tetap di belakang parit tanah."
+  },
+  {
+   "id": 14,
+   "a": 1029,
+   "b": 1144,
+   "seconds": 3.83,
+   "size": "WS",
+   "text": "Ternyata, api raksasa yang sedang mendekat menyedot oksigen begitu"
+  },
+  {
+   "id": 15,
+   "a": 1144,
+   "b": 1260,
+   "seconds": 3.87,
+   "size": "MS",
+   "text": "kuat hingga menciptakan tarikan angin ke arah dirinya sendiri."
+  },
+  {
+   "id": 16,
+   "a": 1260,
+   "b": 1380,
+   "seconds": 4.0,
+   "size": "MCU",
+   "text": "Tarikan itu langsung menyedot api kecil buatan petugas menjauh dari desa,"
+  },
+  {
+   "id": 17,
+   "a": 1380,
+   "b": 1479,
+   "seconds": 3.3,
+   "size": "WS",
+   "text": "melahap habis seluruh semak kering di antara kampung dan hutan."
+  },
+  {
+   "id": 18,
+   "a": 1479,
+   "b": 1564,
+   "seconds": 2.83,
+   "size": "INSERT",
+   "text": "Saat dinding api raksasa akhirnya tiba,"
+  },
+  {
+   "id": 19,
+   "a": 1564,
+   "b": 1638,
+   "seconds": 2.47,
+   "size": "MS",
+   "text": "ia tidak menemukan satupun ranting untuk dibakar,"
+  },
+  {
+   "id": 20,
+   "a": 1638,
+   "b": 1758,
+   "seconds": 4.0,
+   "size": "EWS",
+   "text": "lalu padam seketika dihadapan hamparan abu hitam."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 64,
+   "kind": "move",
+   "whoosh_at": 61,
+   "whoosh_s": 2.033
+  },
+  {
+   "into": 3,
+   "at": 153,
+   "kind": "cut on action",
+   "whoosh_at": 150,
+   "whoosh_s": 5.0
+  },
+  {
+   "into": 4,
+   "at": 267,
+   "kind": "move",
+   "whoosh_at": 264,
+   "whoosh_s": 8.8
+  },
+  {
+   "into": 5,
+   "at": 323,
+   "kind": "move",
+   "whoosh_at": 320,
+   "whoosh_s": 10.667
+  },
+  {
+   "into": 6,
+   "at": 382,
+   "kind": "cut on action",
+   "whoosh_at": 379,
+   "whoosh_s": 12.633
+  },
+  {
+   "into": 7,
+   "at": 472,
+   "kind": "move",
+   "whoosh_at": 469,
+   "whoosh_s": 15.633
+  },
+  {
+   "into": 8,
+   "at": 543,
+   "kind": "cut on action",
+   "whoosh_at": 540,
+   "whoosh_s": 18.0
+  },
+  {
+   "into": 9,
+   "at": 608,
+   "kind": "move",
+   "whoosh_at": 605,
+   "whoosh_s": 20.167
+  },
+  {
+   "into": 10,
+   "at": 670,
+   "kind": "move",
+   "whoosh_at": 667,
+   "whoosh_s": 22.233
+  },
+  {
+   "into": 11,
+   "at": 737,
+   "kind": "cut on action",
+   "whoosh_at": 734,
+   "whoosh_s": 24.467
+  },
+  {
+   "into": 12,
+   "at": 865,
+   "kind": "move",
+   "whoosh_at": 862,
+   "whoosh_s": 28.733
+  },
+  {
+   "into": 13,
+   "at": 956,
+   "kind": "cut on action",
+   "whoosh_at": 953,
+   "whoosh_s": 31.767
+  },
+  {
+   "into": 14,
+   "at": 1029,
+   "kind": "move",
+   "whoosh_at": 1026,
+   "whoosh_s": 34.2
+  },
+  {
+   "into": 15,
+   "at": 1144,
+   "kind": "move",
+   "whoosh_at": 1141,
+   "whoosh_s": 38.033
+  },
+  {
+   "into": 16,
+   "at": 1260,
+   "kind": "cut on action",
+   "whoosh_at": 1257,
+   "whoosh_s": 41.9
+  },
+  {
+   "into": 17,
+   "at": 1380,
+   "kind": "move",
+   "whoosh_at": 1377,
+   "whoosh_s": 45.9
+  },
+  {
+   "into": 18,
+   "at": 1479,
+   "kind": "cut on action",
+   "whoosh_at": 1476,
+   "whoosh_s": 49.2
+  },
+  {
+   "into": 19,
+   "at": 1564,
+   "kind": "move",
+   "whoosh_at": 1561,
+   "whoosh_s": 52.033
+  },
+  {
+   "into": 20,
+   "at": 1638,
+   "kind": "move",
+   "whoosh_at": 1635,
+   "whoosh_s": 54.5
+  }
+ ]
+}

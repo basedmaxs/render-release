@@ -1,0 +1,2 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WHISPER OK 152 words [('Langit', np.float64(0.0), np.float64(0.56)), ('desa', np.float64(0.56), np.float64(0.84)), ('sudah', np.float64(0.84), np.float64(0.98)), ('berubah', np.float64(0.98), np.float64(1.3)), ('merah', np.float64(1.3), np.float64(1.6)), ('menyalah', np.float64(1.6), np.float64(2.0)), ('oleh', np.float64(2.0), np.float64(2.16)), ('kepulan', np.float64(2.16), np.float64(2.48))]

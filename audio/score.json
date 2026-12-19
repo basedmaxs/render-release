@@ -1,0 +1,9 @@
+{"sections": [
+  {"t0": 0.0,  "t1": 11.2, "mood": "dread",   "name": "langit merah",  "key": "A", "mode": "minor",    "bpm": 78,  "intensity": 0.55, "arc": "build"},
+  {"t0": 11.2, "t1": 20.7, "mood": "tense",   "name": "obor",          "key": "A", "mode": "minor",    "bpm": 92,  "intensity": 0.7,  "arc": "build"},
+  {"t0": 20.7, "t1": 34.5, "mood": "tense",   "name": "tuduhan",       "key": "D", "mode": "phrygian", "bpm": 104, "intensity": 0.85, "arc": "flat"},
+  {"t0": 34.5, "t1": 42.2, "mood": "mystery", "name": "ternyata",      "key": "E", "mode": "dorian",   "bpm": 84,  "intensity": 0.6,  "arc": "build"},
+  {"t0": 42.2, "t1": 49.7, "mood": "epic",    "name": "api menjauh",   "key": "E", "mode": "minor",    "bpm": 96,  "intensity": 0.55, "arc": "build"},
+  {"t0": 49.7, "t1": 57.1, "mood": "epic",    "name": "api padam",     "key": "E", "mode": "minor",    "bpm": 96,  "intensity": 0.85, "arc": "build", "end": "cut"},
+  {"t0": 57.1, "t1": 58.6, "mood": "silence", "name": "lega"}],
+ "ending": "none", "dips": []}

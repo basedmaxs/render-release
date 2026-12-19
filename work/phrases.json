@@ -1,0 +1,157 @@
+{
+ "duration": 57.913469,
+ "frames30": 1737,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.313107,
+   5.00624
+  ],
+  [
+   5.48478,
+   10.821
+  ],
+  [
+   11.1727,
+   12.7593
+  ],
+  [
+   12.9076,
+   15.8907
+  ],
+  [
+   16.159,
+   18.9842
+  ],
+  [
+   19.1332,
+   20.6559
+  ],
+  [
+   21.033,
+   28.8979
+  ],
+  [
+   29.2472,
+   31.957
+  ],
+  [
+   32.2343,
+   34.3061
+  ],
+  [
+   34.6739,
+   35.2588
+  ],
+  [
+   35.5024,
+   37.1404
+  ],
+  [
+   37.2763,
+   38.9105
+  ],
+  [
+   39.1589,
+   42.06
+  ],
+  [
+   42.3967,
+   46.1154
+  ],
+  [
+   46.3277,
+   49.8402
+  ],
+  [
+   50.2221,
+   52.2819
+  ],
+  [
+   52.4739,
+   54.8098
+  ],
+  [
+   55.0959,
+   57.5454
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Langit desa sudah berubah merah menyala oleh kepulan asap kebakaran hutan yang bergerak cepat terbawa angin.",
+   "s": 0.313,
+   "e": 4.9
+  },
+  {
+   "text": "Warga berlarian menyelamatkan keluarga mereka saat dinding api hanya berjarak beberapa ratus meter dari pinggir kampung.",
+   "s": 5.42,
+   "e": 10.76
+  },
+  {
+   "text": "Namun suasana mendadak ricuh saat kepala regu pemadam kebakaran justru menyalakan obor,",
+   "s": 11.1,
+   "e": 15.82
+  },
+  {
+   "text": "lalu dengan sengaja membakar deretan rumput kering tepat di depan batas rumah warga.",
+   "s": 16.06,
+   "e": 20.6
+  },
+  {
+   "text": "Dua orang pemuda langsung menarik kerah bajunya dengan mata merah penuh amarah,",
+   "s": 20.6,
+   "e": 24.72
+  },
+  {
+   "text": "menuduh petugas itu gila karena malah membantu api melahap desa mereka.",
+   "s": 24.9,
+   "e": 28.7
+  },
+  {
+   "text": "Sang komandan bertahan tanpa mundur sedikit pun,",
+   "s": 29.18,
+   "e": 31.86
+  },
+  {
+   "text": "meminta warga tetap di belakang parit tanah.",
+   "s": 32.2,
+   "e": 34.32
+  },
+  {
+   "text": "Ternyata,",
+   "s": 34.62,
+   "e": 35.1
+  },
+  {
+   "text": "api raksasa yang sedang mendekat menyedot oksigen begitu kuat hingga menciptakan tarikan angin ke arah dirinya sendiri.",
+   "s": 35.1,
+   "e": 41.92
+  },
+  {
+   "text": "Tarikan itu langsung menyedot api kecil buatan petugas menjauh dari desa,",
+   "s": 42.32,
+   "e": 46.1
+  },
+  {
+   "text": "melahap habis seluruh semak kering di antara kampung dan hutan.",
+   "s": 46.34,
+   "e": 49.64
+  },
+  {
+   "text": "Saat dinding api raksasa akhirnya tiba,",
+   "s": 49.64,
+   "e": 52.22
+  },
+  {
+   "text": "ia tidak menemukan satupun ranting untuk dibakar,",
+   "s": 52.46,
+   "e": 54.82
+  },
+  {
+   "text": "lalu padam seketika dihadapan hamparan abu hitam.",
+   "s": 54.92,
+   "e": 57.48
+  }
+ ]
+}

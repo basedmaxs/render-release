@@ -1,0 +1,105 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 6,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 169,
+   "tag": "RUN",
+   "word": "berlarian",
+   "beat": "acts: [{kind:'run', from, to}] + walk {from,to,start,end} at 3+ m/s",
+   "phrase": 2
+  },
+  {
+   "f": 197,
+   "tag": "WALK",
+   "word": "keluarga",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 2
+  },
+  {
+   "f": 445,
+   "tag": "USE / TOUCH",
+   "word": "menyalakan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 3
+  },
+  {
+   "f": 479,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 661,
+   "tag": "CHEER / LAUGH",
+   "word": "menarik",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 5
+  },
+  {
+   "f": 744,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 872,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 963,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 1036,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 1098,
+   "tag": "WALK",
+   "word": "mendekat",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 10
+  },
+  {
+   "f": 1195,
+   "tag": "USE / TOUCH",
+   "word": "tarikan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 10
+  },
+  {
+   "f": 1267,
+   "tag": "USE / TOUCH",
+   "word": "Tarikan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 11
+  },
+  {
+   "f": 1387,
+   "tag": "INVENT",
+   "phrase": 12
+  },
+  {
+   "f": 1486,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1571,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1645,
+   "tag": "INVENT",
+   "phrase": 15
+  }
+ ]
+}

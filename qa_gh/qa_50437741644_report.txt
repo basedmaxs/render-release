@@ -1,0 +1,10 @@
+--- QA (empty = no black/frozen spans)
+frame=    0 fps=0.0 q=-0.0 size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    frame=  118 fps=0.0 q=-0.0 size=N/A time=00:00:03.90 bitrate=N/A speed=7.36x    [blackdetect @ 0x7fb450011700] black_start:5.23333 black_end:5.33333 black_duration:0.1
+[blackdetect @ 0x7fb450011700] black_start:7.36667 black_end:7.6 black_duration:0.233333
+frame=  242 fps=234 q=-0.0 size=N/A time=00:00:08.06 bitrate=N/A speed=7.81x    frame=  358 fps=233 q=-0.0 size=N/A time=00:00:11.93 bitrate=N/A speed=7.77x    frame=  479 fps=235 q=-0.0 size=N/A time=00:00:15.96 bitrate=N/A speed=7.84x    frame=  590 fps=232 q=-0.0 size=N/A time=00:00:19.66 bitrate=N/A speed=7.75x    [blackdetect @ 0x7fb450011700] black_start:20.4667 black_end:20.9333 black_duration:0.466667
+frame=  750 fps=247 q=-0.0 size=N/A time=00:00:24.96 bitrate=N/A speed=8.22x    frame=  928 fps=262 q=-0.0 size=N/A time=00:00:30.93 bitrate=N/A speed=8.74x    frame= 1085 fps=268 q=-0.0 size=N/A time=00:00:36.16 bitrate=N/A speed=8.95x    frame= 1215 fps=267 q=-0.0 size=N/A time=00:00:40.50 bitrate=N/A speed= 8.9x    frame= 1362 fps=269 q=-0.0 size=N/A time=00:00:45.40 bitrate=N/A speed=8.98x    [blackdetect @ 0x7fb450011700] black_start:49.5 black_end:49.8667 black_duration:0.366667
+    I:         -14.1 LUFS
+frames: 1758
+size bytes: 101574944
+--- CREDITS (CC BY visual assets: put these lines in the video description)
+credits.txt missing: run node credits.mjs . in the project and commit credits.txt
