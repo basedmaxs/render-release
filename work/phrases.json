@@ -1,0 +1,185 @@
+{
+ "duration": 55.704,
+ "frames30": 1671,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.433292,
+   2.86942
+  ],
+  [
+   3.10312,
+   6.92117
+  ],
+  [
+   7.11617,
+   8.38363
+  ],
+  [
+   8.7045,
+   9.21504
+  ],
+  [
+   9.37538,
+   11.6644
+  ],
+  [
+   11.9099,
+   16.1783
+  ],
+  [
+   16.5667,
+   20.5486
+  ],
+  [
+   20.8933,
+   21.3137
+  ],
+  [
+   21.4586,
+   24.7021
+  ],
+  [
+   24.9025,
+   26.6549
+  ],
+  [
+   26.8877,
+   28.4557
+  ],
+  [
+   28.8632,
+   29.4169
+  ],
+  [
+   29.582,
+   33.8773
+  ],
+  [
+   34.2484,
+   37.0492
+  ],
+  [
+   37.2802,
+   39.098
+  ],
+  [
+   39.4463,
+   43.7588
+  ],
+  [
+   44.1085,
+   45.8618
+  ],
+  [
+   46.1192,
+   50.9659
+  ],
+  [
+   51.2232,
+   52.0742
+  ],
+  [
+   52.2995,
+   55.3528
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Hendra tidak mampu lagi menahan emosinya di tepi sungai.",
+   "s": 0.0,
+   "e": 3.0
+  },
+  {
+   "text": "Kakaknya baru saja berutang puluhan juta rupiah untuk membeli puluhan batang kayu pilihan demi membuat perahu nelayan.",
+   "s": 3.2,
+   "e": 8.44
+  },
+  {
+   "text": "Anehnya,",
+   "s": 8.84,
+   "e": 9.28
+  },
+  {
+   "text": "semua kayu bagus itu justru diikat pemberat lalu ditenggelamkan ke dasar lumpur sungai yang keruh dan dibiarkan berbulan -bulan.",
+   "s": 9.6,
+   "e": 16.26
+  },
+  {
+   "text": "Hendra menuduh kakaknya sengaja membuang modal hingga membusuk di dalam air.",
+   "s": 16.56,
+   "e": 20.58
+  },
+  {
+   "text": "Namun,",
+   "s": 20.92,
+   "e": 21.48
+  },
+  {
+   "text": "sang kakak hanya diam sambil menunjuk perahu tua milik tetangga yang sudah keropos dimakan bubuk kayu meski baru berumur tiga tahun.",
+   "s": 21.68,
+   "e": 28.48
+  },
+  {
+   "text": "Ternyata,",
+   "s": 28.48,
+   "e": 29.54
+  },
+  {
+   "text": "air sungai dan bakteri alami di dalam lumpur bekerja seperti mesin pencuci biologis.",
+   "s": 29.72,
+   "e": 34.16
+  },
+  {
+   "text": "Secara perlahan,",
+   "s": 34.38,
+   "e": 35.24
+  },
+  {
+   "text": "keduanya melarutkan getah,",
+   "s": 35.4,
+   "e": 36.6
+  },
+  {
+   "text": "pati,",
+   "s": 36.78,
+   "e": 37.18
+  },
+  {
+   "text": "dan gula alami dari pori -pori kayu.",
+   "s": 37.36,
+   "e": 39.34
+  },
+  {
+   "text": "Padahal,",
+   "s": 39.46,
+   "e": 39.92
+  },
+  {
+   "text": "zat manis itulah yang menjadi makanan utama kumbang bubuk dan jamur pelapuk.",
+   "s": 39.98,
+   "e": 44.0
+  },
+  {
+   "text": "Saat diangkat dan dikeringkan nanti,",
+   "s": 44.2,
+   "e": 45.98
+  },
+  {
+   "text": "kayu yang sempat dianggap membusuk itu justru berubah menjadi lambung perahu yang hambar bagi hama,",
+   "s": 46.3,
+   "e": 51.08
+  },
+  {
+   "text": "tidak mudah retak,",
+   "s": 51.3,
+   "e": 52.2
+  },
+  {
+   "text": "dan sanggup menahan ganasnya ombak hingga puluhan tahun.",
+   "s": 52.44,
+   "e": 55.3
+  }
+ ]
+}

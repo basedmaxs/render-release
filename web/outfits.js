@@ -1,0 +1,56 @@
+export const EXAMPLE_CAST = false;
+export const HENDRA = {
+    who: "adult",
+    wear: {
+        body: "#d9443a",
+        hair: "spiky",
+        hairColor: "#2a1d16",
+        hat: "bandana",
+        hatColor: "#f4efe2",
+        legs: "#2e3a52"
+    }
+};
+export const KAKAK = {
+    who: "farmer",
+    wear: {
+        body: "#2f7d6b",
+        hat: "straw",
+        trim: "#c4303a",
+        towel: "#f4efe2",
+        right: undefined,
+        moustache: "#2a1d16",
+        legs: "#5a4a38"
+    }
+};
+export const PENJUAL = {
+    who: "adult",
+    wear: {
+        body: "#c9a227",
+        hat: "peci",
+        hatColor: "#1f1c24",
+        glasses: true,
+        hair: "short",
+        legs: "#3a3a46"
+    }
+};
+export const KULI = {
+    who: "worker",
+    wear: {
+        body: "#f08a2c",
+        stripes: "#f4efe2",
+        hat: "bandana",
+        hatColor: "#2f6fb0",
+        belt: "#4a3426",
+        legs: "#4a4a58"
+    }
+};
+export const TETANGGA = {
+    who: "adult",
+    wear: {
+        body: "#3b7fd6",
+        hat: "cap",
+        hatColor: "#1f3a66",
+        hair: "short",
+        legs: "#6a5a48"
+    }
+};

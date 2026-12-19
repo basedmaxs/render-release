@@ -1,0 +1,478 @@
+[
+ {
+  "t": 0.0,
+  "sfx": "wind",
+  "kind": "bed",
+  "dur": 3.8,
+  "level": -34,
+  "note": "river bank wind"
+ },
+ {
+  "t": 0.17,
+  "sfx": "stomp",
+  "level": -17,
+  "note": "Hendra storms toward the lens, step 1"
+ },
+ {
+  "t": 0.57,
+  "sfx": "stomp",
+  "level": -16,
+  "note": "Hendra storms toward the lens, step 2"
+ },
+ {
+  "t": 0.97,
+  "sfx": "stomp",
+  "level": -15,
+  "note": "Hendra storms toward the lens, step 3"
+ },
+ {
+  "t": 1.37,
+  "sfx": "stomp",
+  "level": -14,
+  "note": "Hendra storms toward the lens, step 4"
+ },
+ {
+  "t": 3.25,
+  "sfx": "whoosh",
+  "level": -16,
+  "note": "whip pan to the timber yard",
+  "dir": "none"
+ },
+ {
+  "t": 3.5,
+  "sfx": "birds",
+  "kind": "bed",
+  "dur": 5.2,
+  "level": -36,
+  "note": "yard ambience"
+ },
+ {
+  "t": 3.83,
+  "sfx": "crumple",
+  "level": -22,
+  "note": "the debt note (berutang, f115)"
+ },
+ {
+  "t": 5.45,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "the worker rolls a log on the pile",
+  "params": {
+   "mat": "wood"
+  },
+  "seed": 0
+ },
+ {
+  "t": 6.05,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "the worker rolls a log on the pile",
+  "params": {
+   "mat": "wood"
+  },
+  "seed": 1
+ },
+ {
+  "t": 6.65,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "the worker rolls a log on the pile",
+  "params": {
+   "mat": "wood"
+  },
+  "seed": 2
+ },
+ {
+  "t": 7.25,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "the worker rolls a log on the pile",
+  "params": {
+   "mat": "wood"
+  },
+  "seed": 3
+ },
+ {
+  "t": 7.8,
+  "sfx": "whoosh",
+  "level": -16,
+  "note": "trigger pillar wipe to the jetty",
+  "dir": "none"
+ },
+ {
+  "t": 8.6,
+  "sfx": "stream",
+  "kind": "bed",
+  "dur": 12.2,
+  "level": -30,
+  "note": "the brown river"
+ },
+ {
+  "t": 11.05,
+  "sfx": "creak",
+  "level": -22,
+  "note": "rope drawn tight around the log (f331)"
+ },
+ {
+  "t": 11.5,
+  "sfx": "thunk",
+  "level": -19,
+  "note": "the stone is set on the log",
+  "params": {
+   "mat": "stone"
+  }
+ },
+ {
+  "t": 12.07,
+  "sfx": "splash",
+  "level": -14,
+  "note": "log 1 sinks",
+  "seed": 0
+ },
+ {
+  "t": 12.32,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 1",
+  "seed": 0
+ },
+ {
+  "t": 12.63,
+  "sfx": "splash",
+  "level": -14,
+  "note": "log 2 sinks",
+  "seed": 1
+ },
+ {
+  "t": 12.88,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 2",
+  "seed": 1
+ },
+ {
+  "t": 13.2,
+  "sfx": "splash",
+  "level": -16,
+  "note": "log 3 sinks",
+  "seed": 2
+ },
+ {
+  "t": 13.45,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 3",
+  "seed": 2
+ },
+ {
+  "t": 13.77,
+  "sfx": "splash",
+  "level": -16,
+  "note": "log 4 sinks",
+  "seed": 3
+ },
+ {
+  "t": 14.02,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 4",
+  "seed": 3
+ },
+ {
+  "t": 14.33,
+  "sfx": "splash",
+  "level": -16,
+  "note": "log 5 sinks",
+  "seed": 4
+ },
+ {
+  "t": 14.58,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 5",
+  "seed": 4
+ },
+ {
+  "t": 14.9,
+  "sfx": "splash",
+  "level": -16,
+  "note": "log 6 sinks",
+  "seed": 5
+ },
+ {
+  "t": 15.15,
+  "sfx": "bubbles",
+  "level": -26,
+  "note": "bubbles from the sunk log 6",
+  "seed": 5
+ },
+ {
+  "t": 14.9,
+  "sfx": "time_warp",
+  "level": -20,
+  "note": "months go by (TIMELAPSE f448-494)"
+ },
+ {
+  "t": 15.2,
+  "sfx": "stomp",
+  "level": -21,
+  "note": "Hendra storms down the jetty",
+  "seed": 0
+ },
+ {
+  "t": 15.65,
+  "sfx": "stomp",
+  "level": -21,
+  "note": "Hendra storms down the jetty",
+  "seed": 1
+ },
+ {
+  "t": 16.1,
+  "sfx": "stomp",
+  "level": -21,
+  "note": "Hendra storms down the jetty",
+  "seed": 2
+ },
+ {
+  "t": 16.5,
+  "sfx": "stomp",
+  "level": -21,
+  "note": "Hendra storms down the jetty",
+  "seed": 3
+ },
+ {
+  "t": 16.55,
+  "sfx": "sting_dread",
+  "level": -20,
+  "note": "Hendra accuses (f497)"
+ },
+ {
+  "t": 19.95,
+  "sfx": "whoosh",
+  "level": -18,
+  "note": "the lens tilts up, the sky changes",
+  "dir": "up"
+ },
+ {
+  "t": 20.7,
+  "sfx": "wind",
+  "kind": "bed",
+  "dur": 7.8,
+  "level": -33,
+  "note": "overcast village"
+ },
+ {
+  "t": 23.2,
+  "sfx": "swish",
+  "level": -22,
+  "note": "Kakak's arm swings out to point"
+ },
+ {
+  "t": 23.9,
+  "sfx": "knock",
+  "level": -17,
+  "note": "the neighbour taps the rotten hull",
+  "params": {
+   "n": 6,
+   "gap": 0.5
+  }
+ },
+ {
+  "t": 25.4,
+  "sfx": "debris",
+  "level": -20,
+  "note": "a plank crumbles into powder (keropos)"
+ },
+ {
+  "t": 26.2,
+  "sfx": "creak",
+  "level": -22,
+  "note": "the old hull sags",
+  "params": {
+   "f0": 90
+  }
+ },
+ {
+  "t": 27.7,
+  "sfx": "whoosh",
+  "level": -16,
+  "note": "trigger pillar wipe to the riverbed",
+  "dir": "none"
+ },
+ {
+  "t": 28.5,
+  "sfx": "stream",
+  "kind": "bed",
+  "dur": 15.6,
+  "level": -29,
+  "note": "water over the riverbed"
+ },
+ {
+  "t": 28.6,
+  "sfx": "riser",
+  "level": -24,
+  "note": "Ternyata: tension into the explanation"
+ },
+ {
+  "t": 30.3,
+  "sfx": "sparkle",
+  "level": -22,
+  "note": "bacteria around the wood (f908)"
+ },
+ {
+  "t": 31.4,
+  "sfx": "sparkle",
+  "level": -24,
+  "note": "in the mud (f943)",
+  "seed": 2
+ },
+ {
+  "t": 32.6,
+  "sfx": "water_pour",
+  "level": -22,
+  "note": "the biological washing machine (f977)"
+ },
+ {
+  "t": 36.1,
+  "sfx": "drip",
+  "level": -20,
+  "note": "sap, starch, sugar, pores leave the wood",
+  "seed": 0
+ },
+ {
+  "t": 36.8,
+  "sfx": "drip",
+  "level": -20,
+  "note": "sap, starch, sugar, pores leave the wood",
+  "seed": 1
+ },
+ {
+  "t": 37.5,
+  "sfx": "drip",
+  "level": -20,
+  "note": "sap, starch, sugar, pores leave the wood",
+  "seed": 2
+ },
+ {
+  "t": 38.1,
+  "sfx": "drip",
+  "level": -20,
+  "note": "sap, starch, sugar, pores leave the wood",
+  "seed": 3
+ },
+ {
+  "t": 37.5,
+  "sfx": "chime",
+  "level": -22,
+  "note": "the sugar (f1125)"
+ },
+ {
+  "t": 41.98,
+  "sfx": "squeak",
+  "level": -23,
+  "note": "the beetle (f1259)"
+ },
+ {
+  "t": 43.4,
+  "sfx": "sting_hit",
+  "level": -26,
+  "note": "the fungus (f1303)"
+ },
+ {
+  "t": 43.65,
+  "sfx": "whoosh",
+  "level": -16,
+  "note": "whip pan up out of the water",
+  "dir": "up"
+ },
+ {
+  "t": 44.0,
+  "sfx": "birds",
+  "kind": "bed",
+  "dur": 8.2,
+  "level": -35,
+  "note": "sunny boatyard"
+ },
+ {
+  "t": 45.1,
+  "sfx": "scrape",
+  "level": -22,
+  "note": "logs set on the rack"
+ },
+ {
+  "t": 45.2,
+  "sfx": "time_warp",
+  "level": -24,
+  "note": "the logs dry in the sun (f1353)"
+ },
+ {
+  "t": 48.7,
+  "sfx": "knock",
+  "level": -16,
+  "note": "Kakak hammers the hull",
+  "params": {
+   "n": 6,
+   "gap": 0.42
+  }
+ },
+ {
+  "t": 51.72,
+  "sfx": "thunk",
+  "level": -14,
+  "note": "the hammer hit leaves no crack (f1552)",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 51.4,
+  "sfx": "whoosh",
+  "level": -18,
+  "note": "the lens tilts up to the golden sky",
+  "dir": "up"
+ },
+ {
+  "t": 52.0,
+  "sfx": "waves",
+  "kind": "bed",
+  "dur": 4.5,
+  "level": -27,
+  "note": "open sea"
+ },
+ {
+  "t": 52.0,
+  "sfx": "wind",
+  "kind": "bed",
+  "dur": 4.5,
+  "level": -33,
+  "note": "sea wind"
+ },
+ {
+  "t": 53.0,
+  "sfx": "creak",
+  "level": -24,
+  "note": "the new hull flexes in the swell",
+  "params": {
+   "f0": 110
+  }
+ },
+ {
+  "t": 54.0,
+  "sfx": "splash",
+  "level": -19,
+  "note": "the wave hits the bow (ombak f1621)",
+  "seed": 7
+ },
+ {
+  "t": 55.0,
+  "sfx": "impact",
+  "level": -17,
+  "note": "payoff on the last word 'tahun' (f1650)"
+ },
+ {
+  "t": 55.05,
+  "sfx": "chime",
+  "level": -21,
+  "note": "resolve"
+ }
+]

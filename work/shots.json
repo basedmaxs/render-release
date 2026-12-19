@@ -1,0 +1,302 @@
+{
+ "fps": 30,
+ "total": 1692,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 86,
+   "seconds": 2.87,
+   "size": "MS",
+   "text": "Hendra tidak mampu lagi menahan emosinya di tepi sungai."
+  },
+  {
+   "id": 2,
+   "a": 86,
+   "b": 168,
+   "seconds": 2.73,
+   "size": "MS",
+   "text": "Kakaknya baru saja berutang puluhan juta rupiah untuk membeli puluhan"
+  },
+  {
+   "id": 3,
+   "a": 168,
+   "b": 278,
+   "seconds": 3.67,
+   "size": "INSERT",
+   "text": "batang kayu pilihan demi membuat perahu nelayan. Anehnya,"
+  },
+  {
+   "id": 4,
+   "a": 278,
+   "b": 376,
+   "seconds": 3.27,
+   "size": "WS",
+   "text": "semua kayu bagus itu justru diikat pemberat lalu ditenggelamkan"
+  },
+  {
+   "id": 5,
+   "a": 376,
+   "b": 487,
+   "seconds": 3.7,
+   "size": "MS",
+   "text": "ke dasar lumpur sungai yang keruh dan dibiarkan berbulan -bulan."
+  },
+  {
+   "id": 6,
+   "a": 487,
+   "b": 547,
+   "seconds": 2.0,
+   "size": "MCU",
+   "text": "Hendra menuduh kakaknya sengaja membuang"
+  },
+  {
+   "id": 7,
+   "a": 547,
+   "b": 618,
+   "seconds": 2.37,
+   "size": "WS",
+   "text": "modal hingga membusuk di dalam air."
+  },
+  {
+   "id": 8,
+   "a": 618,
+   "b": 742,
+   "seconds": 4.13,
+   "size": "INSERT",
+   "text": "Namun, sang kakak hanya diam sambil menunjuk perahu tua milik tetangga yang"
+  },
+  {
+   "id": 9,
+   "a": 742,
+   "b": 844,
+   "seconds": 3.4,
+   "size": "MS",
+   "text": "sudah keropos dimakan bubuk kayu meski baru berumur tiga tahun."
+  },
+  {
+   "id": 10,
+   "a": 844,
+   "b": 926,
+   "seconds": 2.73,
+   "size": "EWS",
+   "text": "Ternyata, air sungai dan bakteri alami di"
+  },
+  {
+   "id": 11,
+   "a": 926,
+   "b": 1021,
+   "seconds": 3.17,
+   "size": "WS",
+   "text": "dalam lumpur bekerja seperti mesin pencuci biologis."
+  },
+  {
+   "id": 12,
+   "a": 1021,
+   "b": 1111,
+   "seconds": 3.0,
+   "size": "MS",
+   "text": "Secara perlahan, keduanya melarutkan getah, pati,"
+  },
+  {
+   "id": 13,
+   "a": 1111,
+   "b": 1174,
+   "seconds": 2.1,
+   "size": "INSERT",
+   "text": "dan gula alami dari pori -pori kayu."
+  },
+  {
+   "id": 14,
+   "a": 1174,
+   "b": 1249,
+   "seconds": 2.5,
+   "size": "WS",
+   "text": "Padahal, zat manis itulah yang menjadi makanan utama"
+  },
+  {
+   "id": 15,
+   "a": 1249,
+   "b": 1316,
+   "seconds": 2.23,
+   "size": "MS",
+   "text": "kumbang bubuk dan jamur pelapuk."
+  },
+  {
+   "id": 16,
+   "a": 1316,
+   "b": 1379,
+   "seconds": 2.1,
+   "size": "MCU",
+   "text": "Saat diangkat dan dikeringkan nanti,"
+  },
+  {
+   "id": 17,
+   "a": 1379,
+   "b": 1449,
+   "seconds": 2.33,
+   "size": "WS",
+   "text": "kayu yang sempat dianggap membusuk itu justru"
+  },
+  {
+   "id": 18,
+   "a": 1449,
+   "b": 1529,
+   "seconds": 2.67,
+   "size": "INSERT",
+   "text": "berubah menjadi lambung perahu yang hambar bagi hama,"
+  },
+  {
+   "id": 19,
+   "a": 1529,
+   "b": 1563,
+   "seconds": 1.13,
+   "size": "MS",
+   "text": "tidak mudah retak,"
+  },
+  {
+   "id": 20,
+   "a": 1563,
+   "b": 1692,
+   "seconds": 4.3,
+   "size": "EWS",
+   "text": "dan sanggup menahan ganasnya ombak hingga puluhan tahun."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 86,
+   "kind": "move",
+   "whoosh_at": 83,
+   "whoosh_s": 2.767
+  },
+  {
+   "into": 3,
+   "at": 168,
+   "kind": "cut on action",
+   "whoosh_at": 165,
+   "whoosh_s": 5.5
+  },
+  {
+   "into": 4,
+   "at": 278,
+   "kind": "move",
+   "whoosh_at": 275,
+   "whoosh_s": 9.167
+  },
+  {
+   "into": 5,
+   "at": 376,
+   "kind": "move",
+   "whoosh_at": 373,
+   "whoosh_s": 12.433
+  },
+  {
+   "into": 6,
+   "at": 487,
+   "kind": "cut on action",
+   "whoosh_at": 484,
+   "whoosh_s": 16.133
+  },
+  {
+   "into": 7,
+   "at": 547,
+   "kind": "move",
+   "whoosh_at": 544,
+   "whoosh_s": 18.133
+  },
+  {
+   "into": 8,
+   "at": 618,
+   "kind": "cut on action",
+   "whoosh_at": 615,
+   "whoosh_s": 20.5
+  },
+  {
+   "into": 9,
+   "at": 742,
+   "kind": "move",
+   "whoosh_at": 739,
+   "whoosh_s": 24.633
+  },
+  {
+   "into": 10,
+   "at": 844,
+   "kind": "move",
+   "whoosh_at": 841,
+   "whoosh_s": 28.033
+  },
+  {
+   "into": 11,
+   "at": 926,
+   "kind": "cut on action",
+   "whoosh_at": 923,
+   "whoosh_s": 30.767
+  },
+  {
+   "into": 12,
+   "at": 1021,
+   "kind": "move",
+   "whoosh_at": 1018,
+   "whoosh_s": 33.933
+  },
+  {
+   "into": 13,
+   "at": 1111,
+   "kind": "cut on action",
+   "whoosh_at": 1108,
+   "whoosh_s": 36.933
+  },
+  {
+   "into": 14,
+   "at": 1174,
+   "kind": "move",
+   "whoosh_at": 1171,
+   "whoosh_s": 39.033
+  },
+  {
+   "into": 15,
+   "at": 1249,
+   "kind": "move",
+   "whoosh_at": 1246,
+   "whoosh_s": 41.533
+  },
+  {
+   "into": 16,
+   "at": 1316,
+   "kind": "cut on action",
+   "whoosh_at": 1313,
+   "whoosh_s": 43.767
+  },
+  {
+   "into": 17,
+   "at": 1379,
+   "kind": "move",
+   "whoosh_at": 1376,
+   "whoosh_s": 45.867
+  },
+  {
+   "into": 18,
+   "at": 1449,
+   "kind": "cut on action",
+   "whoosh_at": 1446,
+   "whoosh_s": 48.2
+  },
+  {
+   "into": 19,
+   "at": 1529,
+   "kind": "move",
+   "whoosh_at": 1526,
+   "whoosh_s": 50.867
+  },
+  {
+   "into": 20,
+   "at": 1563,
+   "kind": "move",
+   "whoosh_at": 1560,
+   "whoosh_s": 52.0
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+[
+ {
+  "t": 2.54,
+  "sfx": "stream",
+  "level": -31,
+  "note": "word 'sungai.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 6
+ },
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 13.7,
+  "sfx": "stream",
+  "level": -31,
+  "note": "word 'sungai' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 6
+ },
+ {
+  "t": 20.24,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air.' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ },
+ {
+  "t": 28.48,
+  "sfx": "sparkle",
+  "level": -22,
+  "note": "word 'Ternyata,' (check what the picture shows at this moment)"
+ },
+ {
+  "t": 29.72,
+  "sfx": "stream",
+  "level": -32,
+  "note": "word 'air' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 4
+ },
+ {
+  "t": 43.06,
+  "sfx": "clock_tick",
+  "level": -20,
+  "note": "word 'jamur' (check what the picture shows at this moment)",
+  "params": {
+   "n": 4
+  }
+ },
+ {
+  "t": 54.02,
+  "sfx": "waves",
+  "level": -31,
+  "note": "word 'ombak' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 8
+ }
+]
