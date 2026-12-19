@@ -1,0 +1,376 @@
+[
+ {
+  "t": 2.67,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "sky: lens tilts up to the sky (leg 1 to 2)",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 16.13,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "sky: bak",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 33.4,
+  "sfx": "whoosh",
+  "level": -15,
+  "note": "sky: day to night into the macro stage",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 6.0,
+  "sfx": "whoosh",
+  "level": -13,
+  "note": "whip: lahan to tungku",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 23.07,
+  "sfx": "whoosh",
+  "level": -13,
+  "note": "whip: bak to pisang",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 51.83,
+  "sfx": "whoosh",
+  "level": -13,
+  "note": "whip: macro stage to smithy",
+  "params": {
+   "dir": "none"
+  }
+ },
+ {
+  "t": 10.67,
+  "sfx": "swish",
+  "level": -14,
+  "note": "trigger: tungku to pisang"
+ },
+ {
+  "t": 10.72,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "trigger: tungku to pisang",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 27.33,
+  "sfx": "swish",
+  "level": -14,
+  "note": "trigger: pisang to bambu"
+ },
+ {
+  "t": 27.38,
+  "sfx": "thunk",
+  "level": -17,
+  "note": "trigger: pisang to bambu",
+  "params": {
+   "mat": "wood"
+  }
+ },
+ {
+  "t": 0.1,
+  "sfx": "step",
+  "level": -19,
+  "note": "Budi walks into the smithy yard",
+  "params": {
+   "n": 4,
+   "gap": 0.42,
+   "mat": "gravel"
+  }
+ },
+ {
+  "t": 0.83,
+  "sfx": "clang",
+  "level": -10,
+  "note": "Mbah's hammer on the anvil",
+  "params": {
+   "f": 520
+  }
+ },
+ {
+  "t": 3.6,
+  "sfx": "thunk",
+  "level": -14,
+  "note": "the shovel bites the hard ground",
+  "params": {
+   "mat": "earth"
+  }
+ },
+ {
+  "t": 4.67,
+  "sfx": "thunk",
+  "level": -14,
+  "note": "the shovel bites the hard ground",
+  "params": {
+   "mat": "earth"
+  }
+ },
+ {
+  "t": 5.73,
+  "sfx": "thunk",
+  "level": -14,
+  "note": "the shovel bites the hard ground",
+  "params": {
+   "mat": "earth"
+  }
+ },
+ {
+  "t": 6.33,
+  "sfx": "fire",
+  "level": -27,
+  "note": "the forge fire (bed)",
+  "kind": "bed",
+  "dur": 4.8,
+  "params": {}
+ },
+ {
+  "t": 7.4,
+  "sfx": "whoosh",
+  "level": -20,
+  "note": "the bellows",
+  "params": {
+   "dir": "up"
+  }
+ },
+ {
+  "t": 8.73,
+  "sfx": "scrape",
+  "level": -17,
+  "note": "the blade slides out of the coals"
+ },
+ {
+  "t": 8.77,
+  "sfx": "ting",
+  "level": -21,
+  "note": "glint of the red blade"
+ },
+ {
+  "t": 9.27,
+  "sfx": "step",
+  "level": -20,
+  "note": "Mbah carries the blade out",
+  "params": {
+   "n": 4,
+   "gap": 0.42,
+   "mat": "gravel"
+  }
+ },
+ {
+  "t": 12.9,
+  "sfx": "splat",
+  "level": -12,
+  "note": "the red blade enters the banana trunk"
+ },
+ {
+  "t": 12.9,
+  "sfx": "steam_hiss",
+  "level": -10,
+  "note": "sizzle of the hot steel in the wet trunk"
+ },
+ {
+  "t": 12.77,
+  "sfx": "swish",
+  "level": -14,
+  "note": "the thrust"
+ },
+ {
+  "t": 15.13,
+  "sfx": "sting_hit",
+  "level": -19,
+  "note": "Budi: tertipu"
+ },
+ {
+  "t": 18.67,
+  "sfx": "splash",
+  "level": -14,
+  "note": "the imagined dunk"
+ },
+ {
+  "t": 18.83,
+  "sfx": "steam_hiss",
+  "level": -11,
+  "note": "the imagined steam"
+ },
+ {
+  "t": 20.53,
+  "sfx": "squeak",
+  "level": -24,
+  "note": "a soft tree, like a toy"
+ },
+ {
+  "t": 26.53,
+  "sfx": "scrape",
+  "level": -17,
+  "note": "Mbah draws the blade out of the trunk"
+ },
+ {
+  "t": 28.4,
+  "sfx": "swish",
+  "level": -11,
+  "note": "the swing"
+ },
+ {
+  "t": 29.33,
+  "sfx": "snap",
+  "level": -7,
+  "note": "the old bamboo splits"
+ },
+ {
+  "t": 29.33,
+  "sfx": "thunk",
+  "level": -10,
+  "note": "the blow",
+  "params": {
+   "mat": "hollow"
+  }
+ },
+ {
+  "t": 31.33,
+  "sfx": "ting",
+  "level": -19,
+  "note": "not one chip on the edge"
+ },
+ {
+  "t": 34.77,
+  "sfx": "splash",
+  "level": -12,
+  "note": "the hot blade goes into the water"
+ },
+ {
+  "t": 34.87,
+  "sfx": "steam_hiss",
+  "level": -9,
+  "note": "steam"
+ },
+ {
+  "t": 36.67,
+  "sfx": "bubbles",
+  "level": -22,
+  "note": "bubbles around the cooling steel"
+ },
+ {
+  "t": 41.3,
+  "sfx": "creak",
+  "level": -16,
+  "note": "the first hairline crack"
+ },
+ {
+  "t": 42.33,
+  "sfx": "ting",
+  "level": -23,
+  "note": "crack ticking"
+ },
+ {
+  "t": 43.33,
+  "sfx": "ting",
+  "level": -21,
+  "note": "crack ticking"
+ },
+ {
+  "t": 45.0,
+  "sfx": "snap",
+  "level": -6,
+  "note": "the blade breaks"
+ },
+ {
+  "t": 45.0,
+  "sfx": "clang",
+  "level": -11,
+  "note": "the broken tip rings",
+  "params": {
+   "f": 900
+  }
+ },
+ {
+  "t": 45.03,
+  "sfx": "sting_dread",
+  "level": -16,
+  "note": "it breaks"
+ },
+ {
+  "t": 46.13,
+  "sfx": "steam_hiss",
+  "level": -21,
+  "note": "gentle steam from the banana trunk",
+  "dist": 0.4
+ },
+ {
+  "t": 47.53,
+  "sfx": "drip",
+  "level": -22,
+  "note": "sap drips down the trunk"
+ },
+ {
+  "t": 48.4,
+  "sfx": "drip",
+  "level": -22,
+  "note": "sap drips down the trunk"
+ },
+ {
+  "t": 49.33,
+  "sfx": "drip",
+  "level": -22,
+  "note": "sap drips down the trunk"
+ },
+ {
+  "t": 50.27,
+  "sfx": "drip",
+  "level": -22,
+  "note": "sap drips down the trunk"
+ },
+ {
+  "t": 49.33,
+  "sfx": "cloth",
+  "level": -30,
+  "note": "fibre cooling"
+ },
+ {
+  "t": 54.27,
+  "sfx": "clang",
+  "level": -9,
+  "note": "hammer on the back of the blade",
+  "params": {
+   "f": 480
+  }
+ },
+ {
+  "t": 55.37,
+  "sfx": "clang",
+  "level": -9,
+  "note": "hammer on the back of the blade",
+  "params": {
+   "f": 480
+  }
+ },
+ {
+  "t": 56.47,
+  "sfx": "clang",
+  "level": -7,
+  "note": "the last blow: the back of the blade holds",
+  "params": {
+   "f": 480
+  }
+ },
+ {
+  "t": 56.52,
+  "sfx": "ting",
+  "level": -17,
+  "note": "the ring of tough steel"
+ }
+]

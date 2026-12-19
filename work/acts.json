@@ -1,0 +1,135 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": -3,
+   "tag": "INVENT",
+   "phrase": 1
+  },
+  {
+   "f": 10,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 42,
+   "tag": "LOOK",
+   "word": "menatap",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 3
+  },
+  {
+   "f": 98,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 187,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 206,
+   "tag": "INVENT",
+   "phrase": 6
+  },
+  {
+   "f": 326,
+   "tag": "CARRY",
+   "word": "membawanya",
+   "beat": "walk + hold: [prop]",
+   "phrase": 7
+  },
+  {
+   "f": 340,
+   "tag": "WALK",
+   "word": "keluar",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 7
+  },
+  {
+   "f": 451,
+   "tag": "INVENT",
+   "phrase": 8
+  },
+  {
+   "f": 501,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 613,
+   "tag": "INVENT",
+   "phrase": 10
+  },
+  {
+   "f": 701,
+   "tag": "TYPE / WRITE",
+   "word": "Ketika",
+   "beat": "poses: holdUp | think (eyes on the work), talk ranges off",
+   "phrase": 11
+  },
+  {
+   "f": 791,
+   "tag": "CHEER / LAUGH",
+   "word": "menarik",
+   "beat": "poses: celebrate | clap | jump, faces: happy | proud",
+   "phrase": 12
+  },
+  {
+   "f": 818,
+   "tag": "WALK",
+   "word": "keluar",
+   "beat": "walk {from,to,start,end} at 1-1.6 m/s",
+   "phrase": 12
+  },
+  {
+   "f": 901,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 1019,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 1042,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 1236,
+   "tag": "INVENT",
+   "phrase": 16
+  },
+  {
+   "f": 1316,
+   "tag": "INVENT",
+   "phrase": 17
+  },
+  {
+   "f": 1381,
+   "tag": "INVENT",
+   "phrase": 18
+  },
+  {
+   "f": 1416,
+   "tag": "INVENT",
+   "phrase": 19
+  },
+  {
+   "f": 1567,
+   "tag": "INVENT",
+   "phrase": 20
+  },
+  {
+   "f": 1684,
+   "tag": "USE / TOUCH",
+   "word": "menahan",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 21
+  }
+ ]
+}

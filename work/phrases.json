@@ -1,0 +1,207 @@
+{
+ "duration": 57.469388,
+ "frames30": 1724,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.298005,
+   3.10136
+  ],
+  [
+   3.43989,
+   6.08451
+  ],
+  [
+   6.41293,
+   6.79422
+  ],
+  [
+   7.02515,
+   9.801
+  ],
+  [
+   9.96463,
+   11.9305
+  ],
+  [
+   12.0808,
+   14.8595
+  ],
+  [
+   15.2415,
+   16.5743
+  ],
+  [
+   16.7965,
+   17.4876
+  ],
+  [
+   17.6109,
+   20.3924
+  ],
+  [
+   20.6116,
+   23.1212
+  ],
+  [
+   23.5049,
+   25.6554
+  ],
+  [
+   25.8542,
+   27.8617
+  ],
+  [
+   27.9824,
+   29.898
+  ],
+  [
+   30.1574,
+   33.7656
+  ],
+  [
+   34.1482,
+   37.0712
+  ],
+  [
+   37.2142,
+   38.3032
+  ],
+  [
+   38.4568,
+   39.8098
+  ],
+  [
+   40.0039,
+   40.8212
+  ],
+  [
+   41.3606,
+   43.8201
+  ],
+  [
+   44.0326,
+   46.1193
+  ],
+  [
+   46.4803,
+   47.4087
+  ],
+  [
+   47.55,
+   52.1549
+  ],
+  [
+   52.3959,
+   57.0879
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "parang itu keluar dan mengayunkannya keseruas bambu tua.",
+   "s": 0.0,
+   "e": 0.44
+  },
+  {
+   "text": "Jadi,",
+   "s": 0.44,
+   "e": 0.44
+  },
+  {
+   "text": "Budi mengerutkan dahi sambil menatap pandai besi tua di hadapannya.",
+   "s": 0.44,
+   "e": 3.02
+  },
+  {
+   "text": "Ia baru saja memesan parang baja mahal untuk membuka lahan berat.",
+   "s": 3.38,
+   "e": 6.12
+  },
+  {
+   "text": "Namun,",
+   "s": 6.32,
+   "e": 6.74
+  },
+  {
+   "text": "tepat saat bilah besi itu merah membara di dalam tungku,",
+   "s": 6.96,
+   "e": 9.72
+  },
+  {
+   "text": "Mbah Karno justru membawanya keluar lalu menancapkannya begitu saja ke batang pohon pisang.",
+   "s": 10.0,
+   "e": 14.84
+  },
+  {
+   "text": "Budi langsung merasa tertipu.",
+   "s": 15.14,
+   "e": 16.6
+  },
+  {
+   "text": "dipikirannya besi panas seharusnya dicelupkan ke air dingin agar keras,",
+   "s": 16.8,
+   "e": 20.3
+  },
+  {
+   "text": "bukan ditusukkan ke pohon empuk seperti mainan.",
+   "s": 20.54,
+   "e": 23.12
+  },
+  {
+   "text": "Ketika Budi hampir membatalkan pesanan,",
+   "s": 23.46,
+   "e": 25.56
+  },
+  {
+   "text": "Mbah Karno menarik parang itu keluar dan mengayunkannya keseruas bambu tua.",
+   "s": 25.88,
+   "e": 29.78
+  },
+  {
+   "text": "Bilahnya membelah keras tanpa satu pun bagian mata pisau yang rompal.",
+   "s": 30.12,
+   "e": 33.74
+  },
+  {
+   "text": "Ternyata,",
+   "s": 34.08,
+   "e": 34.56
+  },
+  {
+   "text": "mencelup baja membara langsung ke air dingin sering memicu pendinginan yang terlalu mendadak dan tidak merata.",
+   "s": 34.84,
+   "e": 40.72
+  },
+  {
+   "text": "Kondisi itu memicu retakan halus di dalam logam,",
+   "s": 41.3,
+   "e": 43.78
+  },
+  {
+   "text": "sehingga parang mudah patah saat dipakai.",
+   "s": 43.98,
+   "e": 46.12
+  },
+  {
+   "text": "Sebaliknya,",
+   "s": 46.12,
+   "e": 47.1
+  },
+  {
+   "text": "getah dan serat basah batang pisang mendinginkan baja dengan kecepatan yang sangat terkendali.",
+   "s": 47.3,
+   "e": 52.1
+  },
+  {
+   "text": "Bagian tajamnya mengeras sempurna,",
+   "s": 52.34,
+   "e": 54.0
+  },
+  {
+   "text": "sementara punggung bilahnya tetap ulet menahan benturan.",
+   "s": 54.18,
+   "e": 56.94
+  }
+ ]
+}

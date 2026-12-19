@@ -1,0 +1,71 @@
+{
+ "sections": [
+  {
+   "t0": 0.0,
+   "t1": 15.0,
+   "mood": "mystery",
+   "name": "setup",
+   "key": "D",
+   "mode": "dorian",
+   "bpm": 84,
+   "intensity": 0.5
+  },
+  {
+   "t0": 15.0,
+   "t1": 23.3,
+   "mood": "tense",
+   "name": "doubt",
+   "intensity": 0.45
+  },
+  {
+   "t0": 23.3,
+   "t1": 33.9,
+   "mood": "wonder",
+   "name": "reveal",
+   "intensity": 0.6
+  },
+  {
+   "t0": 33.9,
+   "t1": 41.0,
+   "mood": "explainer",
+   "name": "why water fails",
+   "intensity": 0.55
+  },
+  {
+   "t0": 41.0,
+   "t1": 46.6,
+   "mood": "tense",
+   "name": "cracks",
+   "intensity": 0.5,
+   "arc": "build"
+  },
+  {
+   "t0": 46.6,
+   "t1": 52.2,
+   "mood": "warm",
+   "name": "banana control",
+   "intensity": 0.55
+  },
+  {
+   "t0": 52.2,
+   "t1": 57.5,
+   "mood": "triumph",
+   "name": "payoff",
+   "intensity": 0.5,
+   "end": "cut"
+  }
+ ],
+ "ending": "none",
+ "dips": [
+  {
+   "t0": 44.8,
+   "t1": 45.5,
+   "db": -5
+  },
+  {
+   "t0": 56.3,
+   "t1": 56.9,
+   "db": -5
+  }
+ ]
+}

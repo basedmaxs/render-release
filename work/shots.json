@@ -1,0 +1,302 @@
+{
+ "fps": 30,
+ "total": 1745,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 91,
+   "seconds": 3.03,
+   "size": "MS",
+   "text": "Budi mengerutkan dahi sambil menatap pandai besi tua di hadapannya."
+  },
+  {
+   "id": 2,
+   "a": 91,
+   "b": 180,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "Ia baru saja memesan parang baja mahal untuk membuka lahan berat."
+  },
+  {
+   "id": 3,
+   "a": 180,
+   "b": 290,
+   "seconds": 3.67,
+   "size": "INSERT",
+   "text": "Namun, tepat saat bilah besi itu merah membara di dalam tungku,"
+  },
+  {
+   "id": 4,
+   "a": 290,
+   "b": 351,
+   "seconds": 2.03,
+   "size": "WS",
+   "text": "Mbah Karno justru membawanya keluar"
+  },
+  {
+   "id": 5,
+   "a": 351,
+   "b": 444,
+   "seconds": 3.1,
+   "size": "MS",
+   "text": "lalu menancapkannya begitu saja ke batang pohon pisang."
+  },
+  {
+   "id": 6,
+   "a": 444,
+   "b": 494,
+   "seconds": 1.67,
+   "size": "MCU",
+   "text": "Budi langsung merasa tertipu."
+  },
+  {
+   "id": 7,
+   "a": 494,
+   "b": 606,
+   "seconds": 3.73,
+   "size": "WS",
+   "text": "Di pikirannya besi panas seharusnya dicelupkan ke air dingin agar keras,"
+  },
+  {
+   "id": 8,
+   "a": 606,
+   "b": 694,
+   "seconds": 2.93,
+   "size": "INSERT",
+   "text": "bukan ditusukkan ke pohon empuk seperti mainan."
+  },
+  {
+   "id": 9,
+   "a": 694,
+   "b": 766,
+   "seconds": 2.4,
+   "size": "MS",
+   "text": "Ketika Budi hampir membatalkan pesanan,"
+  },
+  {
+   "id": 10,
+   "a": 766,
+   "b": 894,
+   "seconds": 4.27,
+   "size": "EWS",
+   "text": "Mbah Karno menarik parang itu keluar dan mengayunkannya ke seruas bambu tua."
+  },
+  {
+   "id": 11,
+   "a": 894,
+   "b": 1012,
+   "seconds": 3.93,
+   "size": "WS",
+   "text": "Bilahnya membelah keras tanpa satu pun bagian mata pisau yang rompal."
+  },
+  {
+   "id": 12,
+   "a": 1012,
+   "b": 1122,
+   "seconds": 3.67,
+   "size": "MS",
+   "text": "Ternyata, mencelup baja membara langsung ke air dingin sering"
+  },
+  {
+   "id": 13,
+   "a": 1122,
+   "b": 1229,
+   "seconds": 3.57,
+   "size": "INSERT",
+   "text": "memicu pendinginan yang terlalu mendadak dan tidak merata."
+  },
+  {
+   "id": 14,
+   "a": 1229,
+   "b": 1309,
+   "seconds": 2.67,
+   "size": "WS",
+   "text": "Kondisi itu memicu retakan halus di dalam logam,"
+  },
+  {
+   "id": 15,
+   "a": 1309,
+   "b": 1374,
+   "seconds": 2.17,
+   "size": "MS",
+   "text": "sehingga parang mudah patah saat dipakai."
+  },
+  {
+   "id": 16,
+   "a": 1374,
+   "b": 1409,
+   "seconds": 1.17,
+   "size": "MCU",
+   "text": "Sebaliknya,"
+  },
+  {
+   "id": 17,
+   "a": 1409,
+   "b": 1503,
+   "seconds": 3.13,
+   "size": "WS",
+   "text": "getah dan serat basah batang pisang mendinginkan baja dengan"
+  },
+  {
+   "id": 18,
+   "a": 1503,
+   "b": 1560,
+   "seconds": 1.9,
+   "size": "INSERT",
+   "text": "kecepatan yang sangat terkendali."
+  },
+  {
+   "id": 19,
+   "a": 1560,
+   "b": 1615,
+   "seconds": 1.83,
+   "size": "MS",
+   "text": "Bagian tajamnya mengeras sempurna,"
+  },
+  {
+   "id": 20,
+   "a": 1615,
+   "b": 1745,
+   "seconds": 4.33,
+   "size": "EWS",
+   "text": "sementara punggung bilahnya tetap ulet menahan benturan."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 91,
+   "kind": "move",
+   "whoosh_at": 88,
+   "whoosh_s": 2.933
+  },
+  {
+   "into": 3,
+   "at": 180,
+   "kind": "cut on action",
+   "whoosh_at": 177,
+   "whoosh_s": 5.9
+  },
+  {
+   "into": 4,
+   "at": 290,
+   "kind": "move",
+   "whoosh_at": 287,
+   "whoosh_s": 9.567
+  },
+  {
+   "into": 5,
+   "at": 351,
+   "kind": "move",
+   "whoosh_at": 348,
+   "whoosh_s": 11.6
+  },
+  {
+   "into": 6,
+   "at": 444,
+   "kind": "cut on action",
+   "whoosh_at": 441,
+   "whoosh_s": 14.7
+  },
+  {
+   "into": 7,
+   "at": 494,
+   "kind": "move",
+   "whoosh_at": 491,
+   "whoosh_s": 16.367
+  },
+  {
+   "into": 8,
+   "at": 606,
+   "kind": "cut on action",
+   "whoosh_at": 603,
+   "whoosh_s": 20.1
+  },
+  {
+   "into": 9,
+   "at": 694,
+   "kind": "move",
+   "whoosh_at": 691,
+   "whoosh_s": 23.033
+  },
+  {
+   "into": 10,
+   "at": 766,
+   "kind": "move",
+   "whoosh_at": 763,
+   "whoosh_s": 25.433
+  },
+  {
+   "into": 11,
+   "at": 894,
+   "kind": "cut on action",
+   "whoosh_at": 891,
+   "whoosh_s": 29.7
+  },
+  {
+   "into": 12,
+   "at": 1012,
+   "kind": "move",
+   "whoosh_at": 1009,
+   "whoosh_s": 33.633
+  },
+  {
+   "into": 13,
+   "at": 1122,
+   "kind": "cut on action",
+   "whoosh_at": 1119,
+   "whoosh_s": 37.3
+  },
+  {
+   "into": 14,
+   "at": 1229,
+   "kind": "move",
+   "whoosh_at": 1226,
+   "whoosh_s": 40.867
+  },
+  {
+   "into": 15,
+   "at": 1309,
+   "kind": "move",
+   "whoosh_at": 1306,
+   "whoosh_s": 43.533
+  },
+  {
+   "into": 16,
+   "at": 1374,
+   "kind": "cut on action",
+   "whoosh_at": 1371,
+   "whoosh_s": 45.7
+  },
+  {
+   "into": 17,
+   "at": 1409,
+   "kind": "move",
+   "whoosh_at": 1406,
+   "whoosh_s": 46.867
+  },
+  {
+   "into": 18,
+   "at": 1503,
+   "kind": "cut on action",
+   "whoosh_at": 1500,
+   "whoosh_s": 50.0
+  },
+  {
+   "into": 19,
+   "at": 1560,
+   "kind": "move",
+   "whoosh_at": 1557,
+   "whoosh_s": 51.9
+  },
+  {
+   "into": 20,
+   "at": 1615,
+   "kind": "move",
+   "whoosh_at": 1612,
+   "whoosh_s": 53.733
+  }
+ ]
+}
