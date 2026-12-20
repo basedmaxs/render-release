@@ -2,7 +2,7 @@
 python3 camera_compare.py <render.mp4 | measure.json> [--plan work/camera_plan.json] [--strict]
 
 1. MOTION, measured on the rendered video: runs camera_measure.py (the tool that measured the 20 reference shorts) on our mp4, or reads its JSON, and prints our numbers
-   next to the reference ranges (references/reports/motion.md): share of frames holding / drifting / moving, median and p90 speed, moves per 10 s, peak of a move,
+   next to the reference ranges (measured on the 20 reference shorts): share of frames holding / drifting / moving, median and p90 speed, moves per 10 s, peak of a move,
    share of push-ins, zoom in the quiet frames. Speeds are frame widths per second (1 px/f at 720 px wide = 1/24 fw/s).
 2. SIZES, from the story's camera: work/camera_plan.json, written by `node motion.mjs .`: the share of the film in each shot size against the reference (WS 35, MS 30, INSERT 16, MCU 8, EWS 6, CU 3).
 A row says `ok` inside the reference range, `high` / `low` outside it. Nothing here fails the render; --strict exits 1 when any motion row is outside (use it as a gate before the long render).
@@ -11,7 +11,7 @@ import sys, os, json, subprocess, tempfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# reference: median and range over the 20 reference shorts (references/reports/motion.md), px/f at 720 px wide -> frame widths/s = px/f / 24
+# reference: median and range over the 20 reference shorts, px/f at 720 px wide -> frame widths/s = px/f / 24
 PX = 1 / 24
 REF = {
     "hold share (< 0.3 px/f)":   (10, 1, 27, "%"),

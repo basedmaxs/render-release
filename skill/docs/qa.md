@@ -15,3 +15,7 @@ Run in the project folder. Report every result honestly, including skipped check
 - `camera_measure.py` samples at 12 fps. From a 30 fps video that spacing is uneven and the MEDIAN speed and zoom read 0.8x of the true value (tested on synthetic motion). `--fps 15` measures a 30 fps video correctly. The gate ranges came from the 12 fps default, and the reference videos' frame rate is not recorded: run both and report both when the result is near a limit.
 - `motion_check.py` thresholds were converted from 24 fps. Every dissolve or cut can raise a flag: check those by eye.
 - A word count or framing rate from the English study is a reference, not a gate, for Indonesian.
+
+
+## Semi one take checks (v25)
+`node build.mjs . && node motion.mjs . && node takecheck.mjs . && node selftest.mjs .` must be clean (no `FACETALK`, `ACTFRAME`, `ACTS`, `CUTACT`, `CUTS`, `SKYMORPH`, `SKYSAME`, `SKYCOVER`). Then stills at the middle of every sky morph window (`skyAt(f)` between 0.2 and 0.8: only sky, no ground), on the first frame of every talk window (the front of the face), at the peak of every action and on both sides of every cut. These numbers do not see a prop clipping a wall or an action that reads badly: look at the stills.

@@ -1,6 +1,6 @@
 # Detail sets (v22.1, v23): the reference look in code
 
-`engine/detail.ts` (pieces) and `engine/sets.ts` (four ready places) reproduce the world of the reference shorts: layered canyon cliffs, a deep blue void, steel truss bridges and lattice cranes, a stone throne hall with stained glass and a tufted velvet throne, a jar with eight golden dragon heads and stone frogs, a castle courtyard with thousands of soldiers, a night sea with a galleon, swells, a breaking wave, rain and moon shafts. Everything is drawn or modelled in code; nothing is downloaded. Read this page when a story needs one of these places or one of these pieces.
+`engine/detail.ts` (pieces) and `engine/sets.ts` (seven ready places) reproduce the world of the reference shorts: layered canyon cliffs, a deep blue void, steel truss bridges and lattice cranes, a stone throne hall with stained glass and a tufted velvet throne, a jar with eight golden dragon heads and stone frogs, a castle courtyard with thousands of soldiers, a night sea with a galleon, swells, a breaking wave, rain and moon shafts. Everything is drawn or modelled in code; nothing is downloaded. Read this page when a story needs one of these places or one of these pieces.
 
 ## Seven ready places (v23)
 | set | file | light | what it has |
@@ -22,6 +22,7 @@
 ```ts
 // world.ts (story layer)
 import { canyonSet, hallSet, courtSet, stormSea } from "./sets";
+import { stationHallSet, shipDeckSet, galleySet } from "./sets2";
 const rig = new ColorRig(root);
 const hall = hallSet(root, rig, [5000, 0, 0]);       // builds at that world position; every place is its own island
 ...

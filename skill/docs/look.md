@@ -12,18 +12,18 @@ RenderPass -> N8AO -> [bloom (emissives) + exposure + Neutral tone map + finish]
 | sun | one DirectionalLight with 4096 shadow map; az/el per shot from `lights.ts`, colour/intensity from the preset | `sunCol`, `sunI` |
 | sky | Preetham `Sky` + procedural cloud dome (fbm) + `FogExp2` coloured like the horizon | `sky {turbidity, rayleigh, mie, mieG, k, tint}`, `cloud {cover, lit, shade}`, `fog`, `fogDensity` |
 | contact shadow | N8AO (half resolution, 8 samples, denoised: 8 samples, radius 12, 2 iterations in `main.js`) | `ao {radius, intensity, falloff, samples}` |
-| tone + grade | exposure, NEUTRAL (or `AGX`/`ACES`; AgX desaturates the world, see CHANGES.md "Tone map"), then `FinishEffect`: saturation, contrast, split tone, vignette | `exposure`, `tone`, `finish`, `bloom` |
+| tone + grade | exposure, NEUTRAL (or `AGX`/`ACES`; AgX desaturates the world), then `FinishEffect`: saturation, contrast, split tone, vignette | `exposure`, `tone`, `finish`, `bloom` |
 | grain | removed in v20 (`grain.ts` is gone) | - |
 
-Presets `indoor` and `night` (rooms) and the fields `lampK`, `dayK`, `cardGain`, `room`: `docs/interiors.md`.
+Presets `indoor` and `night` (rooms) and the fields `lampK`, `dayK`, `cardGain`, `room` are in `engine/real.ts` and `engine/lights.ts`.
 Start values (diorama): day = sun 3.1 warm white, env 1.0 (cobalt top, pale horizon, green ground), exposure .84, sat .86 (v20.1), AO r 2.4 / i 1.5, fog 0.0016; golden = sun 6.2 #ffb35c, env 1.1 (amber horizon, violet top), exposure .92 (v20.1), sky k .95, fog 0.0020 peach. Both use the Neutral tone map. Do **not** change `tone` between day and golden: the tone-map shader would recompile every crossfade.
 
 ### Glossy materials (plastic, lacquer, metal)
-Default roughness is .85 (matte). For a shiny look: plastic / lacquer = `rough` .15-.3 + `coat` 1 (clearcoat); metal = `metal()` or `flat(col, .2, 1)`; reflections come only from the procedural environment (`envI` 1.0+, `softbox` panels give sharp highlights) and the lamps, not from other objects. Wall, fabric and carpet stay matte (rough .9+). See `CHANGES.md` "Gloss pass". **Characters share the world's light (v18.9):** `setCardLight()` + `cardShadowProxy()` in `engine/cardshade.ts`, `docs/lighting-match.md`; `#flatcards` = the old pasted-on cards. **Diorama metal (v18.8):** use `steel(kind, hex)` / `metalOr()` from `engine/physics.ts` (rail, railFoot, tire, rod, brass, iron, lacquer, chrome) and read `docs/realism.md`; flags: `#toy` (old matte metals, no effects), `#nophys` (shiny metal, no sparks). Sharp studio highlights: `softbox` in a preset (rectangles baked into the reflection env, `CHANGES.md` "Softbox pass").
+Default roughness is .85 (matte). For a shiny look: plastic / lacquer = `rough` .15-.3 + `coat` 1 (clearcoat); metal = `metal()` or `flat(col, .2, 1)`; reflections come only from the procedural environment (`envI` 1.0+, `softbox` panels give sharp highlights) and the lamps, not from other objects. Wall, fabric and carpet stay matte (rough .9+). **Characters share the world's light (v18.9):** `setCardLight()` + `cardShadowProxy()` in `engine/cardshade.ts`, `docs/lighting-match.md`; `#flatcards` = the old pasted-on cards. **Diorama metal (v18.8):** use `steel(kind, hex)` / `metalOr()` from `engine/physics.ts` (rail, railFoot, tire, rod, brass, iron, lacquer, chrome) and read `docs/realism.md`; flags: `#toy` (old matte metals, no effects), `#nophys` (shiny metal, no sparks). Sharp studio highlights: `softbox` in a preset (rectangles baked into the reflection env).
 
 ### Tuning order (same frame each time, `node render.mjs stills N`)
 1. Exposure and sun intensity until faces and floor read at phone size. 2. Sky `k` and `tint`, then `fog` colour = sky horizon colour. 3. `envI` (higher = softer, less contrast). 4. AO radius ~ 1-2 m, intensity 2-2.5; check with `HASH="#noao"` that it adds contact shadows without dark halos. 5. Finish saturation: Neutral keeps colour (1.1-1.2 is enough); with AgX you would need about 1.4 and it stays duller. 6. Grain last.
-Never judge colour against `references/frames` (toon references); judge composition, fullness and readability.
+No reference frames are shipped. Judge composition, fullness and readability, and colour against the PBR look of `docs/pbr.md`.
 
 ### Flags (URL hash, `HASH="#noao,nobloom" node render.mjs ...`)
 `noao nobloom noenv nograde nodof nomodes toon`. `toon` selects another look; the rest switch a part off for A/B stills.
@@ -40,7 +40,7 @@ Unchanged flat cards. They are drawn with their own plum outline in the texture,
 ---
 # Toon look (legacy, `#toon`; numbers from the animated-shorts bridge, measured on 20 reference shorts)
 
-All values live in the look layer (`lights.ts`, `shade.ts`, `ink.ts`, `grade.ts`, `paint.ts`, `cardshade.ts`). Change them there. Full measurements: `references/reports/` (depth, grade, lighting, textures, outlines, motion, characters) and `references/STYLE_BIBLE.md`; reference frames in `references/frames/` (540x960).
+All values live in the look layer (`lights.ts`, `shade.ts`, `ink.ts`, `grade.ts`, `paint.ts`, `cardshade.ts`). Change them there.
 
 ## Post chain (main.js)
 Ink -> [bloom + NEUTRAL tone map + grade], MSAA 4. No lens blur: everything stays sharp. The grade is display-referred, so it comes after tone mapping. Keep ink a separate pass.
@@ -76,7 +76,7 @@ Hard cuts only on big jumps; otherwise smootherstep glides of 18-40 f (peak <= 2
 
 ## Look-match loop (for a "make it look like X" pass)
 1. Measure first: numbers, not adjectives, per topic (the existing reports are the source of truth).
-2. Render stills of the same frames: `node render.mjs stills a,b,c`, then a side-by-side against `references/frames` (`python3 sheet.py`), and score each area (colour day / golden, lighting, ink, textures, characters, depth, composition) with a numbered fix list. Use a fresh reviewer (a sub-agent given only the images) for an unbiased read.
+2. Render stills of the same frames: `node render.mjs stills a,b,c`, then a contact sheet (`python3 sheet.py`), and score each area (colour day / golden, lighting, ink, textures, characters, depth, composition) with a numbered fix list. Use a fresh reviewer (a sub-agent given only the images) for an unbiased read.
 3. Fix in the owning file, `node build.mjs .`, re-render the same frames. Contracts between files live in exported constants (`NOINK`, `FOREGROUND`, `LIGHTS`/`LOOK`).
 
 ## Backgrounds are never empty

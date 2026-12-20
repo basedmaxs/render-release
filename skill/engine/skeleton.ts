@@ -50,6 +50,18 @@ export const handGoal = (size: Size, s: 1 | -1, name: string, sh: V, head: V, pe
     case "knee": return near(pelvis, B.hipW + 16, 14, B.thigh * 0.8, [s, 0, -0.5]);
     case "clap": return rel(-0.14, -0.16, 0.6, [s, -0.6, -0.2]);
     case "explain": return rel(0.42, -0.34, 0.56, [s, -0.6, -0.5]);
+    // v25 action hands (engine/actions.ts): tools, wheels, ladders, guns. x = sideways, y = up, z = forward (the way the figure faces), all in arm lengths from the shoulder
+    case "low": return rel(0.10, -0.62, 0.66, [s, -0.5, -0.5]);       // the lower hand on a broom / shovel
+    case "mid": return rel(0.14, -0.42, 0.78, [s, -0.5, -0.4]);       // the upper hand on a tool, both hands on a wheel
+    case "aimF": return rel(0.03, -0.06, 0.96, [s, -0.7, -0.15]);     // the front hand of a rifle: arm out to the front at shoulder height
+    case "aimB": return rel(0.13, -0.12, 0.56, [s, -0.8, -0.2]);      // the rear hand: at the grip, elbow out
+    case "reachUp": return rel(0.20, 0.66, 0.50, [s, -0.4, -0.2]);    // a hand high on a ladder rail
+    case "reachMid": return rel(0.20, 0.24, 0.60, [s, -0.6, -0.3]);
+    case "reachLow": return rel(0.20, -0.20, 0.60, [s, -0.7, -0.3]);
+    case "carry": return rel(0.02, -0.40, 0.92, [s, -0.8, -0.2]);     // both hands under a load in front of the belly
+    case "thrust": return rel(0.22, -0.12, 0.92, [s, -0.7, -0.1]);    // pushing: arms straight out to the front
+    case "windup": return rel(0.45, 0.50, -0.45, [s, 0.2, -0.6]);     // a throw: the hand back and high
+    case "swing": return rel(0.12, 0.70, 0.10, [s, 0.0, -0.8]);       // a hammer / pick raised over the shoulder
     default: return rel(0.14, -0.93, 0.06, [s, 0, -0.6]); // hang
   }
 };

@@ -4,7 +4,7 @@
 set -e
 node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit((a===22&&b>=13)||(a===23&&b>=2)||a>=24?0:1)' || { echo "ERROR: Node >= 22.13 is needed (module.stripTypeScriptTypes); this is $(node -v)" >&2; exit 1; }
 KIT="$(cd "$(dirname "$0")/.." && pwd)"; P="${1:?project dir}"
-EX="${2:-kereta}"   # second argument: sets = look-development scaffold (every ready set, no story, no cast).  Default: the only scaffold: a technical skeleton (story.ts, choreo.ts, outfits.ts, cast.ts, build.ts, world.ts) to be rewritten for every story
+EX="${2:-semitake}"   # second argument: semitake (DEFAULT, v25) = the SEMI ONE TAKE film scaffold: three places in one continuous take, characters that act (sweep, climb, drive, shoot), a camera that follows them and goes to the front of whoever talks, a sky that changes while the lens looks up. starter = the classic multi-shot skeleton (cuts and dissolves); onetake = six places, no cast; sets = look-development scaffold (every ready set, no story, no cast)
 mkdir -p "$P/src" "$P/web/lib/jsm" "$P/work" "$P/stills" "$P/out" "$P/frames" "$P/music"
 cp "$KIT"/engine/*.ts "$P/src/"                      # look layer + the cast: real diorama lights shade ink grade paint cardshade modes; character.ts person.ts skeleton.ts acting.ts toon.ts faces.ts wardrobe.ts
 SLUG="$(basename "$P" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"   # escape \ and " so the folder name stays a valid JS string
@@ -30,4 +30,4 @@ if [ "$EX" != sets ] && [ "$EX" != onetake ]; then
 echo "NOTE: src/outfits.ts is the kit EXAMPLE cast. Choose and dress the characters of YOUR story (work/PLAN.md cast table, docs/characters.md) and set EXAMPLE_CAST = false, or build.mjs / render.mjs will stop."
 echo "NOTE: src/choreo.ts is the scaffold's choreography (SCENES + sceneOfShot, read by node motion.mjs): rewrite it for YOUR shots; work/choreo.template.ts is a minimal starting point (docs/staging.md). audio/timeline.py reads TOTAL and the shots from src/story.ts; write audio/score.json (music by mood) and audio/cues.json (sounds); python3 audio/cuegen.py scaffolds both (docs/audio.md)."
 fi
-echo "ready: $P   edit src/*.ts, then: node build.mjs . && node render.mjs stills 100,400 && python3 sheet.py stills stills/sheet.jpg && python3 fillcheck.py stills"
+echo "ready: $P   edit src/*.ts, then: node build.mjs . && node render.mjs stills 30,200 && python3 sheet.py stills stills/sheet.jpg && python3 fillcheck.py stills"

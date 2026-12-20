@@ -1,5 +1,7 @@
 # Camera: move, land, hold (`engine/camera.ts`, `engine/landhold.ts`)
 
+> **v25: the default style is SEMI ONE TAKE (`docs/semitake.md`)**: one continuous take of legs, characters that act, a camera that follows them and goes to the front of whoever talks, an animated sky between places. Move, land, hold below still governs every beat. The classic multi-shot sections here (dissolves, match cuts, push-through, 2-second framings, the cut-grammar lint) apply when the person asks for cuts, or the scaffold is `starter`.
+
 - A framing lasts about 2.1 s (1.4-4 s; never over 6 s). `shots.py` proposes them from the narration.
 - Move to the subject, **land 8-15 frames before its word**, ease out over at least 15 frames, hold with a slow creep (about 0.15 % per frame).
 - Same place: one shot with several keys, built with `landKeys(beats, from)` (`from` = the first frame of the shot, 0 for the first shot; the opening framing is in place there). A `cut: true` beat is a cut on action: keep movement on both sides.
@@ -102,9 +104,9 @@ export const camAt = (id, f) => { const c = runKeys(KEYS[id], f), fp = FOCUS[id]
 | `{ kind: "push", a, b, frames? }` | **PUSH-THROUGH**: A pushes into the surface `a` until it fills the frame (a lit window, a door, a coat, a wall), B starts on the surface `b` (the same kind of colour and texture) and pulls away into the new place. 2-frame swap. | `pushInto({ from, target: a, f0, f1, end: 0.2 })` as the last key of A (a `cut: true` key); `pullFrom({ surface: b, to, f0, f1, start: 0.2 })` as the first key of B; `b` may be a function of the frame when the object moves (a train) |
 | `{ kind: "follow" }` | **FOLLOW**: the camera goes with something out of one place and into the next; both shots run the SAME camera function (a `track()` of the moving thing), the cut is invisible. Same light preset in both shots, or it pops. | one `track()` used in the last key of A and the first key of B |
 What the lint checks (`motion.mjs`): `MATCH` the two objects land within 4 % of the half-frame of each other and within 15 % of each other's size, and the cut is hard; `PUSHTHRU` A ends and B starts less than 0.6 m from the surface, A is pushing in and B pulling away, the overlap is 1-4 frames; `FOLLOW` the camera is continuous across the cut (0.5 m, 1.5 degrees of fov) and the light does not change; `VIA` a place change with neither a preset nor a cross-fade; `OPEN` is judged once the opening has settled (match cut: 45 frames in; push-through: 30, after the pull-away; follow: exempt). Keep a mover in the picture while it settles: a walker still walking at that moment.
-Anchor points: build the objects' coordinates from the world (`build.ts`, prop sizes in `props/*.glb`): the point must be the middle of the thing, or the match drifts. The kereta example uses all three: the tank to the boiler (match), the cab window of shot 4 to the same window in shot 5 (push-through), a dissolve into shot 2.
+Anchor points: build the objects' coordinates from the world (`build.ts`, prop sizes in `props/*.glb`): the point must be the middle of the thing, or the match drifts. `tools/selftest.mjs` tests all three presets (match, push-through, dissolve).
 
-## One take: six places, no cut (v24.3)
+## One take: six places, no cut (v24.3; v25 adds characters, follow beats and the animated sky: `docs/semitake.md`)
 A place change does not have to be a cut, a dissolve or a push-through. In a **take** the camera never stops and **hides** the swap itself; the film reads as one shot with beats. `engine/onetake.ts` builds it: a list of legs (one place each, `beats` as in `landhold.ts`) and a `link` on every leg but the last. Example: `bash tools/setup.sh ~/shorts/take onetake` (six places, five links).
 | link | what the camera does | the swap hides behind | needs |
 |---|---|---|---|
@@ -114,14 +116,14 @@ A place change does not have to be a cut, a dissolve or a push-through. In a **t
 - **One render slot.** `layersAt` always returns one layer: no cross-fade, so no second renderer (measured: a cross-fade frame costs about 2 x the time and +0.8 GB of memory against a single frame).
 - **Do not repeat yourself.** `LINKRUN` fails the same link twice in a row (change the kind, or `dir: -1`), `MOVERUN` fails three of the same move (PUSH / PULL / ORBIT / PAN) in a row across beats and links. Vary: a take of five sky tilts is a screensaver.
 - **Hand-held** counts from the start of the take (`ShotDef.hand0`), so the float does not restart at a swap.
-- **Checks:** `node takecheck.mjs .` (no characters needed) or `node motion.mjs .` (stories that export `TAKE`): `SKYMATCH SKYSAME SKYCOVER WHIPSPEED WHIPBLUR TRIGGER LINKRUN MOVERUN LINKLEN`. `node places_test.mjs .` tests the machinery with no browser.
+- **Checks:** `node takecheck.mjs .` (no characters needed; `bash preflight.sh` runs it for every story that exports `TAKE` and FAILS on a lint failure) or `node motion.mjs .` (stories that export `TAKE`): `SKYMATCH SKYSAME SKYCOVER WHIPSPEED WHIPBLUR TRIGGER LINKRUN MOVERUN LINKLEN`. `node places_test.mjs .` tests the machinery with no browser.
 - **What it is not:** the next place is NOT seen through a door before the swap (that needs a stencil portal pass); the swap is hidden, not shown. A leg needs 24 frames of its own camera besides its link frames.
 
 ## Hand-held (v24.2)
 Every shot carries a float of three slow sines per axis (`engine/handheld.ts`): periods 1.6-6 s (never under 1.5 s), never over 0.3 % of the frame width in yaw and pitch, 0.08 degrees of roll. It is a pure function of (frame, seed): the same frame always gives the same picture, every shot has its own pattern (`ShotDef.seed`, default from the shot number). It takes the sterile, locked-off look off a hold and is too small to read as shake. main.js turns the camera by it after the world has placed it, so every world gets it and `camAt()` (and the lint) stay clean.
 - **Still on payoff and reaction:** `job: "PAYOFF"` and `job: "REACTION"` (also lower case) switch it off, because those beats land and hold; so does `hand: false` on any shot. `hand: 0.5` halves it.
-- **Off for A/B stills:** `HASH="#nohand" node render.mjs stills ...`. Measured on the kereta example: 0.17 % of the frame width of shift between `#nohand` and the default at frame 200.
-- Note: the 20 reference shorts have NO hand-held (`references/reports/motion.md`: 0.08 px of high-frequency residual). At 0.3 % (about 2 px at 720 wide, under 0.3 px/frame) it stays in the "hold" class of `camera_compare.py`, but if a measure against the reference matters more than the feel, turn it off (`#nohand` or `hand: false`).
+- **Off for A/B stills:** `HASH="#nohand" node render.mjs stills ...`. Measured on a test story: 0.17 % of the frame width of shift between `#nohand` and the default at frame 200.
+- Note: the 20 reference shorts have NO hand-held (measured: 0.08 px of high-frequency residual). At 0.3 % (about 2 px at 720 wide, under 0.3 px/frame) it stays in the "hold" class of `camera_compare.py`, but if a measure against the reference matters more than the feel, turn it off (`#nohand` or `hand: false`).
 
 ## Check
 Run `node build.mjs . && node motion.mjs .` first (one second, no browser): it checks the grammar below from `camAt()` and the choreography and writes `work/camera_plan.json`. Then render stills at the start, middle and end of every moving key (`node render.mjs stills a,b,c`) and confirm the subject stays in frame at phone size.
@@ -142,7 +144,7 @@ Move type = the dominant move over 15-frame windows (6 % dolly, 8 degrees round 
 ### Against the reference, after the render
 `python3 tools/camera_compare.py out/short.mp4` runs `camera_measure.py` (the tool that measured the 20 reference shorts) on OUR video and prints our hold / drift / move shares, median and p90 speed, moves per 10 s, peak of a move, share of push-ins and the quiet-frame zoom next to the reference range, plus the size mix from `work/camera_plan.json`. `ok` inside the range, `high` / `low` outside; `--strict` exits 1 when a motion row is outside. Use it on a 4-6 s draft render before the long render, and fix what it names (docs above: landing moves, creep, glide length).
 
-## From the reference studies (`references/rick/camera.md`, `animation.md`)
+## From the reference studies
 - Almost every framing shows what the voice is talking about.
 - A push eases to a near-stop and holds 0.5-3.5 s while the character acts. Reference time: pushing in 44 %, pulling out 21 %.
 - Characters may change the shot size (walking closer) while the camera stays locked.

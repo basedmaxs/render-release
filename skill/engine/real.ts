@@ -44,12 +44,12 @@ export type RealPreset = {
   ao: { radius: number; intensity: number; falloff: number; samples: number };
   bloom: { threshold: number; intensity: number };
   finish: { sat: number; contrast: number; shadow: C3; high: C3; vig: number };  // display-space finish (sRGB units)
-  dayK: number;                          // multiplier for daylight fill lamps (Lamp channel "day", see skylight() in room.ts): 1 in a daylit room, 0 otherwise
+  dayK: number;                          // multiplier for daylight fill lamps (Lamp channel "day"): 1 in a daylit room, 0 otherwise
   lampK: number;                         // multiplier for every Lamp (0 = lamps off, 1 = full): day 0, daylit room ~.35, night 1
   cardGain: number;                      // brightness of the flat character cards (CARD_K.uGain): 1.03 daylight, ~.6 at night
   softbox?: { envK: number; panels: { dir: C3; w: number; h: number; col: string; i: number }[] };   // studio lights baked into the reflection environment (see EnvBank): sharp rectangular highlights on gloss, like Blender area lights
   vol?: VolSpec;                         // volumetric sun (volumetric.ts, v18.2): light shafts through the haze, cut by the sun shadow map. Absent = off, no cost
-  room?: boolean;                        // interior preset: docs/interiors.md (small AO radius, weak environment, fog only for the view outside)
+  room?: boolean;                        // interior preset (small AO radius, weak environment, fog only for the view outside)
 };
 /** v20.1 ink for the default look: thin dark lines on buildings and props only (objects marked with inked(), ink.ts). Terrain, trees, grass, water and characters get none. */
 export const REAL_INK = { selective: true, color: "#0c0a09", strength: 0.9, widthNear: 2.6, widthFar: 1.6, creaseScale: 0.75 };
@@ -87,7 +87,7 @@ export const REAL_PRESET: Record<LightName, RealPreset> = {
       { dir: [-0.55, 0.75, 0.45], w: 5.0, h: 3.0, col: "#fff4e4", i: 5 },     // key: big soft panel high, front left
       { dir: [0.95, 0.35, -0.35], w: 0.9, h: 6.0, col: "#dfeaff", i: 9 },     // strip light, right back: long vertical highlight
       { dir: [-0.95, 0.3, -0.25], w: 0.9, h: 6.0, col: "#fff0d8", i: 7 },     // strip light, left back
-    ] },                     // no GI in a real-time room: the gradient env + skylight() fills carry the daylight bounce
+    ] },                     // no GI in a real-time room: the gradient env + the "day" lamp fills carry the daylight bounce
     sunCol: "#fff0d8", sunI: 3.6,
     exposure: 1.0, tone: "NEUTRAL",
     sky: { turbidity: 2.0, rayleigh: 3.2, mie: 0.003, mieG: 0.8, k: 0.4, tint: [1, 1, 1] },

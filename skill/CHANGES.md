@@ -1,3 +1,13 @@
+# v25.1 (2026-12-20): lean instructions
+- **`SKILL.md`:** 15 KB -> 5.8 KB (75 -> 42 lines). The 8-step flow is kept; the hard rules go from 17 to 11, the version notes are gone, the repo-sync procedure lives only in `docs/github-support.md`. Rules that were only in `SKILL.md` stay there (voice never edited, original sound, 2 or more lighting states).
+- **`README.md`:** quick start and layout only.
+- Nothing else changed against v25: engine, tools, audio, ci and docs are the v25 files. `ci/*.yml` and `tools/pbr_fetch.py` are identical to the live ones (`repo_sync.py status` exits 0), so the pipeline is untouched.
+
+# v25 (2026-12-20): semi one take (first push of v25 to this repo)
+- **New:** `engine/actions.ts`, `engine/actprops.ts`, `engine/followcam.ts`, `engine/skymix.ts`, `docs/semitake.md`, `example/semitake/` (now the default scaffold of `setup.sh`; `example/starter/` is the classic multi-shot scaffold).
+- **Lint:** `motion.mjs` adds `FACETALK`, `ACTFRAME`, `ACTS`, `CUTACT`; the take lint adds the sky and run checks listed in `SKILL.md`.
+- **Not in the v25 package:** `example/kereta/`, `references/`, `engine/blockout.ts`, `room.ts`, `stageworld.ts`, `ease.ts`, `docs/blockout.md`, `docs/interiors.md`, `tools/costumesheet.html`, `facesheet.html`, `shapecmp.html`. They were not deleted here: they stay under `skill/` and in `skill-releases/ricksmatch_v24_3.skill`.
+
 # v24.3 (2026-12-17): six places without a cut, one place built at a time
 - **`engine/places.ts`:** `Places` builds a place on first use, hides all others, applies the light preset and ticks only the visible one, gives every place its own `ColorRig` (its lights leave the shader when it is hidden), and disposes the oldest built place beyond `keep`. `example/sets` uses it; `noInkFallback` walks only the visible subtree.
 - **`engine/onetake.ts` + `engine/occluder.ts`:** `buildTake(legs)`: six places as ONE take. Place changes hidden by the camera: `sky` (tilt up, swap on identical sky, tilt down), `whip` (24 degrees per frame + `MOTION_BLUR` specs in `take.MODES`, which fix the blur fading on the swap frames), `trigger` (a dark pillar wipes across while the lens tracks sideways). One render slot, no cross-fade. `ShotDef.hand0` keeps the hand-held float continuous. `Via` gets `sky | whip | trigger`.

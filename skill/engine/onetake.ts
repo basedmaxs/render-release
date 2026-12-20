@@ -9,15 +9,20 @@
 //   { kind: "trigger" }  The camera TRACKS SIDEWAYS past a trigger: a dark pillar (engine/occluder.ts) wipes across the lens, fills the frame for a few frames, and leaves
 //                        in the next place with the same sideways speed. The pillar sits at the same place in the picture on both sides of the swap, so it is the one thing both worlds share.
 //                        Hides a change of light preset.
+// SKY MORPH (v25): a `sky` link no longer needs the same light and sun in both legs. When the legs differ (day -> golden, clear -> overcast, noon -> night) the SKY ITSELF is animated while the lens
+// looks up: the sun slides, the colours, clouds, exposure and finish blend from A's look to B's (`skyAt(f)` -> engine/skymix.ts), and the swap happens inside that window, where nothing
+// but sky is in the picture. The viewer sees time pass in the sky and the lens comes down into the next place already in its light. Needs `skyAt` to be used by world.ts and main.js (lightingAt).
+// SEMI ONE TAKE: legs follow characters (engine/followcam.ts); a hard cut INSIDE a leg (a `cut: true` beat) is allowed on action, at most one per 10 s (lint CUTS); never a dissolve.
 // Everything is a pure function of the frame (frame-parallel render stays valid). `buildTake` returns what story.ts exports: SHOTS, camAt, layersAt (always ONE layer),
 // MODES (the whip blur), occluderAt(f), swaps, segments; `lintTake` is what `node motion.mjs .` runs (docs/camera.md "One take").
 import { Cam, CamFn, Key, V3, glide, runKeys } from "./camera";
-import { Beat, landKeys, rackFocus } from "./landhold";
+import { Beat, LEAD, landKeys, rackFocus } from "./landhold";
 import { moveOf } from "./camlint";
 import type { LightName } from "./lights";
 
 export type Link =
-  | { kind: "sky"; /** pitch of the lens at the swap, degrees up (default 68) */ pitch?: number; /** frames of the tilt on each side (default 16) */ frames?: number; /** metres the lens rises while it tilts up (default 1.2) */ rise?: number }
+  | { kind: "sky"; /** pitch of the lens at the swap, degrees up (default 68; 72 when the sky morphs) */ pitch?: number; /** frames of the tilt on each side (default 16; 20 when the sky morphs) */ frames?: number; /** metres the lens rises while it tilts up (default 1.2) */ rise?: number;
+      /** animate the sky from A's light / sun / weather to B's while the lens looks up (default: on when the two legs differ, off when they are identical) */ morph?: boolean }
   | { kind: "whip"; /** +1 / -1: the direction of the turn (default 1) */ dir?: 1 | -1; /** degrees turned on each side of the swap (default 90) */ sweep?: number; /** frames on each side (default 8) */ frames?: number }
   | { kind: "trigger"; /** +1 / -1: the lens tracks to its right / left (default 1) */ dir?: 1 | -1; /** m/s of the sideways track at the swap (default 3.3) */ speed?: number; /** metres from the lens to the pillar (default 0.9) */ dist?: number; /** width of the pillar in metres (default 1.4) */ width?: number; /** frames on each side (default 24) */ frames?: number; color?: string };
 export type Leg = {
@@ -26,9 +31,13 @@ export type Leg = {
   beats: (a: number) => Beat[];
   /** how this leg hands over to the NEXT one (not on the last leg) */ link?: Link;
   scene?: string; job?: string; hand?: number | false; approach?: string; dof?: number;
+  /** weather: cloud cover of the sky of this leg (REAL_PRESET cloud.cover: 0.35 overcast .. 0.7 a few clouds); the sky morph blends it */ cover?: number;
+  /** weather: multiplier of the fog density of this leg (1 = the preset) */ fog?: number;
 };
 export type OccluderSpec = { pos: V3; yaw: number; w: number; h: number; t: number; color: string };
-export type Swap = { f: number; kind: Link["kind"]; from: string; to: string; n: number; m: number };
+export type Swap = { f: number; kind: Link["kind"]; from: string; to: string; n: number; m: number; /** a sky link whose sky is animated from A to B */ morph?: boolean };
+/** the state of the animated sky at a frame inside a morph window (see skyAt): how far it has travelled from A's look to B's */
+export type SkyState = { a: LightName; b: LightName; /** 0 = A's sky .. 1 = B's sky */ k: number; /** the sun [azimuth, elevation] in between */ sun: [number, number]; cover: [number | undefined, number | undefined]; fog: [number, number] };
 export type Segment = { a: number; b: number; leg: number; kind: "beat" | "link"; name?: string };
 
 const rad = (d: number) => (d * Math.PI) / 180, deg = (r: number) => (r * 180) / Math.PI;
@@ -55,7 +64,10 @@ const LOOK = 40;   // metres from the lens to the look point of a link camera: f
 const h00 = (u: number) => 2 * u ** 3 - 3 * u ** 2 + 1, h10 = (u: number) => u ** 3 - 2 * u ** 2 + u, h01 = (u: number) => -2 * u ** 3 + 3 * u ** 2, h11 = (u: number) => u ** 3 - u ** 2;
 
 export const LINK_DEFAULTS = { sky: { frames: 16, pitch: 68, rise: 1.2 }, whip: { frames: 8, sweep: 90 }, trigger: { frames: 24, speed: 3.3, dist: 0.9, width: 1.4, color: "#0d0c0b", pillarH: 3.4, depth: 0.35, dA: 2.0, dB: 1.6 } };
-const framesOf = (l: Link) => l.frames ?? LINK_DEFAULTS[l.kind].frames;
+/** does the sky of a `sky` link have to change between the two legs? (light, sun, cloud cover or fog differ) */
+export const skyDiffers = (a: Leg, b: Leg) => a.light !== b.light || Math.abs(a.sun[0] - b.sun[0]) > 0.5 || Math.abs(a.sun[1] - b.sun[1]) > 0.5 || (a.cover ?? -1) !== (b.cover ?? -1) || (a.fog ?? 1) !== (b.fog ?? 1);
+const morphOf = (l: Link, a: Leg, b: Leg) => l.kind === "sky" && (l.morph ?? skyDiffers(a, b));
+const framesOf = (l: Link, a?: Leg, b?: Leg) => l.frames ?? (l.kind === "sky" && a && b && morphOf(l, a, b) ? 20 : LINK_DEFAULTS[l.kind].frames);
 
 export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {}) {
   const FROM = o.from ?? 0, SEED = o.seed ?? 7919;
@@ -63,7 +75,7 @@ export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {})
   const I: L[] = []; let a = FROM;
   legs.forEach((leg, i) => {
     const beats = leg.beats(a), keys = landKeys(beats, a), base = (f: number): Cam => runKeys(keys, f), focus = rackFocus(beats, a, keys);
-    I.push({ leg, a, b: a + leg.frames, keys, base, focus, beats, nOut: leg.link ? framesOf(leg.link) : 0, mIn: i > 0 && legs[i - 1].link ? framesOf(legs[i - 1].link!) : 0 });
+    I.push({ leg, a, b: a + leg.frames, keys, base, focus, beats, nOut: leg.link ? framesOf(leg.link, leg, legs[i + 1]) : 0, mIn: i > 0 && legs[i - 1].link ? framesOf(legs[i - 1].link!, legs[i - 1], leg) : 0 });
     a += leg.frames;
   });
   const TOTAL = a;
@@ -75,7 +87,7 @@ export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {})
     if (!link) continue;
     const n = A.nOut, m = B.mIn, S = A.b, f0 = S - n;
     if (link.kind === "sky") {
-      const D = { ...LINK_DEFAULTS.sky, ...link }, c0 = A.base(f0), psi = headingOf(dirOf(c0)), skyDir = fromHeading(psi, rad(D.pitch)), fovS = A.base(S - 1).fov;
+      const D = { ...LINK_DEFAULTS.sky, ...(morphOf(link, A.leg, B.leg) ? { pitch: 72 } : {}), ...link }, c0 = A.base(f0), psi = headingOf(dirOf(c0)), skyDir = fromHeading(psi, rad(D.pitch)), fovS = A.base(S - 1).fov;
       A.exit = (f) => { const c = A.base(f), u = glide((f - f0) / Math.max(1, n - 1)), pos = add(c.pos, [0, D.rise * u, 0]), d = slerp(dirOf(c), skyDir, u); return full({ pos, look: add(pos, mul(d, LOOK)) }, c); };
       B.entry = (f) => { const c = B.base(f), u = glide((f - B.a) / Math.max(1, m - 1)), pos = add(c.pos, [0, D.rise * (1 - u), 0]), d = slerp(skyDir, dirOf(c), u); return full({ pos, look: add(pos, mul(d, LOOK)), fov: lerp(fovS, c.fov, u) }, c); };
     } else if (link.kind === "whip") {
@@ -101,10 +113,31 @@ export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {})
   const legCam = (i: number) => (f: number): Cam => { const L = I[i]; if (L.entry && f < L.a + L.mIn) return L.entry(f); if (L.exit && f >= L.b - L.nOut) return L.exit(f); return L.base(f); };
   const idOfFrame = (f: number) => { for (let i = 0; i < I.length; i++) if (f >= I[i].a && f < I[i].b) return i; return f < FROM ? 0 : I.length - 1; };
 
+  // ---- SKY MORPH: the frames in which nothing but sky is in the picture (the bottom of the frame at least MORPH_MARGIN degrees above the horizon), round the swap of a morphing sky link
+  const MORPH_MARGIN = 6;
+  const bottomElev = (f: number) => { const c = legCam(idOfFrame(f))(f), d = dirOf(c); return deg(Math.asin(Math.max(-1, Math.min(1, d[1])))) - c.fov / 2; };
+  type Win = { S: number; f0: number; f1: number; a: Leg; b: Leg };
+  const wins: Win[] = [];
+  I.forEach((L, i) => {
+    const link = L.leg.link; if (!link || i + 1 >= I.length || !morphOf(link, L.leg, I[i + 1].leg)) return;
+    const S = L.b; let f0 = S, f1 = S;
+    for (let f = S - 1; f >= S - L.nOut; f--) { if (bottomElev(f) >= MORPH_MARGIN) f0 = f; else break; }
+    for (let f = S; f < S + I[i + 1].mIn; f++) { if (bottomElev(f) >= MORPH_MARGIN) f1 = f + 1; else break; }
+    wins.push({ S, f0, f1, a: L.leg, b: I[i + 1].leg });
+  });
+  /** the animated sky at frame f, or null outside a morph window (before it the sky is A's own, after it B's own). Used by lightingAt() (engine/skymix.ts): sky, clouds, sun, exposure and finish blend by `k` */
+  const skyAt = (f: number): SkyState | null => {
+    for (const w of wins) if (f >= w.f0 && f < w.f1) {
+      const u = glide((f - w.f0) / Math.max(1, w.f1 - w.f0 - 1)), da = ((((w.b.sun[0] - w.a.sun[0]) % 360) + 540) % 360) - 180;
+      return { a: w.a.light, b: w.b.light, k: u, sun: [w.a.sun[0] + da * u, lerp(w.a.sun[1], w.b.sun[1], u)], cover: [w.a.cover, w.b.cover], fog: [w.a.fog ?? 1, w.b.fog ?? 1] };
+    }
+    return null;
+  };
+
   const SHOTS = I.map((L, i) => {
     const prev = i > 0 ? legs[i - 1].link : undefined;
     const via = prev ? (prev.kind === "sky" ? { kind: "sky" as const, pitch: prev.pitch ?? LINK_DEFAULTS.sky.pitch } : prev.kind === "whip" ? { kind: "whip" as const, dir: prev.dir ?? 1 } : { kind: "trigger" as const, dir: prev.dir ?? 1 }) : undefined;
-    return { id: i + 1, a: L.a, b: L.b, light: L.leg.light, sun: L.leg.sun, scene: L.leg.scene ?? L.leg.place, place: L.leg.place, set: L.leg.place, at: L.leg.at, via, job: L.leg.job, hand: L.leg.hand, dof: L.leg.dof, approach: L.leg.approach, seed: SEED, hand0: FROM };
+    return { id: i + 1, a: L.a, b: L.b, light: L.leg.light, sun: L.leg.sun, cover: L.leg.cover, fog: L.leg.fog, scene: L.leg.scene ?? L.leg.place, place: L.leg.place, set: L.leg.place, at: L.leg.at, via, job: L.leg.job, hand: L.leg.hand, dof: L.leg.dof, approach: L.leg.approach, seed: SEED, hand0: FROM };
   });
   const camAt = (id: number, f: number): Cam => {
     const L = I[id - 1], c = legCam(id - 1)(f), fo = L.focus(f);
@@ -123,7 +156,7 @@ export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {})
   const segments: Segment[] = [];
   I.forEach((L, i) => {
     const link = L.leg.link;
-    if (link) { swaps.push({ f: L.b, kind: link.kind, from: L.leg.place, to: legs[i + 1].place, n: L.nOut, m: I[i + 1].mIn }); if (link.kind === "whip") { const bl = { mode: "MOTION_BLUR" as const, shutter: 0.9, in: 1, out: 1, max: 420 }; MODES.push({ ...bl, a: L.b - L.nOut, b: L.b }, { ...bl, a: L.b, b: L.b + I[i + 1].mIn }); } }
+    if (link) { swaps.push({ f: L.b, kind: link.kind, from: L.leg.place, to: legs[i + 1].place, n: L.nOut, m: I[i + 1].mIn, morph: morphOf(link, L.leg, legs[i + 1]) }); if (link.kind === "whip") { const bl = { mode: "MOTION_BLUR" as const, shutter: 0.9, in: 1, out: 1, max: 420 }; MODES.push({ ...bl, a: L.b - L.nOut, b: L.b }, { ...bl, a: L.b, b: L.b + I[i + 1].mIn }); } }
     const s0 = L.mIn ? L.a + L.mIn : L.a, s1 = L.nOut ? L.b - L.nOut : L.b;
     if (L.mIn) segments.push({ a: L.a, b: L.a + L.mIn, leg: i, kind: "link", name: legs[i - 1].link!.kind });
     L.keys.forEach((k, j) => { if (j === 0 || k.cut) return; const x0 = Math.max(s0, k.f), x1 = Math.min(s1, k.f + (k.dur ?? 24)); if (x1 - x0 >= 6) segments.push({ a: x0, b: x1, leg: i, kind: "beat" }); });
@@ -132,7 +165,9 @@ export function buildTake(legs: Leg[], o: { from?: number; seed?: number } = {})
   segments.sort((p, q) => p.a - q.a);
   /** ONE layer, always: a hidden swap needs no cross-fade and no second render slot */
   const layersAt = (f: number): { id: number; alpha: number }[] => [{ id: idOfFrame(f) + 1, alpha: 1 }];
-  return { SHOTS, camAt, layersAt, occluderAt, MODES, swaps, segments, TOTAL, FROM, legs, idOfFrame };
+  /** the frames of the hard cuts INSIDE legs (`cut: true` beats; a semi one take allows a few, on action: lint CUTS) */
+  const cuts = I.flatMap((L) => L.beats.filter((b, j) => j > 0 && b.cut).map((b) => b.word - LEAD));
+  return { SHOTS, camAt, layersAt, occluderAt, MODES, swaps, segments, TOTAL, FROM, legs, idOfFrame, skyAt, wins, cuts };
 }
 export type Take = ReturnType<typeof buildTake>;
 
@@ -161,8 +196,12 @@ export function lintTake(take: Take, S: { MODES?: { mode: string; a: number; b: 
     if (s.kind === "sky") {
       const dA = dirOf(A), dB = dirOf(B), ang = deg(Math.acos(Math.max(-1, Math.min(1, dot(dA, dB))))), pitch = deg(Math.asin(dA[1]));
       if (ang > 1.0 || Math.abs(A.fov - B.fov) > 1.0) F("SKYMATCH", `${where}: the lens differs by ${ang.toFixed(1)} deg / ${Math.abs(A.fov - B.fov).toFixed(1)} fov across the swap: the sky would pop`);
-      if (la.light !== lb.light || Math.abs(la.sun[0] - lb.sun[0]) > 0.5 || Math.abs(la.sun[1] - lb.sun[1]) > 0.5) F("SKYSAME", `${where}: a sky swap needs the same light and the same sun in both legs (${la.light} ${la.sun} vs ${lb.light} ${lb.sun}); use a whip or a trigger to change the light`);
-      if (pitch - A.fov / 2 < 25) F("SKYCOVER", `${where}: the lens is ${pitch.toFixed(0)} deg up with fov ${A.fov}: the bottom of the frame is ${(pitch - A.fov / 2).toFixed(0)} deg above the horizon (need 25+) or ground, towers and roofs are in the picture at the swap`);
+      if (!s.morph && (la.light !== lb.light || Math.abs(la.sun[0] - lb.sun[0]) > 0.5 || Math.abs(la.sun[1] - lb.sun[1]) > 0.5)) F("SKYSAME", `${where}: this sky link has \`morph: false\` but the legs differ (${la.light} ${la.sun} vs ${lb.light} ${lb.sun}): drop \`morph: false\` and the sky is animated from one to the other, or use a whip or a trigger`);
+      if (s.morph) {
+        const w = take.wins.find((x) => x.S === s.f);
+        if (!w || w.f1 - w.f0 < 8) F("SKYMORPH", `${where}: the sky is on its own for only ${w ? w.f1 - w.f0 : 0} frames (8 or more): tilt higher (\`pitch\` 72-80) or longer (\`frames\` 20-30) so the sky has time to change`);
+        else if (!(w.f0 <= fa && w.f1 > fb)) F("SKYMORPH", `${where}: the swap (frames ${fa}-${fb}) is not inside the sky-only window (${w.f0}-${w.f1 - 1}): the ground would show the change of light`);
+      } else if (pitch - A.fov / 2 < 25) F("SKYCOVER", `${where}: the lens is ${pitch.toFixed(0)} deg up with fov ${A.fov}: the bottom of the frame is ${(pitch - A.fov / 2).toFixed(0)} deg above the horizon (need 25+) or ground, towers and roofs are in the picture at the swap`);
     } else if (s.kind === "whip") {
       const w = (f: number) => { const x = dirOf(cam(f)), y = dirOf(cam(f + 1)); return deg(Math.acos(Math.max(-1, Math.min(1, dot(x, y))))); };
       const wa = w(fa - 1), wb = w(fb);   // degrees per frame just before and just after the swap
@@ -192,6 +231,9 @@ export function lintTake(take: Take, S: { MODES?: { mode: string; a: number; b: 
     cls.push(mv);
   }
   let run = 1; for (let i = 1; i < cls.length; i++) { run = cls[i] === cls[i - 1] && cls[i] !== "HOLD" ? run + 1 : 1; if (run >= 3) F("MOVERUN", `three ${cls[i]} moves in a row (segments ending at frames ${take.segments[i - 2].b}, ${take.segments[i - 1].b}, ${take.segments[i].b}): change one of them (push / pull / orbit / pan / track)`); }
+  // semi one take: hard cuts inside a leg are allowed on action, a few
+  const maxCuts = Math.max(1, Math.floor(take.TOTAL / fps / 10));
+  if (take.cuts.length > maxCuts) F("CUTS", `${take.cuts.length} hard cuts inside legs (frames ${take.cuts.join(", ")}); a semi one take allows ${maxCuts} (1 per 10 s of film): glide the camera instead (follow / talkBeats), or merge the beats`);
   if (take.legs.length - 1 !== take.swaps.length) F("LINKS", `${take.legs.length} legs need ${take.legs.length - 1} links, found ${take.swaps.length}: give every leg but the last a \`link\``);
   return out;
 }

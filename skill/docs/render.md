@@ -1,17 +1,17 @@
 # Setup, timing, stills, render, finish
 
-The render method is stickman v2's and is **not changed**: `tools/render.mjs` (Playwright -> `renderFrame(f)` -> `toDataURL('image/jpeg')` -> `frames/f0000.jpg`) and `tools/finish.sh` (mux `mix_final.wav`, H.264 CRF 17 + AAC, QA). Do not edit them.
+The render method is fixed and **not changed**: `tools/render.mjs` (Playwright -> `renderFrame(f)` -> `toDataURL('image/jpeg')` -> `frames/f0000.jpg`) and `tools/finish.sh` (mux `mix_final.wav`, H.264 CRF 17 + AAC, QA). Do not edit them.
 
 ## Setup
 Locate the skill folder (`find / -name SKILL.md -path "*ricksmatch*" 2>/dev/null`; read-only). Then:
 ```bash
 bash <skill>/tools/setup.sh ~/shorts/<slug>
 ```
-It creates `src/` (TS: look layer + the story layer of the chosen example (default `kereta`)), `web/` (browser modules, `index.html`, `main.js`, vendored three r187 + postprocessing), copies `render.mjs finish.sh timing.py sheet.py build.mjs`, the sound scripts into `audio/`, links Playwright, and runs `node build.mjs .`.
+It creates `src/` (TS: look layer + the story layer of the chosen example (default `semitake`, the semi one take scaffold; `starter` = classic)), `web/` (browser modules, `index.html`, `main.js`, vendored three r187 + postprocessing), copies `render.mjs finish.sh timing.py sheet.py build.mjs`, the sound scripts into `audio/`, links Playwright, and runs `node build.mjs .`.
 - Needs Node 22.13+ (`module.stripTypeScriptTypes`), Python 3 + numpy + scipy + Pillow, ffmpeg, Playwright + Chromium (`npm i -g playwright && npx playwright install chromium` if missing). Use the pre-installed Chromium.
 - Fully offline. If a registry is blocked, say so and ask for the file; never disable TLS or route around the proxy.
 - **After every edit of a `.ts` file run `node build.mjs .`** (strips types, drops type-only imports, adds `.js` to relative imports, writes `web/*.js`). `main.js` is plain JS; edit it in `web/`.
-- Props: none are loaded from a file. Trees, bushes, rocks and flowers come from `natureKit()` (`src/diorama.ts`); the kereta example builds its railway, station, water tower in code (`src/build.ts`). Nothing 404s.
+- Props: none are loaded from a file. Trees, bushes, rocks and flowers come from `natureKit()` (`src/diorama.ts`); the starter scaffold builds its meadow, path, bench and lamps in code (`src/build.ts`). Nothing 404s.
 
 ## Timing
 `python3 timing.py voice.mp3 script.txt --out work [--lang id|en|auto]` -> `work/words.json`, `work/phrases.json`, `work/match.md`. Languages: **Indonesian (`id`) and English (`en`)**; `auto` (default) reads the language from the script. With whisper/faster-whisper it uses word timestamps (English: `base.en`; Indonesian and others: the multilingual `small` model, or `--model medium` for a noisier recording); the script is given to Whisper as a prompt and the heard words are snapped to the script's own spelling and punctuation (a warning prints if less than half match: wrong `--lang` or wrong script). Without whisper it aligns script phrases to silence-detected speech, counting syllables with the rules of the chosen language (Indonesian: every vowel is a syllable, only word-final ai/au/oi count as one). **Failures are loud:** a silent or unreadable file, a script that cannot fit the number of speech segments (e.g. 20 sentences for 3 segments) and a missing audio file stop with `ERROR: ...` and exit code 3, writing nothing; a poor fit (cost above 2 per phrase) prints `WARNING: poor fit`. Tune the pause detection with `--db` (silence threshold, default -35) and `--gap` (shortest pause that splits speech, default 0.12 s). `shots.py` refuses an empty `words.json`. Digits are timed as spoken numbers, but **write numbers as words in the script** for exact timing ("seratus sembilan puluh sembilan", not "199"); the captions still show the digits.
@@ -25,7 +25,7 @@ node build.mjs . && node render.mjs stills 100,400,900         # frames or "a-b"
 python3 sheet.py stills stills/sheet.jpg 8                     # contact sheet, 8 per row
 HASH="#overlap" node render.mjs stills 100,400,900 2>&1 | grep OVERLAP   # figures standing inside props (docs/staging.md): fix every line
 ```
-CPU WebGL (swiftshader): diorama / real look ~20-45 s per frame on one CPU (measured Dec 2026: every example ~15-25 s per frame) (first frame longer; crossfade frames ~60 s), toon look ~10-18 s. Debug/A-B stills with the URL hash: `HASH="#noao,nobloom" node render.mjs ...` (real flags: `noao nobloom noenv nograde nodof novol nomodes noink norich flatcards toyfx toy nophys toon`; toon flags: `noink nobloom nograde`). Compare against `references/frames/`. Send the contact sheet to the user before the long render.
+CPU WebGL (swiftshader): diorama / real look ~20-45 s per frame on one CPU (measured Dec 2026: every example ~15-25 s per frame) (first frame longer; crossfade frames ~60 s), toon look ~10-18 s. Debug/A-B stills with the URL hash: `HASH="#noao,nobloom" node render.mjs ...` (real flags: `noao nobloom noenv nograde nodof novol nomodes noink norich flatcards toyfx toy nophys toon`; toon flags: `noink nobloom nograde`). Send the contact sheet to the user before the long render.
 
 ## Full render + finish
 - Render in **split ranges**, never as one process over the whole story: either several `node render.mjs frames "a-b"` processes in parallel (for example `"0-999"` and `"1000-<TOTAL-1>"`, one range per available core; run them in the background and watch progress; `RESUME=1` continues after an interruption; keep Python quiet meanwhile), or GitHub Actions jobs (`docs/ci.md`).

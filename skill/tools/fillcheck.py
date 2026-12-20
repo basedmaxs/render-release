@@ -9,7 +9,7 @@ luminance variation (nothing drawn there). The top --sky share of the frame is i
 sun and haze are covered by the world rules, not by this check). Flat cells that touch form blobs; the biggest blob is
 what the eye reads as "empty".
 
-Calibration (the 38 reference frames in references/frames, 540x960): biggest blob p50 9 %, p90 27 %, max 36 % of the frame (limit set at 37).
+Calibration (calibrated once on 38 reference frames, 540x960, not shipped): biggest blob p50 9 %, p90 27 %, max 36 % of the frame (limit set at 37).
   <= 27 %   ok      (as full as 90 % of the reference frames)
   27-37 %   check   (fuller than the emptiest reference frames: look at the overlay, add props where it is bare)
   >  37 %   EMPTY   (emptier than every reference frame: fix before the full render)

@@ -6,7 +6,7 @@
 1. `python3 audio/cuegen.py` writes `cues.suggested.json` (shot changes, time jump, key words of the narration), `score.suggested.json` (one section per light) and `cues.table.md` (shots and words with times and frames). It only suggests.
 2. **Read the script and look at what each shot SHOWS** (`work/PLAN.md`, `src/choreo.ts`, `cues.table.md`). Write `audio/score.json` (the music) and `audio/cues.json` (the sounds). Anything that moves, hits, breaks, opens, falls, glints or ends on screen gets a cue at its frame / 30. Do not stop at the suggestions.
 3. Sounds the library does not have are written for the story in `audio/story_sfx.py` (below). Try any sound alone: `python3 audio/sfx.py --render <name> key=value ... -o test.wav`.
-4. `python3 audio/mix.py` -> `mix_final.wav`, `audio/cues.md` (cue sheet, loudness, per-section margins), stems. It stops if the length differs from the picture.
+4. `python3 audio/mix.py` -> `mix_final.wav`, and it writes `audio/cues.md` (cue sheet, loudness, per-section margins) and the stems. It stops if the length differs from the picture.
 5. `python3 audio/selftest.py` checks every recipe and mood (crashes, silence, clipping, tempo). `--wav <folder>` writes them as wav files so the user can listen. Claude cannot hear: say so, and judge by `cues.md` numbers plus the user's ears.
 
 ## Music: `audio/score.json`

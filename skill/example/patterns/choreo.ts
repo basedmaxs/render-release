@@ -1,4 +1,4 @@
-// CHOREOGRAPHY TEMPLATE (setup.sh copies this to work/choreo.template.ts; copy it to src/choreo.ts and adapt). A finished example: example/kereta/choreo.ts.
+// CHOREOGRAPHY TEMPLATE (setup.sh copies this to work/choreo.template.ts; copy it to src/choreo.ts and adapt). A small working example: example/starter/choreo.ts.
 // What every character DOES, frame by frame (engine/character.ts CharSpec, docs/staging.md). Pure data: `node motion.mjs .` loads this file and checks that nobody is frozen.
 // Frames are SHOT-LOCAL (0 = first frame of the shot). Positions are ground metres [x, y, z] of the world in build.ts.
 // `poses[].at` = the frame a gesture FINISHES: beat(wordFrame) = 4 frames before its word (`python3 acts.py` writes work/acts.md: the verbs of the narration and the pose that draws each).

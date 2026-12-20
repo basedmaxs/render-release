@@ -151,7 +151,7 @@ void main(){
 }`;
 
 // ---------------- system ----------------
-/** one per World: shared uniforms + every smoke plume and flame of that world. Create it in the build function, return it as `Built.fx` (stageworld.ts) or call update() yourself. */
+/** one per World: shared uniforms + every smoke plume and flame of that world. Create it in the build function, call update() yourself every frame. */
 export class FxSystem {
   group = new THREE.Group(); U: Common = U_COMMON(); private parts: { update(t: number, cam: THREE.Camera, sys: FxSystem, L: FxLight): void }[] = [];
   constructor(root: THREE.Object3D) { this.group.name = "fx"; root.add(this.group); }

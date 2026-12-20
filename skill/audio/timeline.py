@@ -1,5 +1,5 @@
 # Picture timeline for the sounds. It is READ FROM THE PICTURE: TOTAL, the SHOTS (id, first frame, end frame, light, scene) and FLASH_AT come from src/story.ts of the project,
-# so the music and the mix always have the length of the film (docs/audio.md). Outside a project (no src/story.ts) it falls back to the kit example "kereta" (23.9 s, 5 shots).
+# so the music and the mix always have the length of the film (docs/audio.md). Outside a project (no src/story.ts) it falls back to the kit scaffold "starter" (10 s, 2 shots).
 # Story-specific times (a hit, a whistle, a brake) do not belong here: they are cues in audio/cues.json (docs/audio.md).
 import os
 import re
@@ -8,23 +8,22 @@ FPS = 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 _STORY = os.path.join(os.path.dirname(HERE), "src", "story.ts")
 
-# fallback = example/kereta: (id, first frame, end frame, light, scene)
-_KERETA = [(1, 0, 169, "day", "rolls-in"), (2, 169, 346, "day", "water-tower"), (3, 346, 477, "day", "fire-and-steam"),
-           (4, 477, 623, "day", "coal-and-water"), (5, 623, 716, "golden", "stops")]
+# fallback = example/starter: (id, first frame, end frame, light, scene)
+_STARTER = [(1, 0, 150, "day", "arrive"), (2, 150, 300, "day", "talk")]
 
 
 def _read():
     if not os.path.exists(_STORY):
-        return 716, _KERETA, None
+        return 300, _STARTER, None
     src = open(_STORY, encoding="utf-8").read()
     m = re.search(r"export\s+const\s+TOTAL\s*=\s*(\d+)", src)
-    total = int(m.group(1)) if m else 716
+    total = int(m.group(1)) if m else 300
     fl = re.search(r"export\s+const\s+FLASH_AT\s*=\s*(\d+)", src)
     shots = []
     for s in re.finditer(r"\{\s*id:\s*(\d+)\s*,\s*a:\s*(\d+)\s*,\s*b:\s*(\d+|TOTAL)\s*,\s*light:\s*\"(\w+)\"([^}]*)\}", src):
         sc = re.search(r"scene:\s*\"([\w-]+)\"", s.group(5))
         shots.append((int(s.group(1)), int(s.group(2)), total if s.group(3) == "TOTAL" else int(s.group(3)), s.group(4), sc.group(1) if sc else f"shot {s.group(1)}"))
-    return total, shots or _KERETA, (int(fl.group(1)) if fl else None)
+    return total, shots or _STARTER, (int(fl.group(1)) if fl else None)
 
 
 TOTAL, _SH, _FLASH_AT = _read()

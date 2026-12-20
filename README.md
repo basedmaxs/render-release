@@ -3,7 +3,7 @@
 Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080×1920, 30 fps, 55-75 detik, dibuat dengan kode):
 
 1. **Server render di GitHub Actions.** Runner GitHub punya Chromium dan Whisper, sandbox tidak. Dari sini dijalankan render per potongan, pengecekan gambar (`stills`), pencocokan suara ke naskah (`timing`), render dunia dan properti kit, serta penerbitan MP4 jadi.
-2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (v24.3), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
+2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (v25.1), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
 
 ![contoh: delapan frame dari proyek contoh "kereta"](images/example_kereta.jpg)
 
@@ -17,10 +17,14 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
 | `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `engine/`, `tools/`, `docs/`, `example/`, `references/`, `props/`, `fonts/`, `ci/` |
-| `skill-releases/ricksmatch_v24_3.skill` | skill sebagai satu file (zip) untuk dipasang |
+| `skill-releases/ricksmatch_v25_1.skill` | skill terbaru sebagai satu file (zip) untuk dipasang; versi lama (`v24_2`, `v24_3`) tetap di folder yang sama |
 | `images/` | gambar contoh untuk README ini |
 
 `skill/ci/*.yml` dan `skill/tools/pbr_fetch.py` adalah salinan dari file yang aktif di `.github/workflows/` dan `tools/`. `python3 skill/tools/repo_sync.py status` membandingkan keduanya dengan hash blob git (lihat "Sinkronisasi").
+
+## Terbaru: v25.1 (semi one take, instruksi diringkas)
+
+Gaya default sekarang *semi one take*: karakter berakting (menyapu, memanjat, menyetir, berlari, memalu...), kamera mengikuti aksi dan pindah ke depan wajah siapa pun yang bicara, dan langit beranimasi saat lokasi berganti. v25.1 memangkas `SKILL.md` dari 15 KB menjadi 5,8 KB tanpa mengubah mesin, alat, audio, maupun workflow. Rincian ada di [`skill/CHANGES.md`](skill/CHANGES.md). Bagian di bawah ini menjelaskan dasar v24.
 
 ## Skill ricksmatch (v24.3)
 

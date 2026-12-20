@@ -16,10 +16,10 @@ pbrOn(existingMaterial, "cobble", { tile: 3.2 });                               
 Options: `tile` (m per repeat, default 2), `tint` (multiplies the albedo), `keep` (0..1: how much of the texture's own hue survives; 0 = the texture only supplies light and dark and
 `tint` is the colour, which is how one scan becomes many places), `normal` (strength), `rough`, `ao`, `macro` (slow patches that hide the repeat, default .25), `metal`, `side`, `emissive`.
 
-## The ten procedural sets (no download, nothing to credit)
+## The ten procedural surface textures (no download, nothing to credit)
 `stone_blocks` (ashlar, joints, chiselled edges, streaks) - `cobble` - `planks` (boards, staggered joints, grain, knots) - `dirt` - `sand` - `grass` (blades, daisies) - `strata`
 (violet / magenta / orange canyon layers) - `plaster` (wall with stains and chips) - `roof_tiles` - `metal_plate` (brushed, riveted, metal = 1). All tile seamlessly at 1024 px.
-Look at them all: `bash tools/setup.sh ~/shorts/lookdev sets`, shot 5 is a swatch of every set.
+Look at them all: `bash tools/setup.sh ~/shorts/lookdev sets`, shot 5 is a swatch of every texture.
 
 ## Sets from the user's kit or Poly Haven (Poly Haven is CC0: free for commercial use, nothing to credit; a CC BY set from elsewhere is allowed if you add its credit line to `work/credits_extra.txt`, `docs/kit.md`)
 ```bash

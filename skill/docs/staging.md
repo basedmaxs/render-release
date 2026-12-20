@@ -58,7 +58,7 @@ Rules:
 - Every `ACTION` shot has a pose or a walk for each visible person; every `INSERT` names its object in `world.ts` / `build.ts` (`obj.name`), so a visual mode can also target it.
 - On a `PAYOFF` or `REACTION` shot the camera stays still (set `job` in the `ShotDef`: no hand-held float, `docs/camera.md`).
 - Each job has a ready preset in `engine/camera.ts` (`establish`, `action`, `insert`, `reaction`, `mechanism`, `payoff`) and free moves for the rest (`orbit`, `path`, `crane`, `track`, `dollyZoom`): `docs/camera.md`.
-- Interior cameras are limited by walls and the sight-line culler: pick the camera for the job first, then remove or hide the wall (`hide` in `CUTAWAY`, a missing wall in `room.ts`) instead of backing the camera into the room.
+- Interior cameras are limited by walls and the sight-line culler: pick the camera for the job first, then remove or hide the wall (`hide` in `CUTAWAY`, or leave the wall out of the room) instead of backing the camera into the room.
 
 ## 3. The mechanism beat is mandatory
 
@@ -111,3 +111,10 @@ export const sceneOfShot = (s) => s.scene ?? String(s.id);
 ## 7. Banned static phrases (describe the verb, never the pose)
 Never write in a plan, a cast table, a comment or a shot description: "stands in front of the camera", "explains to the viewer", "just looks", "silently waits" (Indonesian: "berdiri di depan kamera", "menjelaskan ke penonton", "hanya melihat", "diam menunggu", "menatap kamera"). Write a kinetic, visually measurable verb with an object: "grabs the lever and pulls it down", "slams the door and steps back", "leans over the desk and taps the screen". `python3 acts.py` lists every banned phrase it finds in `work/PLAN.md`, `work/script.txt` and `src/*.ts`.
 
+
+
+## 8. Actions, turns and the front of the face (v25, `docs/semitake.md`)
+- A figure that DOES something uses `acts` (`engine/actions.ts`): `sweep`, `climb` (with `rise`), `drive`, `shoot` (with `shots`), `run`, `hammer`, `dig`, `push`, `carry`, `throw` (with `shots`). Frames are shot-local like `poses`. An action takes over hands, spine and legs for its window; `poses` hands are ignored then, `faces` and `talk` keep working. Tools it needs are real props (`hold: [broom()]`, `rifle()`, `shovel()`, `hammer()`, `crate()` from `engine/actprops.ts`; they follow the body, not the card).
+- The FACE rule changed: while a figure acts the face need not be visible; **while it talks the camera is on its front** (`talk: [[from, to]]`, `talkBeats`, lint FACETALK: body within 0.7 rad of the lens, MS or closer, head in the picture). Turn a figure between the two with `turns: [{ at, facing, dur }]`.
+- The camera follows what a figure does: `actBeats` (one framing per action, side chosen so the lens does not cross the set), `follow`, `profile`, `behind`, `front` (`engine/followcam.ts`). Lint: ACTFRAME, ACTS, CUTACT.
+- `look` still keeps a figure within 0.9 rad of the lens; use `facing` (+ `turns`) for a figure whose back or profile is the point.

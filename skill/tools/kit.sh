@@ -11,8 +11,11 @@
 set -euo pipefail
 : "${GH_TOKEN:?set GH_TOKEN in the environment}"; R="${GH_REPO:-basedmaxs/render-release}"
 K="$(cd "$(dirname "$0")" && pwd)"
-git_() { git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" "$@"; }
-api() { curl -sS -m 60 -X "$1" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "https://api.github.com$2" ${3:+-d "$3"}; }
+# The token never goes on a command line (it would show in `ps` to every user of the machine): curl reads its Authorization header from a pipe (-K <(...), printf is a builtin),
+# git reads its extra header from the environment (GIT_CONFIG_*), not from `-c`.
+ghauth() { printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN"; }
+git_() { GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" git "$@"; }
+api() { curl -sS -m 60 -X "$1" -K <(ghauth) -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" "https://api.github.com$2" ${3:+-d "$3"}; }
 need_three() { W="${KIT_WORK:-/tmp/kitwork}"; mkdir -p "$W"; [ -d "$W/node_modules/three" ] || (cd "$W" && npm i --silent --no-audit --no-fund three@0.170.0 >/dev/null); cp "$K/fbx_split.mjs" "$W/"; echo "$W"; }
 fbx() { # fetch the FBX (partial clone, only kit/models) once per session
   F="${KIT_FBX:-/tmp/kitwork/LowPoly_City_01fbx.fbx}"

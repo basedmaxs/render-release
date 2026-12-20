@@ -1,7 +1,7 @@
 Vendored third-party files:
 - three.module.js, three.core.js, jsm/utils/BufferGeometryUtils.js: three.js r187 (MIT), https://github.com/mrdoob/three.js, (c) three.js authors
 - postprocessing.js: postprocessing 6.39.6 (Zlib), https://github.com/pmndrs/postprocessing, (c) Raoul van Rüschen; see LICENSE-postprocessing.md
-- engine/*.ts (look layer) and example/bridge/*.ts: from https://github.com/mromidev/claude-animated-shorts (MIT), ported to plain three.js (no Remotion / React)
+- engine/*.ts (look layer) and the example/*/*.ts scaffolds (derived from that repo's bridge example, which is no longer in this kit): from https://github.com/mromidev/claude-animated-shorts (MIT), ported to plain three.js (no Remotion / React)
 - tools/render.mjs, tools/finish.sh (unchanged), tools/timing.py, tools/sheet.py: from stickman-world-short V2.2
 - audio/*.py: original synthesized-audio code (MIT). It reads, fetches and embeds no third-party audio; its output carries no licence conditions.
 

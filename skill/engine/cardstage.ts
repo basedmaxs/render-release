@@ -119,14 +119,16 @@ export const tmp = new THREE.Vector3();
 export const contact = (x: number, y: number, z: number, sc = 1): FxPlace => ({ key: "blob|contact|#5b5a72", cw: 128, ch: 128, draw: (p) => fxContact(p, "#5b5a72"), x, y: y + 0.012, z, w: 0.6 * sc, h: 0.45 * sc, flat: true });
 
 /** stage() for a story whose characters are CharSpec lists: SCENES[sceneOfShot(shot)] (choreo.ts) played in SHOT-LOCAL frames, drawn from where the camera is. Every standing figure gets a contact shadow. */
-export const stageScene = (id: number, t: number, camPos: THREE.Vector3, shots: { a: number }[], scenes: Record<string, CharSpec[]>, sceneOf: (s: any) => string): Stage => {
+export const stageScene = (id: number, t: number, camPos: THREE.Vector3, shots: { a: number; at?: [number, number, number] }[], scenes: Record<string, CharSpec[]>, sceneOf: (s: any) => string): Stage => {
   const out: Stage = { places: [], fx: [], held: [] }, s = shots[id - 1], lf = Math.round(t * FPS) - s.a;
+  // v25: a shot may carry `at` (the island of its place, engine/onetake.ts): the choreography stays in the place's OWN metres, the cards are put on the island
+  const off = s.at ?? [0, 0, 0], cam = { x: camPos.x - off[0], y: camPos.y - off[1], z: camPos.z - off[2] };
   for (const spec of scenes[sceneOf(s)] ?? []) {
-    const c = castAt(spec, lf, camPos), [w, h, k] = tier(camPos.distanceTo(tmp.set(c.x, c.y + 1.1 * c.scale, c.z)) / c.scale);
-    out.places.push({ key: c.key, x: c.x, y: c.y, z: c.z, scale: c.scale, squash: c.squash, push: pushOf(c.sit ? "sit" : "stand", c.scale), size: [w, h, k],
+    const c = castAt(spec, lf, cam), [w, h, k] = tier(Math.hypot(cam.x - c.x, cam.y - (c.y + 1.1 * c.scale), cam.z - c.z) / c.scale);
+    out.places.push({ key: c.key, x: c.x + off[0], y: c.y + off[1], z: c.z + off[2], scale: c.scale, squash: c.squash, push: pushOf(c.sit ? "sit" : "stand", c.scale), size: [w, h, k],
       draw: (p) => { const g = p.g; g.save(); g.translate(CARDBOX.PAD + 30, CARDBOX.PAD); c.draw(g); g.restore(); } });
-    if (!c.sit) out.fx.push(contact(c.gx, 0, c.gz, c.scale));   // the pool of shade stays on the floor under a hop
-    out.held.push(...c.held);
+    if (!c.sit) out.fx.push(contact(c.gx + off[0], off[1], c.gz + off[2], c.scale));   // the pool of shade stays on the floor under a hop
+    out.held.push(...c.held.map((h) => ({ ...h, x: h.x + off[0], y: h.y + off[1], z: h.z + off[2] })));
   }
   return out;
 };

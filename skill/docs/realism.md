@@ -1,8 +1,10 @@
 # Realism (v18.8): shiny metal and real-world physics
 
+> Direction (v24.4): places that are looked at use real PBR surfaces (`docs/pbr.md`, `docs/detail.md`). This page describes the painted layer that props and the starter scaffold still use.
+
 The diorama stays a painted toy world (pushed colour, chunky shapes, stripe-mown hills). What this layer changes is how **metal looks** and how **things move**, so the world answers to the laws a viewer already knows. It is ON by default. `#nophys` = shiny metal, no physical effects. `#toy` = the old all-matte look.
 
-Code: `engine/physics.ts` (three.js parts), `engine/physmath.ts` (pure maths, tested by `selftest.mjs`), `tools/physcheck.mjs` (numbers of the story). Example: `example/kereta/` (rails, locomotive, sparks).
+Code: `engine/physics.ts` (three.js parts), `engine/physmath.ts` (pure maths, tested by `selftest.mjs`), `tools/physcheck.mjs` (numbers of the story). No scaffold uses it any more; `selftest.mjs` tests the maths, and `engine/diorama.ts` still has the rail and locomotive props it was shown on.
 
 ## 1. Materials: what is shiny and what stays matte
 

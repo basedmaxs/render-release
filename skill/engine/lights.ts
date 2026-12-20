@@ -12,7 +12,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
 };
-/** day/golden = outdoors (sun az/el camera-relative); indoor = daylit room (sun through the windows); night = lamp-lit room (docs/interiors.md) */
+/** day/golden = outdoors (sun az/el camera-relative); indoor = daylit room (sun through the windows); night = lamp-lit room */
 export type LightName = "day" | "golden" | "indoor" | "night";
 export const LIGHTS: Record<LightName, LightPreset> = {
   day: {

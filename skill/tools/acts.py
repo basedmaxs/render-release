@@ -17,7 +17,16 @@ import argparse, json, os, re, sys
 
 # verb stem -> (action tag, beat that draws it, angles that suit it in order of preference)
 ID = [
-    (r"^(ber)?lari|berlari|kabur|melarikan|bergegas|buru|mengejar|menyusul", "RUN", "walk {from,to,start,end} at 2+ m/s, energy 1.3", ["follow", "slide", "profile"]),
+    # v25 ACTIONS (engine/actions.ts): a window of frames in which the body DOES the thing; the face need not be visible; the lens FOLLOWS (engine/followcam.ts actBeats)
+    (r"^(me)?manjat|mendaki|menaiki|menuruni|merayap|bergelantung", "CLIMB", "acts: [{kind:'climb', from, to, rise: metres}] + facing the ladder (the back to the lens), hold: nothing", ["follow", "low", "profile"]),
+    (r"^(meng)?emudi|menyetir|mengendarai|membawa (mobil|motor|truk|bus|perahu|kapal)|naik (mobil|motor|truk|bus)|berkendara", "DRIVE", "acts: [{kind:'drive', from, to}] + walk (the vehicle's path), the vehicle moves as figureAt() does", ["follow", "profile", "lead"]),
+    (r"^(me)?nembak|menembakkan|membidik|menodongkan|mengokang|menarik pelatuk|berburu", "SHOOT", "acts: [{kind:'shoot', from, to, shots:[frames]}] + hold: [rifle()], sound cue + recoil on every shot", ["over", "profile", "pov"]),
+    (r"^(men|me)dorong|menarik gerobak|menyeret", "PUSH", "acts: [{kind:'push', from, to}] (+ walk when the load moves)", ["profile", "follow", "low"]),
+    (r"^(meng)?gali|mencangkul|menyekop|menanam|menyiangi", "DIG", "acts: [{kind:'dig', from, to}] + hold: [shovel()]", ["profile", "low", "lock"]),
+    (r"^(me)?lempar|melemparkan|menimpuk|melontarkan|membanting", "THROW", "acts: [{kind:'throw', from, to, shots:[release frames]}]", ["profile", "follow", "over"]),
+    (r"^(meny)?apu|menyapu|mengepel|menyikat|membersihkan", "SWEEP", "acts: [{kind:'sweep', from, to}] + hold: [broom()]", ["profile", "follow", "slide"]),
+    (r"^(me)?(ukul|alu)|memukul|menempa|menebang|mengapak|menghantam", "HAMMER", "acts: [{kind:'hammer', from, to}] + hold: [hammer()]", ["profile", "low", "lock"]),
+    (r"^(ber)?lari|berlari|kabur|melarikan|bergegas|buru|mengejar|menyusul", "RUN", "acts: [{kind:'run', from, to}] + walk {from,to,start,end} at 3+ m/s", ["follow", "profile", "slide"]),
     (r"^(ber)?jalan|pergi|menuju|menghampiri|mendekat|datang|masuk|keluar|kembali|pulang|naik|turun|menyeberang|melangkah|menyusuri|berangkat", "WALK", "walk {from,to,start,end} at 1-1.6 m/s", ["follow", "profile", "lead"]),
     (r"^(meng)?ambil|memungut|menerima|membawa|bawa|mengangkat|menggendong|memanggul|menenteng|mengantar", "CARRY", "walk + hold: [prop]", ["lock", "profile", "over"]),
     (r"^(meny|mem)?beri|menyerahkan|memberikan|mengulurkan|menawarkan|menunjukkan|memperlihatkan|menyodorkan", "HAND OVER", "poses: offer + hold: [prop], look: taker", ["over", "two", "lock"]),
@@ -35,6 +44,14 @@ ID = [
     (r"^(meng)?(buka(?!n)|tutup|tekan|tarik|dorong|tendang|ketuk|mengetuk|memencet|menyalakan|mematikan|menyentuh|memegang|memeluk|menangkap|menahan|menggenggam|menggoyang|mengguncang)", "USE / TOUCH", "poses: offer | point + hold: [prop], look: thing", ["lock", "over", "two"]),
 ]
 EN = [
+    (r"^(climb|scale|scramble|clamber|ascend)", "CLIMB", "acts: [{kind:'climb', from, to, rise: metres}] + facing the ladder (the back to the lens)", ["follow", "low", "profile"]),
+    (r"^(driv|steer|ride|rode|motor)", "DRIVE", "acts: [{kind:'drive', from, to}] + walk (the vehicle's path)", ["follow", "profile", "lead"]),
+    (r"^(shoot|shot|fire|aim|fir(ed|ing))", "SHOOT", "acts: [{kind:'shoot', from, to, shots:[frames]}] + hold: [rifle()], recoil on every shot", ["over", "profile", "pov"]),
+    (r"^(push|shov|drag)", "PUSH", "acts: [{kind:'push', from, to}] (+ walk when the load moves)", ["profile", "follow", "low"]),
+    (r"^(dig|dug|shovel|plant)", "DIG", "acts: [{kind:'dig', from, to}] + hold: [shovel()]", ["profile", "low", "lock"]),
+    (r"^(throw|threw|toss|hurl|fling)", "THROW", "acts: [{kind:'throw', from, to, shots:[release frames]}]", ["profile", "follow", "over"]),
+    (r"^(sweep|swept|mop|scrub|brush)", "SWEEP", "acts: [{kind:'sweep', from, to}] + hold: [broom()]", ["profile", "follow", "slide"]),
+    (r"^(hammer|chop|smash|forge|pound)", "HAMMER", "acts: [{kind:'hammer', from, to}] + hold: [hammer()]", ["profile", "low", "lock"]),
     (r"^(run|ran|runs|running|rush|rushed|flee|fled|race|raced|chase|chased|sprint)", "RUN", "walk {from,to,start,end} at 2+ m/s, energy 1.3", ["follow", "profile", "lead"]),
     (r"^(walk|walked|walks|walking|go|goes|went|going|come|came|comes|enter|entered|leave|left|arrive|arrived|head|headed|climb|climbed|step|stepped|cross|crossed|return|returned|march|marched)", "WALK", "walk {from,to,start,end} at 1-1.6 m/s", ["follow", "slide", "profile"]),
     (r"^(take|took|takes|grab|grabbed|carry|carried|carries|bring|brought|lift|lifted|pick|picked|haul|hauled|fetch|fetched|deliver|delivered)", "CARRY", "walk + hold: [prop]", ["lock", "profile", "over"]),

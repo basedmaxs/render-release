@@ -18,7 +18,7 @@ All colours come from `REAL_PRESET.<light>.env`, the same numbers that colour th
 
 ## Calling it
 
-`world.ts` (and `engine/stageworld.ts`) call `setCardLight(P, sunDir)` once per frame right after the `CHAR` uniforms; `Actor` builds its depth material with `cardShadowProxy(...)`. `LIGHTS.day.actorShadow` is `true` now (golden, indoor and night already were). A new world that makes its own `Actor` needs those two calls and nothing else.
+`world.ts` calls `setCardLight(P, sunDir)` once per frame right after the `CHAR` uniforms; `Actor` builds its depth material with `cardShadowProxy(...)`. `LIGHTS.day.actorShadow` is `true` now (golden, indoor and night already were). A new world that makes its own `Actor` needs those two calls and nothing else.
 
 ## Tuning (all in `setCardLight`)
 

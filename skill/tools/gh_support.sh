@@ -17,8 +17,11 @@
 set -euo pipefail
 : "${GH_TOKEN:?set GH_TOKEN in the environment}"; R="${GH_REPO:-basedmaxs/render-release}"
 [ -n "${GH_REPO:-}" ] || echo "NOTE: GH_REPO not set, using the default repo $R. Set GH_REPO=<owner>/<repo> to use your own render repository." >&2
-api() { curl -sS -m 60 -X "$1" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com$2" ${3:+-d "$3"}; }
-git_() { git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" "$@"; }
+api() { curl -sS -m 60 -X "$1" -K <(ghauth) -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com$2" ${3:+-d "$3"}; }
+# The token never goes on a command line (it would show in `ps` to every user of the machine): curl reads its Authorization header from a pipe (-K <(...), printf is a builtin),
+# git reads its extra header from the environment (GIT_CONFIG_*), not from `-c`.
+ghauth() { printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN"; }
+git_() { GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" git "$@"; }
 cmd="${1:?command}"; shift || true
 case "$cmd" in
   push)  P="$(cd "${1:?project dir}" && pwd)"; BR="${2:?branch}"; T="$(mktemp -d)"
@@ -54,7 +57,7 @@ for j in json.load(sys.stdin)["jobs"]:
 import sys,json
 for a in json.load(sys.stdin)['assets']:
     if '${1:?text}' in a['name'] and not a['name'].endswith('.mp4'): print(a['id'],a['name'])" | while read -r id name; do
-      curl -sS -L -m 600 -o "$2/$name" -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "https://api.github.com/repos/$R/releases/assets/$id" && echo "got $2/$name"; done;;
+      curl -sS -L -m 600 -o "$2/$name" -K <(ghauth) -H "Accept: application/octet-stream" "https://api.github.com/repos/$R/releases/assets/$id" && echo "got $2/$name"; done;;
   setup) K="$(cd "$(dirname "$0")/.." && pwd)"; T="$(mktemp -d)"
     git_ clone -q --depth 1 "https://github.com/$R.git" "$T/r"; cd "$T/r"; git config user.name ricksmatch-support; git config user.email ricksmatch-support@users.noreply.github.com
     mkdir -p .github/workflows; for w in support publish migrate world textures; do cp "$K/ci/$w.yml" ".github/workflows/$w.yml"; done

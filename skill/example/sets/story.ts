@@ -7,6 +7,8 @@ export type V3 = [number, number, number];
 export const FPS = 30;
 export const TOTAL = 800;
 export const FLASH_AT = 100000;
+export const NO_CAST = true;   // a look-development scaffold: places and a camera, no people (tools/motion.mjs skips the character checks; a real story deletes this line and writes src/choreo.ts)
+export const LOOKDEV = true;   // a sampler of sets, not a film: tools/motion.mjs does not judge its camera rhythm or its cuts (a real story deletes this line)
 export type ShotDef = { id: number; a: number; b: number; light: LightName; sun: [number, number]; scene: string; place: string; dof?: number; set: string; at: V3;
   /** what moves toward the lens in the opening of a new place when no character walks there: checked by node motion.mjs (OPEN) */ approach?: string; /** why a cut may keep the same size and angle (JUMP) */ jump?: string; /** why a cut may cross the line between two people (AXIS) */ axis?: string;
   /** how the film gets into this shot at a place change (engine/transitions.ts; docs/camera.md) */ via?: import("./transitions").Via; /** camera job: PAYOFF / REACTION keep the camera still */ job?: string; hand?: number | false; seed?: number };
