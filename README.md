@@ -7,7 +7,7 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 
 ![contoh: delapan frame dari proyek contoh "kereta"](images/example_kereta.jpg)
 
-*Delapan frame dari proyek contoh `kereta` (skill v24.2), dirender di dunia diorama. Karakter di gambar adalah cast contoh milik kit (`EXAMPLE_CAST`); cerita sungguhan harus memilih cast sendiri.*
+*Delapan frame dari proyek contoh `kereta` (skill v24.2), dirender di dunia diorama. Karakter di gambar adalah cast contoh milik kit (`EXAMPLE_CAST`); cerita sungguhan harus memilih cast sendiri. Contoh `kereta` sudah tidak dibawa skill v25; gambar ini disimpan sebagai dokumentasi.*
 
 ## Isi repo
 
@@ -16,7 +16,7 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `.github/workflows/` | enam workflow: `render`, `publish`, `support`, `textures`, `world`, `migrate` (tabel di bawah) |
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
-| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `engine/`, `tools/`, `docs/`, `example/`, `references/`, `props/`, `fonts/`, `ci/` |
+| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `engine/`, `tools/`, `docs/`, `example/`, `props/`, `ci/` |
 | `skill-releases/ricksmatch_v25_1.skill` | skill terbaru sebagai satu file (zip) untuk dipasang; versi lama (`v24_2`, `v24_3`) tetap di folder yang sama |
 | `images/` | gambar contoh untuk README ini |
 
@@ -50,7 +50,7 @@ Dunia 3D diorama yang digambar dengan three.js, kartu karakter kartun yang mengh
 Pasang `skill-releases/ricksmatch_v24_3.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
 
 ```bash
-bash skill/tools/setup.sh ./proyek            # proyek dari contoh "kereta" (cast contoh, tulis cast sendiri)
+bash skill/tools/setup.sh ./proyek            # proyek dari scaffold semitake (cast contoh, tulis cast sendiri)
 bash skill/tools/setup.sh ./proyek sets       # kerangka pengembangan set/dunia, tanpa cast
 bash skill/tools/setup.sh ./proyek onetake    # enam lokasi dalam satu take tanpa cut (node takecheck.mjs .)
 cd proyek
