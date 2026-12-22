@@ -224,14 +224,14 @@ export function stoneJar(s = 1) {
   g.add(mesh(new THREE.LatheGeometry(prof, 40), m));
   const lid = [[0.0, 2.5], [0.8, 2.55], [0.86, 2.7], [0.5, 2.98], [0.18, 3.06], [0.14, 3.3], [0.0, 3.34]].map(([r, y]) => new THREE.Vector2(r, y));
   g.add(mesh(new THREE.LatheGeometry(lid, 32), m));
-  g.add(mesh(new THREE.TorusGeometry(1.48, 0.06, 8, 40), m)).rotation.x = Math.PI / 2; g.children[g.children.length - 1].position.y = 1.0;
+  const band = mesh(new THREE.TorusGeometry(1.48, 0.06, 8, 40), m); band.rotation.x = Math.PI / 2; band.position.y = 1.0; g.add(band);   // (g.add() returns g: rotating its result tipped the whole jar over)
   g.scale.setScalar(s); return g;
 }
 /** the jar with `n` dragon heads around its shoulder and a stone frog under each mouth */
 export function jarOfDragons(n = 8, s = 1) {
   const g = new THREE.Group(); g.add(stoneJar(s));
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * TAU + 0.2, h = dragonHead(0.9 * s); h.position.set(Math.cos(a) * 1.28 * s, 1.55 * s, -Math.sin(a) * 1.28 * s); h.rotation.y = a; h.rotation.z = -0.12; g.add(h);
+    const a = (i / n) * TAU + 0.2, h = dragonHead(0.75 * s); h.position.set(Math.cos(a) * 1.5 * s, 1.45 * s, -Math.sin(a) * 1.5 * s); h.rotation.y = a; h.rotation.z = -0.12; g.add(h);
     const f = frog(s); const r2 = 3.15 * s; f.position.set(Math.cos(a) * r2, 0, -Math.sin(a) * r2); f.rotation.y = a + Math.PI; g.add(f);
   }
   return g;
@@ -327,10 +327,16 @@ export function wavePiece(o: { len?: number; h?: number } = {}) {
   s.moveTo(-h * 1.6, 0); s.bezierCurveTo(-h * 1.1, h * 0.1, -h * 0.5, h * 0.6, -h * 0.1, h * 0.95); s.bezierCurveTo(h * 0.25, h * 1.15, h * 0.62, h * 1.0, h * 0.62, h * 0.72);
   s.bezierCurveTo(h * 0.55, h * 0.56, h * 0.3, h * 0.62, h * 0.12, h * 0.7); s.bezierCurveTo(h * 0.2, h * 0.45, h * 0.12, h * 0.2, h * 0.3, 0); s.lineTo(-h * 1.6, 0);
   const eg = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 1.2, bevelSegments: 3, curveSegments: 24 }); eg.translate(0, -h * 0.05, -len / 2);
-  const m = new THREE.MeshStandardMaterial({ color: "#3a86f4", emissive: "#1b46b0", emissiveIntensity: 0.35, roughness: 0.22, side: THREE.DoubleSide });
+  // swell along the crest and streaked water from dark foot to pale lip, so the wave has a form and not one flat fill
+  const ep = eg.attributes.position as THREE.BufferAttribute, ec = new Float32Array(ep.count * 3), lo = new THREE.Color("#10266a"), hi = new THREE.Color("#7fc0ff"), cc = new THREE.Color();
+  for (let i = 0; i < ep.count; i++) {
+    const x = ep.getX(i), y = ep.getY(i), z = ep.getZ(i), up = Math.min(1, Math.max(0, y / h)), ny = y * (1 + 0.22 * Math.sin(z * 0.19) + 0.1 * Math.sin(z * 0.53 + 1));
+    ep.setY(i, ny); cc.copy(lo).lerp(hi, Math.min(1, Math.max(0, up * up + 0.18 * Math.sin(z * 0.9 + x * 0.35) * up))); ec.set([cc.r, cc.g, cc.b], i * 3);
+  }
+  eg.setAttribute("color", new THREE.BufferAttribute(ec, 3)); eg.computeVertexNormals();
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, emissive: "#0b1c55", emissiveIntensity: 0.3, roughness: 0.3, side: THREE.DoubleSide });
   const w = mesh(eg, m, false, true);
-  const lip = mesh(new THREE.CylinderGeometry(1.1, 1.1, len, 10).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#e9f6ff", emissive: "#bfe4ff", emissiveIntensity: 0.45, roughness: 0.5 }), false, false); lip.position.set(h * 0.62, h * 0.72, 0);
-  const g = new THREE.Group(); g.add(w, lip); return g;
+  const g = new THREE.Group(); g.add(w); return g;
 }
 /** rain streaks inside a box that follows `center`; tick(t, center) */
 export function rain(count = 1400, box: [number, number, number] = [60, 40, 60]) {

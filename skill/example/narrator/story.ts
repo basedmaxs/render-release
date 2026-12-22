@@ -40,7 +40,7 @@ const L = (x: number, y: number, z: number): V3 => [x, y, z];
 
 // ---------------------------------------------------------------- the camera: one NBeat per sentence, in the order of the voice (python3 narrate.py writes the plan: work/NARRATION.md)
 const B1: NBeat[] = [
-  say("ESTABLISH", { word: WORD.hook, why: "where we are: an open field, two people far off on the path", subject: L(0, 1.5, -2), az: 0, dist: 14, h: 1.6, fov: 62 }),
+  say("ESTABLISH", { word: WORD.hook, why: "where we are: an open field, two people far off on the path", subject: L(0, 1.5, -2), az: 0, dist: 9, h: 1.6, fov: 46 }),
   say("FOLLOW", { word: WORD.walk, why: "Ben is the one who knows the way: the lens walks with him", s: follow(figure(ARRIVE[0], 0), { rel: 40, dist: 11, h: 1.8, fov: 58 }), dur: 75 }),
 ];
 const B2: NBeat[] = [

@@ -1,3 +1,12 @@
+# v26.3 (2026-12-23): picture quality and caption safety
+- `timing.py` stops (exit 3) when Whisper does not run; `--allow-estimate` accepts estimated times.
+- `render.yml` fails when captions would be missing.
+- Ambient occlusion and depth of field run at full resolution.
+- Fixed: the narrator path texture was turned 90 degrees; `stoneJar` was tipped over by the rotation of its band.
+- Softer ground grain and bump, softer far fields, a closer opening shot, smaller dragon heads.
+- `stormSea`: the two breaking-wave meshes are removed from the set (they read as flat blocks and pipes); `wavePiece` stays available.
+- Open: `shimmer.py` still fails on moving shots (detailed ground textures).
+
 # v26.2 (2026-12-23): visual fixes and QA checklist
 - Canyon: the haze sheets fade out at both ends and the abyss floor is longer (no stacked bands at the far end).
 - Throne hall: the jar is celadon, so it no longer merges with the grey frogs; the `sets` camera is higher and shows the throne.

@@ -2,8 +2,8 @@
 """Word timings for a voiceover -> words.json + phrases.json + match.md.
 
 Usage:
-  python3 tools/timing.py voice.mp3 [script.txt] [--out work/] [--lang id|en|auto] [--model small] [--require-whisper]
-  --require-whisper: exit 3 instead of falling back to estimated word times when Whisper does not run (used by ci/support.yml).
+  python3 tools/timing.py voice.mp3 [script.txt] [--out work/] [--lang id|en|auto] [--model small] [--allow-estimate]
+  --allow-estimate: use estimated word times when Whisper does not run (default: exit 3, write nothing). --require-whisper is the default behaviour.
 
 Languages: Indonesian (id) and English (en). --lang auto (default) reads it from the script text.
 1. If faster-whisper or openai-whisper is importable, transcribe with word timestamps (best). English uses base.en;
@@ -234,8 +234,8 @@ if __name__ == "__main__":
     if not words and _ASR_ERR:
         print("WARNING: Whisper did not run, so word times are ESTIMATES (silence-align, syllables inside speech segments), less exact than Whisper:")
         for e_ in _ASR_ERR: print("   " + e_[:300])
-        if "--require-whisper" in sys.argv:
-            print("ERROR: --require-whisper is set and Whisper did not run: nothing was written (fix Whisper, or drop the flag to accept estimated times).")
+        if "--allow-estimate" not in sys.argv:
+            print("ERROR: Whisper did not run: nothing was written. Fix Whisper (or use the GitHub support workflow); --allow-estimate accepts less exact times.")
             sys.exit(3)
     lang = lang or "en"                                   # syllable rules when Whisper had to detect the language itself
     try: segs, D = speech_segments(audio, float(opt("--db", -35)), float(opt("--gap", 0.12)))

@@ -64,7 +64,7 @@ class Slot {
     if (on.ink) c.addPass(this.fx.ink);
     if (REAL && RFLAG.ao) {
       const ao = this.ao = new N8AOPostPass(this.scene, this.camera, W, H);
-      const q = ao.configuration; q.halfRes = true; q.denoiseSamples = 8; q.denoiseRadius = 12; q.denoiseIterations = 2; q.gammaCorrection = false; q.color = new THREE.Color(0x0b0d14);
+      const q = ao.configuration; q.halfRes = false; q.denoiseSamples = 8; q.denoiseRadius = 12; q.denoiseIterations = 2; q.gammaCorrection = false; q.color = new THREE.Color(0x0b0d14);
       c.addPass(ao);
     }
     if (REAL && RFLAG.vol && SHOTS.some((s) => REAL_PRESET[s.light] && REAL_PRESET[s.light].vol)) {   // volumetric sun (v18.2, engine/volumetric.ts): only built when a shot's light preset has `vol` (golden by default)
@@ -72,7 +72,7 @@ class Slot {
       this.volPass = new EffectPass(this.camera, this.fx.vol); c.addPass(this.volPass);
     }
     if (REAL && RFLAG.dof) {   // depth of field (docs/look.md): focus = the shot's look-at point
-      this.fx.dof = new DepthOfFieldEffect(this.camera, { bokehScale: 2.4, resolutionScale: 0.5, focalLength: 0.05 });
+      this.fx.dof = new DepthOfFieldEffect(this.camera, { bokehScale: 2.4, resolutionScale: 1, focalLength: 0.05 });
       this.dofPass = new EffectPass(this.camera, this.fx.dof); c.addPass(this.dofPass);
     }
     const tail = [];

@@ -29,8 +29,8 @@ export function buildMeadow(root: THREE.Group): Handles {
   const far = terrain({ x0: -1000, x1: 1000, z0: -520, z1: -146, cell: 14, h: farY, tile: [260, 260], mat: fields }); far.castShadow = false; root.add(far);
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(4000, 1400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#5fb03e", roughness: 1 })); sea.position.set(0, -0.6, 500); sea.receiveShadow = true; root.add(sea);
   // the dirt path: 2.4 m wide, along z, from far in the north to behind the camera
-  const dirt = new THREE.MeshStandardMaterial({ map: dirtTex(), roughness: 1 }); dirt.userData.rich = "ground"; dirt.map = dirt.map!.clone(); dirt.map.repeat.set(1, 41);   // 100 m / 2.4 m: square texels, so pebbles stay round
-  const path = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 100).rotateX(-Math.PI / 2), dirt); path.position.set(0, 0.03, -38); path.receiveShadow = true; root.add(path);
+  const dirt = new THREE.MeshStandardMaterial({ map: dirtTex(), roughness: 1 }); dirt.userData.rich = "ground"; dirt.map = dirt.map!.clone(); dirt.map.wrapS = dirt.map.wrapT = THREE.RepeatWrapping; dirt.map.repeat.set(41, 1);   // 100 m / 2.4 m: square texels, so pebbles stay round
+  const path = new THREE.Mesh(new THREE.PlaneGeometry(100, 2.4).rotateX(-Math.PI / 2).rotateY(Math.PI / 2), dirt); path.position.set(0, 0.03, -38); path.receiveShadow = true; root.add(path);   // u runs ALONG the path: ruts and grass fringe follow it
   // ---------- near objects: a bench, two lamps, a fence ----------
   const bench = new THREE.Group(); bench.add(new THREE.Mesh(new THREE.BoxGeometry(2, 0.12, 0.6), paint("#8a5a34"))); (bench.children[0] as THREE.Mesh).position.y = 0.55;
   for (const sx of [-0.8, 0.8]) { const lg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.55, 0.5), paint("#3a2a1c")); lg.position.set(sx, 0.28, 0); bench.add(lg); }

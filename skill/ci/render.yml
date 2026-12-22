@@ -64,7 +64,7 @@ jobs:
           if [ -f captions.py ] && [ -f work/words.json ]; then
             echo "has_captions=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::captions.py or work/words.json not found: NO subtitles"
+            echo "::error::captions.py or work/words.json not found: the video would have NO captions"; missing=1
             echo "has_captions=false" >> "$GITHUB_OUTPUT"
           fi
           exit $missing

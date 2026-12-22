@@ -25,7 +25,7 @@ type KindDef = {
   fade: [number, number];                 // metres: the fine detail fades out between these distances (no shimmer far away)
 };
 export const KINDS: Record<Kind, KindDef> = {
-  ground:  { macro: 0.05, macroAmt: 0.20, warm: [1.14, 1.08, 0.80], cool: [0.84, 0.98, 1.10], tintMix: 0.55, grain: 14, grainAmt: 0.16, bump: 11, bumpAmt: 3.2, rough: 0.06, grime: 0,    fade: [18, 70] },
+  ground:  { macro: 0.05, macroAmt: 0.20, warm: [1.14, 1.08, 0.80], cool: [0.84, 0.98, 1.10], tintMix: 0.55, grain: 9, grainAmt: 0.06, bump: 7, bumpAmt: 1.2, rough: 0.06, grime: 0,    fade: [18, 70] },
   tex:     { macro: 0.55, macroAmt: 0.07, warm: [1.08, 1.03, 0.92], cool: [0.94, 0.98, 1.06], tintMix: 0.25, grain: 16, grainAmt: 0.06, bump: 12, bumpAmt: 1.6, rough: 0.08, grime: 0.22, fade: [14, 50] },
   paint:   { macro: 0.40, macroAmt: 0.075, warm: [1.08, 1.02, 0.90], cool: [0.92, 0.97, 1.08], tintMix: 0.22, grain: 15, grainAmt: 0.05, bump: 10, bumpAmt: 1.2, rough: 0.12, grime: 0.26, fade: [14, 55] },
   faceted: { macro: 0.85, macroAmt: 0.22, warm: [1.16, 1.10, 0.74], cool: [0.80, 0.98, 1.06], tintMix: 0.55, grain: 7,  grainAmt: 0.12, bump: 8,  bumpAmt: 1.0, rough: 0.05, grime: 0,    fade: [30, 110] },

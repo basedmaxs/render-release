@@ -3,13 +3,13 @@
 //   canyonSet  deep layered canyon, truss bridge, crane, timber platform and loose plank, station-hall banner and name   (light "day")
 //   hallSet    stone throne hall: stained glass, velvet throne, candelabras, banners, the jar with eight dragon heads and frogs  (light "indoor")
 //   courtSet   castle courtyard with an instanced army of ~2 700, red runner, gate, towers, a balcony balustrade in front    (light "day")
-//   stormSea   night sea: animated swells, a galleon, a breaking wave, rain, moon shafts, lantern light                    (light "night")
+//   stormSea   night sea: animated swells, a galleon, rain, moon shafts, lantern light                    (light "night")
 // Rules: docs/detail.md. Text on these sets comes from labels.ts and is world text (allowed); nothing floats.
 import * as THREE from "three";
 import { Batch, paint, texMat, plankTex, dirtTex, gravelTex, track, DIO } from "./diorama";
 import { stoneHD, cobbleHD } from "./paint";
 import { ColorRig } from "./rich";
-import { canyonWall, abyss, trussBridge, crane, strataTex, STRATA, quiltTex, rugTex, pitTex, gothicWindow, roseWindow, jarOfDragons, soldierCrowd, galleon, seaSurface, wavePiece, rain, lightShaft, bar } from "./detail";
+import { canyonWall, abyss, trussBridge, crane, strataTex, STRATA, quiltTex, rugTex, pitTex, gothicWindow, roseWindow, jarOfDragons, soldierCrowd, galleon, seaSurface, rain, lightShaft, bar } from "./detail";
 import { pbr } from "./pbr";
 import { foamLayer } from "./seafx";
 import { hangBanner, carvedWord, newspaper, handSign, moneyBag, tinCan } from "./labels";
@@ -161,8 +161,6 @@ export function stormSea(root: THREE.Group, rig: ColorRig, at: P3 = [1500, 0, 0]
   const g = new THREE.Group(); g.position.set(...at); root.add(g);
   const sea = seaSurface({ size: 700, cells: 170, amp: 1.7 }); g.add(sea.mesh); const foam = foamLayer(sea, { amp: 1.7, tile: 14, strength: 1.3 }); g.add(foam.mesh);
   const ship = galleon(); ship.scale.setScalar(1.25); ship.position.set(0, 0.2, -40); ship.rotation.y = -0.5; g.add(ship);
-  const wv = wavePiece({ h: 20, len: 100 }); wv.position.set(34, 0, -170); wv.rotation.y = -0.3; g.add(wv);
-  const wv2 = wavePiece({ h: 11, len: 60 }); wv2.position.set(-90, 0, -150); wv2.rotation.y = 0.4; g.add(wv2);
   const moon = V(-120, 150, -200); for (const k of [0, 1]) g.add(lightShaft(V(moon.x + k * 30, moon.y + k * 10, moon.z), V(-8 + k * 24, 4, -40), 4, 26, "#c0d4ff", 1.1 - k * 0.3));
   const mo = new THREE.Mesh(new THREE.SphereGeometry(10, 20, 14), new THREE.MeshBasicMaterial({ color: "#f4f8ff", fog: false })); mo.position.copy(moon).multiplyScalar(1.6); g.add(mo);
   const rn = rain(1800, [70, 46, 70]); g.add(rn.mesh);

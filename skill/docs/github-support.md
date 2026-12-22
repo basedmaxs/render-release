@@ -43,8 +43,8 @@ bash $S wait && bash $S get stills_$(cat /tmp/last_run) stills_gh     # view the
 - **Clean up** when done: `bash $S delete-branch proj-<slug>` and, if the user wants, delete the old stills / timing assets of `support-out`.
 
 ## Known quirks (found while testing)
-- `av` 14+ breaks faster-whisper 1.2.1 (`metadata_errors`), and `timing.py` swallows the error and falls back to syllable estimates (smooth, equal-looking timings). `support.yml` pins `av<14` in a venv and fails the job if Whisper does not run. Never accept timings that were not produced by Whisper without saying so.
-- `render.yml` only warns when `work/words.json` is missing: the video then has no captions. `preflight.sh` catches it.
+- `av` 14+ breaks faster-whisper 1.2.1 (`metadata_errors`), and `timing.py` then stops with the reason (estimates only with `--allow-estimate`). `support.yml` pins `av<14` in a venv and fails the job if Whisper does not run. Never accept timings that were not produced by Whisper without saying so.
+- `render.yml` fails when `work/words.json` or `captions.py` is missing, so a video is never made without captions. `preflight.sh` catches it earlier.
 - A test with the kit example cast needs `ALLOW_EXAMPLE_CAST=1` (`allow_example_cast: true` for the stills task); a real story must not.
 
 ## Keeping the repo in step with the skill

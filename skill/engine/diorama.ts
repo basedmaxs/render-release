@@ -77,10 +77,15 @@ export const lawnTex = (a = DIO.grassA, b = DIO.grassB) => ctex(`lawn|${a}|${b}`
 });
 /** patchwork of fields for far terrain (greens, wheat, ploughed brown, a few rows): map it with tile ~ [240, 240] */
 export const fieldsTex = () => ctex("fields", 1024, 1024, (g, r) => {
-  const cols = ["#6fbf45", "#5aae3b", "#8fcb4a", "#d9c04a", "#e8cf5c", "#b98a4e", "#7fb94a", "#4f9f3a"];
+  const cols = ["111,191,69", "90,174,59", "143,203,74", "183,190,78", "127,185,74", "79,159,58"];
   g.fillStyle = "#62b33f"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 70; i++) { const x = U(r, -60, 1024), y = U(r, -60, 1024), w = U(r, 90, 260), h = U(r, 70, 200); g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(x, y, w, h); g.strokeStyle = "rgba(255,255,255,0.07)"; g.lineWidth = 3; for (let k = 0; k < 8; k++) { g.beginPath(); if (i % 2) { g.moveTo(x, y + (k + 0.5) * h / 8); g.lineTo(x + w, y + (k + 0.5) * h / 8); } else { g.moveTo(x + (k + 0.5) * w / 8, y); g.lineTo(x + (k + 0.5) * w / 8, y + h); } g.stroke(); } }
-  for (let i = 0; i < 90; i++) { g.fillStyle = "rgba(40,110,50,0.55)"; g.beginPath(); g.arc(U(r, 0, 1024), U(r, 0, 1024), U(r, 5, 12), 0, 7); g.fill(); }
+  for (let i = 0; i < 160; i++) {                                        // soft overlapping patches: no hard rectangles or dots on the far layer
+    const x = U(r, 0, 1024), y = U(r, 0, 1024), rad = U(r, 50, 150), c = cols[Math.floor(r() * cols.length)];
+    for (const dx of [-1024, 0, 1024]) for (const dy of [-1024, 0, 1024]) {   // drawn wrapped, so the tile has no seam
+      const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad);
+      gr.addColorStop(0, `rgba(${c},0.55)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2);
+    }
+  }
 });
 /** packed earth for paths and the platform apron: ruts, pebbles with shadows, dried cracks, grass fringe on both long edges so the path melts into the lawn */
 export const dirtTex = (base = DIO.dirt) => ctex(`dirt|${base}`, 512, 512, (g, r) => {

@@ -8,7 +8,7 @@ When the person gives only audio and narration, everything else (cast, outfits, 
 - Noise, echo or music in the recording: the mix is gain-only (no denoise, no EQ) and the same noise makes word timing worse. Ask for a quiet room, one narrator, a steady pace, a pause after each sentence; clean the file elsewhere first if needed.
 - Abstract scripts (opinion, tips, lists, advice) have nothing to draw: every sentence needs an object or an action.
 - Words read differently from the text ("km", "%", digits): captions and timing drift. Numbers as words, no abbreviations.
-- Whisper failing: `tools/timing.py` now prints a WARNING with the reason and falls back to estimated times (silence-align). Do not render on estimated times without telling the person.
+- Whisper failing: `tools/timing.py` prints the reason and stops with exit 3 (`--allow-estimate` accepts silence-align estimates). Do not render on estimated times without telling the person.
 - Nobody can listen to the result here: ask the person to listen to the final audio and give notes.
 
 **Before the full render**

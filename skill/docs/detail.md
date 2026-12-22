@@ -8,7 +8,7 @@
 | `canyonSet` | sets.ts | day | layered PBR cliffs, void, truss bridge, crane, timber platform |
 | `hallSet` | sets.ts | indoor | stone-block throne hall, stained glass, velvet throne, jar of eight dragons |
 | `courtSet` | sets.ts | day | cobbled courtyard, army of ~2 700, red runner, gate keep, balcony |
-| `stormSea` | sets.ts | night | swells with foam (`foamLayer`), galleon, breaking wave, rain, moon shafts |
+| `stormSea` | sets.ts | night | swells with foam (`foamLayer`), galleon, rain, moon shafts |
 | `stationHallSet` | sets2.ts | day | glass barrel vault on steel ribs, blue/white tile floor, brick arcades, clock tower, carved name, banner, pyramid of gold bars, podium |
 | `shipDeckSet` | sets2.ts | night | plank deck, teal bulwark, mast and rigging, helm, cannon, barrels, rope, foaming sea all round, rain, lantern |
 | `galleySet` | sets2.ts | indoor | panelled cabin, porthole onto the storm, counter, stove with copper pot, STORM OIL tin, swinging lantern |
