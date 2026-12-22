@@ -28,7 +28,7 @@ export const layersAt = (f: number): { id: number; alpha: number }[] => [{ id: s
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 const CAMS: Record<number, { pos: V3; look: V3; fov: number }> = {
   1: { pos: [-70, 4, 6], look: [30, -22, -4], fov: 62 },
-  2: { pos: [0, 2.4, 3], look: [0, 3.2, -12], fov: 58 },
+  2: { pos: [0, 6.4, 5], look: [0, 2.6, -12], fov: 58 },
   3: { pos: [0, 8.5, 18], look: [0, 3.5, -70], fov: 58 },
   4: { pos: [34, 6, -4], look: [0, 6, -40], fov: 45 },
   5: { pos: [0, 9, 24], look: [0, 1.6, 0], fov: 62 },

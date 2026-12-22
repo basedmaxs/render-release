@@ -1,3 +1,9 @@
+# v26.2 (2026-12-23): visual fixes and QA checklist
+- Canyon: the haze sheets fade out at both ends and the abyss floor is longer (no stacked bands at the far end).
+- Throne hall: the jar is celadon, so it no longer merges with the grey frogs; the `sets` camera is higher and shows the throne.
+- Sea: weaker self-light on the breaking wave.
+- `docs/qa.md`: visual QA checklist and independent QA.
+
 # v26.1 (2026-12-23): fixes and tidy-up
 - `tools/acts.py`: the static-phrase lint reads only the story files (`PLAN.md`, `script.txt`, `story/choreo/build/world/cast/outfits.ts`), no longer the engine's comments.
 - `tools/render.mjs`: prints usage (exit 2) when arguments are missing or malformed.

@@ -218,7 +218,7 @@ export function dragonHead(s = 1) {
 }
 /** a bell-shaped stone jar with a lid (about 3.3 m tall at scale 1) */
 export function stoneJar(s = 1) {
-  const g = new THREE.Group(), t = pitTex();
+  const g = new THREE.Group(), t = pitTex("#4f7f78");   // celadon: must not read as one lump with the grey frogs
   const prof = [[0.0, 0], [1.0, 0], [1.28, 0.28], [1.5, 1.0], [1.44, 1.7], [1.14, 2.3], [0.74, 2.58], [0.0, 2.62]].map(([r, y]) => new THREE.Vector2(r, y));
   const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, ...bump(t, 2.2, 0.6) });
   g.add(mesh(new THREE.LatheGeometry(prof, 40), m));
@@ -327,9 +327,9 @@ export function wavePiece(o: { len?: number; h?: number } = {}) {
   s.moveTo(-h * 1.6, 0); s.bezierCurveTo(-h * 1.1, h * 0.1, -h * 0.5, h * 0.6, -h * 0.1, h * 0.95); s.bezierCurveTo(h * 0.25, h * 1.15, h * 0.62, h * 1.0, h * 0.62, h * 0.72);
   s.bezierCurveTo(h * 0.55, h * 0.56, h * 0.3, h * 0.62, h * 0.12, h * 0.7); s.bezierCurveTo(h * 0.2, h * 0.45, h * 0.12, h * 0.2, h * 0.3, 0); s.lineTo(-h * 1.6, 0);
   const eg = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 1.2, bevelSegments: 3, curveSegments: 24 }); eg.translate(0, -h * 0.05, -len / 2);
-  const m = new THREE.MeshStandardMaterial({ color: "#3a86f4", emissive: "#2a6bff", emissiveIntensity: 0.9, roughness: 0.22, side: THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({ color: "#3a86f4", emissive: "#1b46b0", emissiveIntensity: 0.35, roughness: 0.22, side: THREE.DoubleSide });
   const w = mesh(eg, m, false, true);
-  const lip = mesh(new THREE.CylinderGeometry(1.1, 1.1, len, 10).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#e9f6ff", emissive: "#bfe4ff", emissiveIntensity: 0.9, roughness: 0.5 }), false, false); lip.position.set(h * 0.62, h * 0.72, 0);
+  const lip = mesh(new THREE.CylinderGeometry(1.1, 1.1, len, 10).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#e9f6ff", emissive: "#bfe4ff", emissiveIntensity: 0.45, roughness: 0.5 }), false, false); lip.position.set(h * 0.62, h * 0.72, 0);
   const g = new THREE.Group(); g.add(w, lip); return g;
 }
 /** rain streaks inside a box that follows `center`; tick(t, center) */

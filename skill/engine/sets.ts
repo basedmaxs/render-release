@@ -28,9 +28,12 @@ export function canyonSet(root: THREE.Group, rig: ColorRig, at: P3 = [0, 0, 0]):
   const HALF = 30;                                              // half width of the canyon (m): rims at z = -30 and z = +30, the top of the world is y = 0
   g.add(canyonWall({ x0: -500, x1: 500, y0: -340, y1: 0, z: -HALF, side: -1, seed: 3, tile: 40 }));
   g.add(canyonWall({ x0: -500, x1: 500, y0: -340, y1: 0, z: HALF, side: 1, seed: 7, tile: 40 }));
-  g.add(abyss(1400, 140, -340));
+  g.add(abyss(5000, 140, -340));
+  const fade = new Uint8Array(64 * 4);                          // the sheets fade out toward both ends: a hard far edge shows as stacked bands
+  for (let k = 0; k < 64; k++) { const u = k / 63, v = Math.round(255 * Math.min(1, Math.max(0, (0.5 - Math.abs(u - 0.5) - 0.08) / 0.34))); fade.set([v, v, v, 255], k * 4); }
+  const alphaMap = new THREE.DataTexture(fade, 64, 1); alphaMap.magFilter = alphaMap.minFilter = THREE.LinearFilter; alphaMap.needsUpdate = true;
   for (let i = 1; i <= 6; i++) {                                // sheets of blue haze: the depth glows blue like the reference
-    const m = new THREE.MeshBasicMaterial({ color: "#2a58d8", transparent: true, opacity: 0.1 + i * 0.012, depthWrite: false, fog: false });
+    const m = new THREE.MeshBasicMaterial({ color: "#2a58d8", transparent: true, opacity: 0.1 + i * 0.012, alphaMap, depthWrite: false, fog: false });
     const s = mesh(new THREE.PlaneGeometry(1000, 2 * HALF - 2).rotateX(-Math.PI / 2), m, false, false); s.position.y = -i * 48; g.add(s);
   }
   // rim land: orange desert with footprints, mesas in the distance

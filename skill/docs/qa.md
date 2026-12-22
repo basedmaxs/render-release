@@ -20,3 +20,16 @@ Run in the project folder. Report every result honestly, including skipped check
 ## Narrator camera checks (v26)
 `node build.mjs . && node motion.mjs . && node selftest.mjs .` must be clean: no `NARRATE`, `JOB`, `WHY`, `JOBRUN`, `PAYOFF`, `REVEALHOLD`, and for acting no `FACETALK`, `ACTFRAME`, `ACTS` (`docs/narrator.md` section 5). Then stills at the frame where each beat lands (the *lens lands* column of `work/NARRATION.md`): at phone size the viewer must see what the job says, on the first frame of every talk window (the front of the face) and at the peak of every action.
 **Types:** `build.mjs` only strips types. To check them run `bash <skill>/tools/typecheck.sh <project_dir>` (needs npm; downloads the type packages once).
+
+## Visual QA (look for bugs in the pictures)
+Render stills at the start, middle and end of every shot, plus consecutive frames around every transition. Open each one at full 1080x1920, not only the contact sheet. `fillcheck.py` passing does not mean the picture is free of bugs.
+- **Characters:** detached hands or feet, feet floating or sunk, hidden faces, clothes clipping the body.
+- **Props:** floating, not held by the hand, intersecting.
+- **World:** gaps or hard geometry edges, cut-off objects, stretched textures, visible transparent planes, wrong shadows, two objects that merge into one unreadable lump.
+- **Camera:** subject cropped or blocked, lens inside an object, a place that is hard to recognise.
+- **Text:** captions outside the safe band, covered, or misspelt.
+- **Motion:** flicker, position jumps, frozen picture.
+
+Report each finding with: example or project, frame number, position in the picture, severity and a crop as evidence. Say what was not checked.
+
+**Independent QA:** run it in a new chat (or a subagent) that did not write the change; it tests and reports, it does not edit.
