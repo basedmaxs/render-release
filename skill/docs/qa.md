@@ -17,5 +17,5 @@ Run in the project folder. Report every result honestly, including skipped check
 - A word count or framing rate from the English study is a reference, not a gate, for Indonesian.
 
 
-## Semi one take checks (v25)
-`node build.mjs . && node motion.mjs . && node takecheck.mjs . && node selftest.mjs .` must be clean (no `FACETALK`, `ACTFRAME`, `ACTS`, `CUTACT`, `CUTS`, `SKYMORPH`, `SKYSAME`, `SKYCOVER`). Then stills at the middle of every sky morph window (`skyAt(f)` between 0.2 and 0.8: only sky, no ground), on the first frame of every talk window (the front of the face), at the peak of every action and on both sides of every cut. These numbers do not see a prop clipping a wall or an action that reads badly: look at the stills.
+## Narrator camera checks (v26)
+`node build.mjs . && node motion.mjs . && node selftest.mjs .` must be clean: no `NARRATE`, `JOB`, `WHY`, `JOBRUN`, `PAYOFF`, `REVEALHOLD`, and for acting no `FACETALK`, `ACTFRAME`, `ACTS` (`docs/narrator.md` section 5). Then stills at the frame where each beat lands (the *lens lands* column of `work/NARRATION.md`): at phone size the viewer must see what the job says, on the first frame of every talk window (the front of the face) and at the peak of every action.

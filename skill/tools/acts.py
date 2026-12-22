@@ -142,7 +142,7 @@ def main():
     lang, phrases, fps = ph.get("lang", "en"), ph["phrases"], a.fps
     L = [f"# Actions from the narration ({lang})", "",
          "Every verb below is something a figure DOES on screen, starting `--lead` frames before the word. The beat column is the CharSpec fields that draw it "
-         "(`engine/character.ts` CharSpec, docs/staging.md section 6). Camera: shots.py and docs/camera.md.", ""]
+         "(`engine/character.ts` CharSpec, docs/staging.md section 6). Camera: narrate.py and docs/narrator.md.", ""]
     cues, used_prev, short = [], None, []
     dur_total = phrases[-1]["e"] - phrases[0]["s"]
     for i, p in enumerate(phrases, 1):

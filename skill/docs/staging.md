@@ -41,6 +41,8 @@ Layout: a standing figure stands at least 0.4 m clear of a bicycle, a rail or a 
 
 ## 2. The camera has a job in every shot
 
+> v26: the narrator camera (`docs/narrator.md`) gives a job to every BEAT (one per sentence of the voice) and renames and extends this list: ACTION = `FOLLOW`, INSERT = `POINT`, REACTION = `REACT`, MECHANISM = `EXPLAIN`, plus `COMPARE`, `REVEAL`, `ESCALATE`. The rules below still describe each framing.
+
 The camera moves of the references (glides, creeping push-ins, rolls, kicks; `docs/story-layer.md`) say HOW the camera moves. The **job** says WHY. Give every shot exactly one job in `work/PLAN.md` (column "camera job") and frame it so the job is visible at phone size.
 
 | job | what the viewer must see | framing and move |
@@ -113,8 +115,8 @@ Never write in a plan, a cast table, a comment or a shot description: "stands in
 
 
 
-## 8. Actions, turns and the front of the face (v25, `docs/semitake.md`)
+## 8. Actions, turns and the front of the face (`docs/acts.md`)
 - A figure that DOES something uses `acts` (`engine/actions.ts`): `sweep`, `climb` (with `rise`), `drive`, `shoot` (with `shots`), `run`, `hammer`, `dig`, `push`, `carry`, `throw` (with `shots`). Frames are shot-local like `poses`. An action takes over hands, spine and legs for its window; `poses` hands are ignored then, `faces` and `talk` keep working. Tools it needs are real props (`hold: [broom()]`, `rifle()`, `shovel()`, `hammer()`, `crate()` from `engine/actprops.ts`; they follow the body, not the card).
 - The FACE rule changed: while a figure acts the face need not be visible; **while it talks the camera is on its front** (`talk: [[from, to]]`, `talkBeats`, lint FACETALK: body within 0.7 rad of the lens, MS or closer, head in the picture). Turn a figure between the two with `turns: [{ at, facing, dur }]`.
-- The camera follows what a figure does: `actBeats` (one framing per action, side chosen so the lens does not cross the set), `follow`, `profile`, `behind`, `front` (`engine/followcam.ts`). Lint: ACTFRAME, ACTS, CUTACT.
+- The camera follows what a figure does: `actBeats` (one framing per action, side chosen so the lens does not cross the set), `follow`, `profile`, `behind`, `front` (`engine/followcam.ts`). A follow is a FOLLOW beat of the narrator camera. Lint: ACTFRAME, ACTS.
 - `look` still keeps a figure within 0.9 rad of the lens; use `facing` (+ `turns`) for a figure whose back or profile is the point.

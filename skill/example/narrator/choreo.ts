@@ -1,4 +1,4 @@
-// CHOREOGRAPHY of the "starter" scaffold: what Ana and Ben DO in every shot (character.ts CharSpec, docs/staging.md).
+// CHOREOGRAPHY of the "narrator" scaffold: what Ana and Ben DO in every shot (character.ts CharSpec, docs/staging.md).
 // Pure data (no THREE calls except the held props of outfits.ts): `node motion.mjs .` loads this file and checks that nobody is frozen.
 // Frames are SHOT-LOCAL (0 = first frame of the shot). Positions are ground metres [x, y, z] of the world in build.ts (the path runs along z at x = 0, the camera looks toward -z).
 // `poses[].at` is the frame a gesture FINISHES (beat(wordFrame) = 4 frames before its word); `faces[].word` is the stressed word's frame.

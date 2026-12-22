@@ -6,12 +6,13 @@ grep -q 'EXAMPLE_CAST *= *true' src/outfits.ts 2>/dev/null && no "src/outfits.ts
 TOTAL=$(grep -oE 'export const TOTAL *= *[0-9]+' src/story.ts 2>/dev/null | grep -oE '[0-9]+$'); [ -n "$TOTAL" ] && ok "TOTAL = $TOTAL frames ($(python3 -c "print(round($TOTAL/30,1))") s)" || no "TOTAL not found in src/story.ts"
 PL=$(grep -oE 'place: *"[^"]+"' src/story.ts 2>/dev/null | sort -u | wc -l); NEED=$(python3 -c "import math;print(math.ceil(${TOTAL:-0}/30/float(\"${PLACES_SECONDS:-10}\")-1e-9))")
 [ "$PL" -ge "$NEED" ] && [ "$NEED" -gt 0 ] && ok "locations: $PL named places, need $NEED (1 per 10 s: 60 s = 6)" || no "locations: $PL named place(s) in src/story.ts, need at least $NEED (1 per 10 s of film: 60 s = 6; write place: \"<name>\" on every shot, docs/locations.md)"
-if grep -qE 'export +const +TAKE\b' src/story.ts 2>/dev/null; then   # one-take story (engine/onetake.ts): the swap lint must pass before a render is paid for (docs/camera.md "One take")
-  if [ -f takecheck.mjs ] && [ -f build.mjs ]; then
-    if node build.mjs . > /tmp/take_build.txt 2>&1 && node takecheck.mjs . > /tmp/take_out.txt 2>&1; then ok "one take: $(grep -E '^[0-9]+ places' /tmp/take_out.txt | head -1 | cut -c1-120)"
-    else no "one-take lint failed: $(grep -E '^(FAIL|[0-9]+ failure|takecheck)' /tmp/take_out.txt /tmp/take_build.txt 2>/dev/null | head -3 | cut -c1-240 | tr '\n' ' ') (node takecheck.mjs . for the list, docs/camera.md)"; fi
-  else no "takecheck.mjs or build.mjs missing: run tools/setup.sh again (the story exports TAKE, its lint cannot run)"; fi
-fi
+if grep -qE 'export +const +NARRATION\b' src/story.ts 2>/dev/null; then   # the narrator camera (engine/narrator.ts): every sentence has a beat, every beat a job and a reason (docs/narrator.md)
+  [ -s work/narrator.json ] && ok "narrator plan: work/narrator.json" || no "work/narrator.json missing: python3 narrate.py after timing.py (the NARRATE check needs the sentences of the voice)"
+  if [ -f motion.mjs ] && [ -f build.mjs ]; then
+    if node build.mjs . > /tmp/nar_build.txt 2>&1 && node motion.mjs . > /tmp/nar_out.txt 2>&1; then ok "narrator camera: $(grep -E '^NARRATOR' /tmp/nar_out.txt | head -1 | cut -c1-140)"
+    else MSG="$(grep -hE '^(NARRATE|JOB|WHY|JOBRUN|PAYOFF|REVEALHOLD|FACETALK|ACTFRAME|ACTS|JUMP|AXIS|OPEN|PLACES|STILL|BEATS)' /tmp/nar_out.txt 2>/dev/null | head -3 | cut -c1-240 | tr '\n' ' ')"; [ -z "$MSG" ] && MSG="$(tail -n 2 /tmp/nar_build.txt /tmp/nar_out.txt 2>/dev/null | grep -v '^==>' | cut -c1-200 | tr '\n' ' ')"; no "build or motion.mjs failed: $MSG(node build.mjs . && node motion.mjs . for the list, docs/narrator.md)"; fi
+  else no "motion.mjs or build.mjs missing: run tools/setup.sh again"; fi
+else no "src/story.ts exports no NARRATION: describe the camera by jobs, one beat per sentence (docs/narrator.md)"; fi
 if [ -f credits.mjs ]; then node credits.mjs . > /tmp/credits_out.txt 2>&1 && ok "$(grep '^CREDITS' /tmp/credits_out.txt)" || no "credits: $(grep -E '^(FAIL|CREDITS)' /tmp/credits_out.txt | head -3 | tr '\n' ' ')"; else no "credits.mjs missing: run tools/setup.sh again or copy tools/credits.mjs (CC BY props must be credited, docs/kit.md)"; fi
 for f in build.mjs render.mjs ci/plan.mjs ci/encode_chunk.sh ci/stitch.sh; do [ -f "$f" ] || no "missing $f"; done
 [ -f captions.py ] && [ -f fonts/ArchivoBlack-Regular.ttf ] && [ -s work/words.json ] && ok "captions: captions.py + font + work/words.json" || no "captions would be MISSING (captions.py, fonts/ArchivoBlack-Regular.ttf or work/words.json): the render only warns, it does not stop"

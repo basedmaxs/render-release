@@ -1,5 +1,5 @@
 # Picture timeline for the sounds. It is READ FROM THE PICTURE: TOTAL, the SHOTS (id, first frame, end frame, light, scene) and FLASH_AT come from src/story.ts of the project,
-# so the music and the mix always have the length of the film (docs/audio.md). Outside a project (no src/story.ts) it falls back to the kit scaffold "starter" (10 s, 2 shots).
+# so the music and the mix always have the length of the film (docs/audio.md). Outside a project (no src/story.ts) it falls back to the kit scaffold "narrator" (10 s, 2 shots).
 # Story-specific times (a hit, a whistle, a brake) do not belong here: they are cues in audio/cues.json (docs/audio.md).
 import os
 import re
@@ -8,7 +8,7 @@ FPS = 30
 HERE = os.path.dirname(os.path.abspath(__file__))
 _STORY = os.path.join(os.path.dirname(HERE), "src", "story.ts")
 
-# fallback = example/starter: (id, first frame, end frame, light, scene)
+# fallback = example/narrator: (id, first frame, end frame, light, scene)
 _STARTER = [(1, 0, 150, "day", "arrive"), (2, 150, 300, "day", "talk")]
 
 

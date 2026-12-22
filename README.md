@@ -3,7 +3,7 @@
 Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080×1920, 30 fps, 55-75 detik, dibuat dengan kode):
 
 1. **Server render di GitHub Actions.** Runner GitHub punya Chromium dan Whisper, sandbox tidak. Dari sini dijalankan render per potongan, pengecekan gambar (`stills`), pencocokan suara ke naskah (`timing`), render dunia dan properti kit, serta penerbitan MP4 jadi.
-2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v25.1**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
+2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v26**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
 
 ## Isi repo
 
@@ -12,46 +12,45 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `.github/workflows/` | enam workflow: `render`, `publish`, `support`, `textures`, `world`, `migrate` (tabel di bawah) |
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
-| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v25_1.skill`, ditambah `CHANGES.md` |
-| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v25_1.skill` (terbaru), `v24_3`, `v24_2` |
+| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v26.skill`, ditambah `CHANGES.md` |
+| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v26.skill` (terbaru), `v25_1`, `v24_3`, `v24_2` |
 | `images/` | gambar contoh untuk README ini (dari skill v24, gaya klasik) |
 
 `skill/ci/*.yml` dan `skill/tools/pbr_fetch.py` adalah salinan dari file yang aktif di `.github/workflows/` dan `tools/`. `python3 skill/tools/repo_sync.py status` membandingkan keduanya dengan hash blob git (lihat "Sinkronisasi").
 
-## Skill ricksmatch (v25.1)
+## Skill ricksmatch (v26)
 
-Dari ide atau rekaman suara menjadi MP4 vertikal, lewat percakapan: skill menyusun naskah, cast, rencana shot, render, musik, dan QA. Keluarannya 1080×1920, 30 fps, 55-75 detik, teks kata-demi-kata dibakar ke gambar, -14 LUFS, berbahasa Indonesia (bawaan) atau Inggris.
+Dari ide atau rekaman suara menjadi MP4 vertikal, lewat percakapan: skill menyusun naskah, cast, rencana kamera, render, musik, dan QA. Keluarannya 1080×1920, 30 fps, 55-75 detik, teks kata-demi-kata dibakar ke gambar, -14 LUFS, berbahasa Indonesia (bawaan) atau Inggris.
 
-- **Gaya bawaan: semi one take.** Film adalah deretan *leg* (satu lokasi tiap leg) yang direkam sebagai satu take tanpa dissolve dan crossfade. Pergantian lokasi disembunyikan kamera: tilt ke langit yang beranimasi (`sky`), pan cepat (`whip`), atau pilar yang menyapu lensa (`trigger`). Minimal 6 lokasi per 60 detik.
-- **Karakter berakting.** Orang kartun di atas kerangka 3D (cast foziscribe: 53 nama pakaian menurut era, 33 topi, 20 wajah, 22 pose). Mereka menyapu, memanjat, menyetir, berlari, memalu, menggali; kamera mengikuti aksi dan pindah ke depan wajah siapa pun yang sedang bicara.
-- **Kamera "pindah, mendarat, tahan"** yang mendarat sebelum kata penting, dengan rack focus dan handheld yang sangat halus.
+- **Kamera narator aktif (bawaan).** Kamera adalah narator kedua: suara mengatakan apa yang terjadi, kamera menentukan ke mana penonton melihat dan apa yang mereka rasakan, dan sudah tiba 8-15 frame sebelum kata kuncinya. Setiap kalimat narasi mendapat satu beat dengan **job** dan **alasan**: `ESTABLISH`, `POINT` (rack focus ke benda yang disebut), `FOLLOW`, `COMPARE`, `REVEAL`, `REACT`, `EXPLAIN`, `ESCALATE`, `PAYOFF`. Opsi `tone` ("awe" atau "small") membuat sudut lensa ikut berkomentar.
+- **Dari suara ke kamera.** `narrate.py` memecah suara per kalimat dan mengusulkan job serta kata kuncinya (`work/NARRATION.md`); `node motion.mjs .` memeriksa kamera terhadap kalimat itu (`NARRATE`, `JOB`, `WHY`, `JOBRUN`, `PAYOFF`, `REVEALHOLD`).
+- **Pergantian lokasi** lewat preset (`via`: dissolve, match cut, push-through, follow); tata bahasa cut (`OPEN`, `JUMP`, `AXIS`, `PUSH`, `RHYTHM`) tetap dicek. Minimal 6 lokasi per 60 detik.
+- **Karakter berakting.** Orang kartun di atas kerangka 3D (cast foziscribe: 53 nama pakaian menurut era, 33 topi, 20 wajah, 22 pose). Mereka menyapu, memanjat, menyetir, berlari, memalu, menggali.
 - **Dunia 3D dengan permukaan PBR** yang digambar kode (batu, kerikil, papan, tanah, plester, genteng, logam), tujuh tempat siap pakai (ngarai, aula singgasana, halaman istana, laut badai, aula stasiun, dek kapal, dapur kapal), dan teks di dalam dunia (spanduk, papan nama, koran).
 - **Suara orisinal.** Musik dan efek suara disintesis kode: tanpa rekaman, tanpa unduhan, tanpa kredit.
-- **QA terukur.** `node motion.mjs .` memeriksa koreografi dan kamera (`FACETALK`, `ACTFRAME`, `ACTS`, `CUTACT`, `CUTS`) dan `node takecheck.mjs .` memeriksa take.
 
-Gaya klasik (banyak shot dengan cut dan dissolve) hanya dipakai kalau diminta, lewat scaffold `starter`. Riwayat lengkap ada di [`skill/CHANGES.md`](skill/CHANGES.md).
+Riwayat lengkap ada di [`skill/CHANGES.md`](skill/CHANGES.md).
 
 ## Memakai skill
 
-Pasang `skill-releases/ricksmatch_v25_1.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
+Pasang `skill-releases/ricksmatch_v26.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
 
 ```bash
-bash skill/tools/setup.sh ./proyek            # scaffold semitake (bawaan; cast contoh, tulis cast sendiri)
-bash skill/tools/setup.sh ./proyek starter    # gaya klasik: banyak shot, cut, dissolve
+bash skill/tools/setup.sh ./proyek            # scaffold narrator (bawaan; cast contoh, tulis cast sendiri)
 bash skill/tools/setup.sh ./proyek sets       # kerangka pengembangan set/dunia, tanpa cast
-bash skill/tools/setup.sh ./proyek onetake    # enam lokasi dalam satu take, tanpa cast
 cd proyek
+python3 timing.py suara.mp3 naskah.txt --out work   # setelah rekaman suara siap
+python3 narrate.py                            # rencana narator: satu job kamera per kalimat (work/NARRATION.md)
 ALLOW_EXAMPLE_CAST=1 node build.mjs .         # build (cast contoh hanya boleh untuk uji kit)
-node selftest.mjs .                           # 54 tes
-node motion.mjs .                             # cek koreografi dan kamera (satu detik, tanpa browser)
-node takecheck.mjs .                          # cek take: sky, whip, trigger
+node selftest.mjs .                           # 65 tes
+node motion.mjs .                             # cek koreografi, kamera, dan narator (tanpa browser)
 node render.mjs stills 30,200                 # gambar uji (butuh Chromium)
 python3 camera_compare.py out/short.mp4       # bandingkan kamera dengan referensi
 ```
 
 Untuk cerita sungguhan, tulis `src/outfits.ts` sendiri dan set `EXAMPLE_CAST = false`; tanpa itu `build.mjs` dan `render.mjs` berhenti. Butuh Node 22.13+, Python 3, ffmpeg, dan Chromium untuk Playwright.
 
-Dokumen ada di `skill/docs/`, satu halaman per tahap. Mulai dari `semitake.md` (gaya film, akting, kamera yang mengikuti, langit beranimasi), lalu `story-layer.md` (berkas cerita), `characters.md` (cast), `staging.md` (koreografi), `camera.md` (kamera), dan `github-support.md` (alur GitHub).
+Dokumen ada di `skill/docs/`, satu halaman per tahap. Mulai dari `narrator.md` (kamera narator aktif), lalu `story-layer.md` (berkas cerita), `characters.md` (cast), `acts.md` (karakter berakting), `staging.md` (koreografi), `camera.md` (preset kamera dan tata bahasa cut), dan `github-support.md` (alur GitHub).
 
 ## Workflow
 
@@ -94,9 +93,10 @@ python3 skill/tools/repo_sync.py push --yes -m "pesan"
 
 ## Riwayat dan galeri
 
+- **v26:** kamera narator aktif menggantikan gaya semi one take (`narrate.py`, job per kalimat, lint `NARRATE` dan kawan-kawannya).
 - **v25.1:** `SKILL.md` diringkas dari 15 KB menjadi 5,8 KB tanpa mengubah mesin, alat, audio, maupun workflow.
-- **v25:** gaya semi one take, karakter yang berakting, kamera yang mengikuti dan menghadap pembicara, langit beranimasi antar lokasi.
-- **v24.3:** enam lokasi dalam satu take (`engine/places.ts`, `engine/onetake.ts`).
+- **v25:** gaya semi one take (dihapus di v26), karakter yang berakting, kamera yang mengikuti dan menghadap pembicara.
+- **v24.3:** enam lokasi dalam satu take (`engine/places.ts`; `onetake.ts` dihapus di v26).
 - **v24.2:** rack focus, preset pergantian lokasi, handheld halus.
 - **v24.1:** tata bahasa kamera yang dicek (`motion.mjs`, `camera_compare.py`).
 - **v24.0:** cast foziscribe.

@@ -1,4 +1,4 @@
-// World of the "starter" scaffold (real look only): a quiet meadow, two shots, day. update(id, f, camera, scene) poses the camera,
+// World of the "narrator" scaffold (real look only): a quiet meadow, two shots, day. update(id, f, camera, scene) poses the camera,
 // aims the shadow-casting sun, sets sky / fog / grade from REAL_PRESET[shot.light] and places the cast. Pure function of (id, f).
 // Contract with main.js: World.root, World.update(...) -> look target, World.lastSun, World.light; loadKit() is optional (this world needs none).
 import * as THREE from "three";

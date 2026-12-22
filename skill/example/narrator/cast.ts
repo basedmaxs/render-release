@@ -1,4 +1,4 @@
-// Characters of the "starter" scaffold: stage() hands the cards of one frame to the world. The people are in outfits.ts (who they are), the acting in choreo.ts (what they do);
+// Characters of the "narrator" scaffold: stage() hands the cards of one frame to the world. The people are in outfits.ts (who they are), the acting in choreo.ts (what they do);
 // the card machinery (canvas pool, lit cards, effect cards, held props) is engine/cardstage.ts and character.ts, shared by every story.
 import * as THREE from "three";
 import { SHOTS } from "./story";

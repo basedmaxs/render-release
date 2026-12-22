@@ -80,8 +80,8 @@ try {
     const pc = PM.physCheck('x', (f) => 40 * (f / 30) - 0.5 * 4 * (f / 30) ** 2, 0, 90, 30);
     t('physCheck flags a 4 m/s2 stop and a 144 km/h train', pc.rows.some((r) => r.flags.some((x) => x.includes('harder than anything'))) && pc.rows.some((r) => r.flags.some((x) => x.includes('steam train'))));
   }
-  // ---- v25 SEMI ONE TAKE: actions, turns, the camera that follows and goes to the front of a speaker, the animated sky (engine/actions.ts, followcam.ts, skymix.ts, onetake.ts)
-  { const A = await imp('actions.js'), F = await imp('followcam.js'), SM = await imp('skymix.js'), O = await imp('onetake.js');
+  // ---- ACTING: actions, turns, the camera that follows and goes to the front of a speaker (engine/actions.ts, followcam.ts)
+  { const A = await imp('actions.js'), F = await imp('followcam.js');
     const act = (kind, extra = {}) => ({ ...base, alive: false, acts: [{ kind, from: 0, to: 120, ...extra }] }), at = (spec, f) => K.castAt(spec, f, cam);
     t('actions: every kind is a pure function of the frame (same frame, same body)', A.ACT_KINDS.length === 10 && A.ACT_KINDS.every((k) => at(act(k, { rise: 1, shots: [30] }), 40).key === at(act(k, { rise: 1, shots: [30] }), 40).key));
     t('actions: a sweep moves the hands from frame to frame (a loop), and fades in and out at the ends of its window', at(act('sweep'), 20).key !== at(act('sweep'), 26).key && A.actAt([{ kind: 'sweep', from: 0, to: 100 }], 0).w < 0.3 && A.actAt([{ kind: 'sweep', from: 0, to: 100 }], 50).w === 1 && A.actAt([{ kind: 'sweep', from: 0, to: 100 }], 100) === null);
@@ -96,19 +96,33 @@ try {
     const clm = { ...base, id: 'cl', position: [0, 0, 1.25], facing: Math.PI, acts: [{ kind: 'climb', from: 0, to: 120, rise: 3 }] }, ab = F.actBeats(0, [clm]), c0 = ab[0].s(10), c1 = ab[0].s(110);
     t('actBeats + follow: the lens rises with the climber and stays on the side it was picked for', ab.length === 1 && c1.pos[1] > c0.pos[1] + 1.5 && c1.look[1] > c0.look[1] + 1.5 && Math.sign(c0.pos[2] - 1.25) === Math.sign(c1.pos[2] - 1.25), `lens y ${c0.pos[1].toFixed(1)} -> ${c1.pos[1].toFixed(1)}`);
     t('pickSide: a profile takes the side nearer to the +z audience, whichever way the figure faces', F.pickSide(F.figure({ ...base, facing: Math.PI / 2 }, 0), { rel: 80, dist: 3 }, 0) === -1 && F.pickSide(F.figure({ ...base, facing: -Math.PI / 2 }, 0), { rel: 80, dist: 3 }, 0) === 1);
-    // the sky: mixPreset is A at k = 0, B at k = 1 and halfway between; a morph window is sky-only and continuous
-    const PA = { exposure: 1, sunCol: '#000000', vig: [0, 2], cloud: { cover: 0.4 }, tone: 'x' }, PB = { exposure: 3, sunCol: '#ffffff', vig: [1, 4], cloud: { cover: 0.8 }, tone: 'y', vol: { gain: 2 } }, mid = SM.mixPreset(PA, PB, 0.5);
-    t('mixPreset: A at 0, B at 1, halfway between; colours blend in RGB, the volumetric sun fades in, names take the nearer end', SM.mixPreset(PA, PB, 0).exposure === 1 && SM.mixPreset(PA, PB, 1).exposure === 3 && mid.exposure === 2 && mid.sunCol === '#808080' && mid.vig[1] === 3 && Math.abs(mid.cloud.cover - 0.6) < 1e-9 && Math.abs(mid.vol.gain - 1) < 1e-9 && SM.mixPreset(PA, PB, 0.2).tone === 'x');
-    const lg = (light, sun, link, extra = {}) => ({ place: light + sun[1], at: [0, 0, 0], light, sun, frames: 120, beats: (a) => [{ word: a, s: () => ({ pos: [0, 2, 10], look: [0, 1.5, 0], fov: 50 }) }], link, ...extra });
-    const take = O.buildTake([lg('day', [200, 45], { kind: 'sky' }), lg('golden', [200, 12], undefined)]), w = take.wins[0], k0 = take.skyAt(w.f0), k1 = take.skyAt(w.f1 - 1), kS = take.skyAt(120);
-    t('sky morph: the legs differ, so the sky is animated inside a window of 8+ frames that holds the swap, from A (k 0) to B (k 1)', take.swaps[0].morph && w.f1 - w.f0 >= 8 && w.f0 <= 119 && w.f1 > 120 && k0.k === 0 && k1.k === 1 && kS.k > 0.2 && kS.k < 0.8 && take.skyAt(w.f0 - 1) === null && take.skyAt(w.f1) === null, `window ${w.f0}-${w.f1 - 1}`);
-    t('sky morph: the sun slides from A to B while the sky changes (45 -> 12 degrees up)', k0.sun[1] === 45 && k1.sun[1] === 12 && kS.sun[1] < 45 && kS.sun[1] > 12);
-    const same = O.buildTake([lg('day', [200, 45], { kind: 'sky' }), lg('day', [200, 45], undefined)]);
-    t('sky morph: identical legs do not morph (the classic pixel-identical sky swap)', !same.swaps[0].morph && same.skyAt(120) === null);
-    const lt = SM.lightingAt({ SHOTS: take.SHOTS, skyAt: take.skyAt }, 1, 120, { day: { ...PA, cloud: { cover: 0.4 }, fogDensity: 1 }, golden: { ...PB, cloud: { cover: 0.8 }, fogDensity: 1 } });
-    t('lightingAt: inside the window it returns the blend and the sun in between, outside the shot\'s own preset', lt.k > 0.2 && lt.k < 0.8 && lt.P.exposure > 1 && lt.P.exposure < 3 && SM.lightingAt({ SHOTS: take.SHOTS, skyAt: take.skyAt }, 1, 10, { day: { ...PA, cloud: { cover: 0.4 }, fogDensity: 1 }, golden: PB }).k === 0);
-    const bad1 = O.lintTake(O.buildTake([lg("day", [200, 45], { kind: "sky", morph: false }), lg("golden", [200, 12], undefined)]), {}, 30);
-    t('lint SKYSAME: `morph: false` with different legs is a failure (the ground would pop)', JSON.stringify(bad1).includes('SKYSAME'));
+  }
+  // ---- NARRATOR (v26): jobs, say(), compare(), escalate(), describe(), the lint (engine/narrator.ts, docs/narrator.md)
+  { const N = await imp('narrator.js'), LH = await imp('landhold.js'), P = [0, 1.5, 0], ok3 = (v) => v.length === 3 && v.every(Number.isFinite);
+    const b = (job, word, extra = {}) => N.say(job, { word, why: 'a good reason', subject: P, ...extra });
+    const lint = (rows, sents = []) => N.lintNarration(rows, sents), has = (r, code, fail) => r.some((x) => x.code === code && (fail === undefined || x.fail === fail)), fails = (r) => r.filter((x) => x.fail);
+    const clean = [b('ESTABLISH', 0), b('POINT', 40), b('REVEAL', 140), b('REACT', 200), b('PAYOFF', 260)];
+    t('narrator: nine jobs, every one builds a camera with finite pos, look and fov at its landing frame', N.JOB_NAMES.length === 9 && N.JOB_NAMES.every((j) => { const bt = b(j, 100), c = bt.s(100); return ok3(c.pos) && ok3(c.look) && Number.isFinite(c.fov) && bt.job === j; }));
+    t('narrator: an unknown job and a beat without a target throw at build time (not at render time)', (() => { let n = 0; try { N.say('DANCE', { word: 1, why: 'x' }); } catch { n++; } try { N.say('POINT', { word: 1, why: 'x' }); } catch { n++; } return n === 2; })());
+    t('narrator: POINT racks the focus onto its object by default; your own focus wins', JSON.stringify(b('POINT', 50, { object: [2, 1, 3], subject: undefined }).focus) === '[2,1,3]' && JSON.stringify(b('POINT', 50, { focus: [9, 9, 9] }).focus) === '[9,9,9]');
+    t('narrator: a REVEAL glides long (45 frames by default), a plain beat uses the landhold default', b('REVEAL', 100).dur === 45 && b('POINT', 100).dur === undefined);
+    t('narrator: tone awe puts the lens at the worm\'s-eye height, tone small above the subject', b('POINT', 90, { tone: 'awe' }).s(90).pos[1] < 0.6 && b('POINT', 90, { tone: 'small' }).s(90).pos[1] > 3.5);
+    { const cp = N.compare([0, 1.4, 8], [-2, 1, 0], [2, 1, 0], 60, 120, 'two against each other');
+      t('compare: two COMPARE beats from one lens position, the look point swings from A to B', cp.length === 2 && cp.every((x) => x.job === 'COMPARE') && cp[0].s(60).pos.join() === cp[1].s(120).pos.join() && cp[0].s(60).look[0] === -2 && cp[1].s(120).look[0] === 2); }
+    { const es = N.escalate(P, [40, 80, 120], 'pressure rising'), d = (bt, f) => Math.hypot(...bt.s(f).pos.map((v, i) => v - P[i]));
+      t('escalate: each beat is tighter than the one before and more tilted', es.length === 3 && d(es[1], 80) < d(es[0], 40) && d(es[2], 120) < d(es[1], 80) && es[2].s(120).roll > es[0].s(40).roll); }
+    { const rows = N.describe(2, [b('ESTABLISH', 150), b('POINT', 200, { dur: 20 })], 150);
+      t('describe: the first beat is in place at the first frame of the shot; later beats land LEAD frames before their word, glide `dur` frames earlier', rows[0].land === 150 && rows[0].first && rows[1].land === 200 - LH.LEAD && rows[1].glide === rows[1].land - 20 && rows[1].shot === 2); }
+    t('jobOf: a shot made only of REACT / PAYOFF is still (no hand-held); any other mix takes the first job; REACT counts as a still job', N.jobOf([b('REACT', 5), b('PAYOFF', 60)]) === 'PAYOFF' && N.jobOf([b('ESTABLISH', 0), b('PAYOFF', 60)]) === 'ESTABLISH' && H.handAmount({ job: N.jobOf([b('REACT', 5)]) }) === 0 && H.handAmount({ job: 'POINT' }) === 1);
+    const R = (beats, shot = 1) => N.describe(shot, beats, 0), S = (id, start, end, key, text = 'a sentence') => ({ id, text, start, end, key });
+    t('lint: a film with the right order (ESTABLISH ... REVEAL ... PAYOFF) and a beat for every sentence has no failure', fails(lint(R(clean), [S(1, 0, 30, 0), S(2, 31, 100, 40), S(3, 101, 180, 140), S(4, 181, 240, 200), S(5, 241, 300, 260)])).length === 0);
+    t('lint WHY: a beat without a reason is a failure', has(lint(R([b('ESTABLISH', 0), N.say('POINT', { word: 40, why: '', subject: P }), b('PAYOFF', 100)])), 'WHY', true));
+    t('lint JOBRUN: the same job three times in a row fails; ESCALATE and COMPARE may repeat', has(lint(R([b('ESTABLISH', 0), b('POINT', 40), b('POINT', 80), b('POINT', 120), b('PAYOFF', 160)])), 'JOBRUN', true) && !has(lint(R([b('ESTABLISH', 0), ...N.escalate(P, [40, 80, 120], 'rising'), b('PAYOFF', 160)])), 'JOBRUN'));
+    t('lint PAYOFF: the film must end on a PAYOFF; FIRST (not ESTABLISH) is only a warning', has(lint(R([b('ESTABLISH', 0), b('POINT', 40)])), 'PAYOFF', true) && has(lint(R([b('POINT', 0), b('PAYOFF', 60)])), 'FIRST', false));
+    t('lint REVEALHOLD: a REVEAL needs 20+ frames of hold after the beat before it lands in the same shot; the first beat of a shot is exempt', has(lint(R([b('ESTABLISH', 0), b('POINT', 40), b('REVEAL', 80), b('PAYOFF', 160)])), 'REVEALHOLD', true) && !has(lint(R(clean)), 'REVEALHOLD') && !has(lint(R([b('REVEAL', 0), b('PAYOFF', 60)])), 'REVEALHOLD'));
+    t('lint NARRATE: a sentence with no beat fails; a beat that arrives 15+ frames after the key word is a warning; a beat inside the sentence passes', has(lint(R(clean), [S(1, 1000, 1100, 1050, 'nobody films me')]), 'NARRATE', true) && has(lint(R([b('ESTABLISH', 0), b('POINT', 90), b('PAYOFF', 200)]), [S(1, 60, 150, 62)]), 'NARRATE', false) && !has(lint(R(clean), [S(1, 30, 80, 40)]), 'NARRATE'));
+    t('lint STALE: a long silence of the camera inside one shot is a warning (4.5 s)', has(lint(R([b('ESTABLISH', 0), b('POINT', 200), b('PAYOFF', 260)])), 'STALE', false));
+    t('summary: counts the jobs', N.summary(R(clean)) === '5 camera beats: ESTABLISH 1, POINT 1, REVEAL 1, REACT 1, PAYOFF 1');
   }
 } catch (e) { console.log('selftest: cannot run (' + e.message + '). Run node build.mjs . first.'); bad++; }
 fs.rmSync(tmp, { recursive: true, force: true }); process.exit(bad ? 1 : 0);

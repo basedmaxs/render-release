@@ -2,15 +2,13 @@
 //   { kind: "dissolve", frames? }   a 6-8 frame cross-fade (the default for a place or time change)
 //   { kind: "match", a, b }         MATCH CUT: a hard cut where the last frame of A and the first frame of B show the same shape in the same place on screen: object a (in A) -> object b (in B)
 //   { kind: "push", a, b, frames? } PUSH-THROUGH: A pushes into the surface `a` until it fills the frame, B starts on the surface `b` and pulls away from it: a 2-frame overlap on the swap
-//   { kind: "sky" | "whip" | "trigger" }  (v24.3) the camera hides the swap: tilt into the sky, whip pan, or a pillar wiping past the lens. Built by buildTake() in engine/onetake.ts, not by hand
 //   { kind: "follow" }              the camera FOLLOWS something out of one place into the next: both shots use the SAME camera function (track()), the cut is invisible
 // `matchCut`, `pushInto` and `pullFrom` build the camera moves; `layersFrom` turns the `via` of the shots into the layers main.js blends. tools/motion.mjs checks all four (docs/camera.md).
 import { Cam, CamFn, Ease, Shot, V3, easeFn } from "./camera";
 
 export type P = V3 | ((f: number) => V3);
 export type Via = { kind: "dissolve"; frames?: number } | { kind: "match"; a: V3; b: V3 } | { kind: "push"; a: P; b: P; frames?: number } | { kind: "follow" }
-  // v24.3 one take (engine/onetake.ts): hidden swaps, ONE render slot, no cross-fade (xfadeOf ignores them)
-  | { kind: "sky"; pitch?: number } | { kind: "whip"; dir?: 1 | -1 } | { kind: "trigger"; dir?: 1 | -1 };
+;
 export const DISSOLVE_FRAMES = 6, PUSH_OVERLAP = 2;
 
 const at = (p: P, f: number): V3 => (typeof p === "function" ? p(f) : p);

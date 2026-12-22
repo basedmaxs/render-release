@@ -1,12 +1,12 @@
-// FOLLOW CAMERA (v25, semi one take): a camera that stays with a character instead of cutting around it.
+// FOLLOW BUILDING BLOCKS (the narrator's FOLLOW and REACT jobs, docs/narrator.md): a camera that stays with a character.
 //   - while a character ACTS (sweeps, climbs, drives, shoots, runs ...) the camera tracks it from the side, from behind or over the shoulder: the face need not be visible
 //   - the moment a character TALKS (CharSpec.talk) the camera glides to the FRONT of the speaker and frames the face (talkBeats)
 // Everything is a pure function of the frame, built on the same CharSpec the choreography uses (choreo.ts), so the camera follows what castAt() draws.
 //
-//   beats: (a) => mergeBeats(actBeats(a, [ANA]), talkBeats(a, [ANA, BEN]))          // `a` = the first frame of the leg; CharSpec frames are leg-local
+//   beats: (a) => mergeBeats(actBeats(a, [ANA]), talkBeats(a, [ANA, BEN]))          // `a` = the first frame of the shot; CharSpec frames are shot-local
 //   or by hand: { word: a + 40, s: follow(figure(ANA, a), { rel: 90, dist: 3.2 }) }
 //
-// Frame conventions: a camera function receives the ABSOLUTE frame; a CharSpec works in leg-local frames; `figure(spec, a)` converts.
+// Frame conventions: a camera function receives the ABSOLUTE frame; a CharSpec works in shot-local frames; `figure(spec, a)` converts.
 // Azimuth: radians around Y, 0 = +z (the same compass as CharSpec.facing and turnTo()).
 import type { CamFn, V3 } from "./camera";
 import type { Beat } from "./landhold";
@@ -22,7 +22,7 @@ const wrap = (a: number) => atan2(sin(a), cos(a));
 const dir = (az: number): V3 => [sin(az), 0, cos(az)];
 const rad = (d: number) => (d * PI) / 180;
 
-/** where a character is at a leg-local frame: position (with the height of a climb), the way it faces and whether it moves */
+/** where a character is at a shot-local frame: position (with the height of a climb), the way it faces and whether it moves */
 export const figureAt = (s: CharSpec, lf: number): Fig => {
   const p = s.position, w = s.walk;
   let x = p[0], z = p[2], moving = false, heading = facingAt(s, lf), speed = 0;
@@ -36,7 +36,7 @@ export const figureAt = (s: CharSpec, lf: number): Fig => {
   }
   return { pos: [x, p[1] + riseAt(s.acts, lf), z], face: heading, heading, moving, speed };
 };
-/** the figure of a CharSpec as a function of the ABSOLUTE frame, for a leg that starts at frame `a` */
+/** the figure of a CharSpec as a function of the ABSOLUTE frame, for a shot that starts at frame `a` */
 export const figure = (s: CharSpec, a: number): FigFn => (f) => figureAt(s, f - a);
 
 /** an angle smoothed over the past: a pure function of the frame (it replays the last `n` frames), so a figure that stops walking and turns does not make the lens jump */
@@ -90,7 +90,7 @@ export const ACT_CAM: Record<ActKind, FollowOpt & { note: string }> = {
   carry: { rel: 40, dist: 3.4, h: 1.4, fov: 40, lookH: 1.1, lead: 0.3, note: "a front 3/4 that walks back in front of the carrier" },
   throw: { rel: 90, dist: 3.6, h: 1.4, fov: 42, lookH: 1.2, lead: 0.6, note: "a profile: the windup, the release and where it goes" },
 };
-/** which SIDE of the figure the lens takes (+1 / -1 times `rel`): the one that puts the lens nearer to `toward` (default: far out on the +z side, the side the opening camera of a leg is on by convention).
+/** which SIDE of the figure the lens takes (+1 / -1 times `rel`): the one that puts the lens nearer to `toward` (default: far out on the +z side, the side the opening camera of a shot is on by convention).
  *  Without it a profile can swing to the far side of the scene and the lens flies through the set to get there. Decided once, at frame `f`, so the side never flips during a follow. */
 export const pickSide = (fig: FigFn, o: FollowOpt, f: number, toward?: V3): 1 | -1 => {
   const me = fig(f), rel = rad(o.rel ?? 90), dist = o.dist ?? 3.2, t = toward ?? [me.pos[0], 0, me.pos[2] + 1000];
@@ -100,8 +100,8 @@ export const pickSide = (fig: FigFn, o: FollowOpt, f: number, toward?: V3): 1 | 
 };
 export const mergeBeats = (...lists: Beat[][]): Beat[] => lists.flat().sort((p, q) => p.word - q.word);
 
-/** one beat per action of every character: the lens lands LEAD frames before the action starts and then FOLLOWS the figure while it acts. `a` = first frame of the leg; override a framing per character id: opt[id][kind] */
-export const actBeats = (a: number, chars: CharSpec[], opt: { dur?: number; frames?: Record<string, Partial<Record<ActKind, FollowOpt>>>; only?: string[]; /** the side of the scene the lens stays on (a point): default far out on +z; give the opening camera's side if it is elsewhere */ toward?: V3; /** no beat before this many frames into the leg: the leg opens on a framing of your own (an establishing wide) */ after?: number } = {}): Beat[] => {
+/** one beat per action of every character: the lens lands LEAD frames before the action starts and then FOLLOWS the figure while it acts. `a` = first frame of the shot; override a framing per character id: opt[id][kind] */
+export const actBeats = (a: number, chars: CharSpec[], opt: { dur?: number; frames?: Record<string, Partial<Record<ActKind, FollowOpt>>>; only?: string[]; /** the side of the scene the lens stays on (a point): default far out on +z; give the opening camera's side if it is elsewhere */ toward?: V3; /** no beat before this many frames into the shot: the shot opens on a framing of your own (an establishing wide) */ after?: number } = {}): Beat[] => {
   const out: Beat[] = [];
   for (const c of chars) {
     if (opt.only && !opt.only.includes(c.id)) continue;
@@ -128,5 +128,5 @@ export const talkBeats = (a: number, chars: CharSpec[], opt: { dist?: number; h?
   });
 };
 
-/** the actions of every figure that are playing at leg-local frame `lf` (for the lints): [{ who, kind }] */
+/** the actions of every figure that are playing at shot-local frame `lf` (for the lints): [{ who, kind }] */
 export const actingAt = (chars: CharSpec[], lf: number) => chars.flatMap((c) => { const h = actAt(c.acts as ActKey[] | undefined, lf); return h ? [{ who: c.id, kind: h.key.kind }] : []; });

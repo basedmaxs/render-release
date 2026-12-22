@@ -1,6 +1,6 @@
 # Visual modes (explainer looks per shot)
 
-Seven optional modes (plus one camera effect, `MOTION_BLUR`) that make a danger, a mechanism, a cost or a feeling visible. They are declared in `story.ts` as `MODES: ModeSpec[]` and implemented by `engine/modes.ts` (copied to `src/` by `setup.sh`). No `MODES` export = the file costs nothing. The old `modes` sampler example was removed; copy the snippets below into `story.ts` (tested on the former `kereta` scaffold, whose world code `starter/world.ts` keeps: PERCEPTION_FX, TIMELAPSE, MICRO_FLOW, SCALE, MOTION_BLUR and HIGHLIGHT with a missing target all render; a missing target only warns).
+Seven optional modes (plus one camera effect, `MOTION_BLUR`) that make a danger, a mechanism, a cost or a feeling visible. They are declared in `story.ts` as `MODES: ModeSpec[]` and implemented by `engine/modes.ts` (copied to `src/` by `setup.sh`). No `MODES` export = the file costs nothing. The old `modes` sampler example was removed; copy the snippets below into `story.ts` (tested on the former `kereta` scaffold, whose world code `narrator/world.ts` keeps: PERCEPTION_FX, TIMELAPSE, MICRO_FLOW, SCALE, MOTION_BLUR and HIGHLIGHT with a missing target all render; a missing target only warns).
 
 | mode | use it for | how it is drawn |
 |---|---|---|
@@ -100,7 +100,7 @@ import { lapse, lapseSun } from "./modes";
 ```
 `world.sun` moves the sun over `a`..`b`, so shadows, sky, clouds and the ambient light follow. `az0 / az1 / elMax / elMin` are world-absolute degrees like `ShotDef.sun` (pick an arc that goes through your windows). `ease` is `linear` / `in` / `out` / `inout` (default `inout`). Progress is clamped (0 before `a`, 1 after `b`) so nothing jumps inside the shot; the next shot goes back to its own `ShotDef.sun`. Keep the shot in ONE light preset.
 
-Wiring: `main.js` calls `timelapseAt()` every frame and sets `world.sunOverride` (sun az / el) and `world.lapse` (0..1, eased) before `World.update()`. your world reads `sunOverride` where it builds the sun (`example/starter/world.ts` does), and `world.lapse` is yours for water level, a crowd, a door. A World without a `sunOverride` field (a world with a camera-relative sun) logs a console warning and keeps the frozen sun: add the field and `const sv = this.sunOverride ?? s.sun` as `example/starter/world.ts` does.
+Wiring: `main.js` calls `timelapseAt()` every frame and sets `world.sunOverride` (sun az / el) and `world.lapse` (0..1, eased) before `World.update()`. your world reads `sunOverride` where it builds the sun (`example/narrator/world.ts` does), and `world.lapse` is yours for water level, a crowd, a door. A World without a `sunOverride` field (a world with a camera-relative sun) logs a console warning and keeps the frozen sun: add the field and `const sv = this.sunOverride ?? s.sun` as `example/narrator/world.ts` does.
 
 **In the story / world code:** drive anything else with `lapse(f, a, b)` (0..1) and `lapseSun(u)` (sun az/el for a sunrise-to-sunset arc, stay inside one light preset): water level, a door opening, a crowd filling in. Use the same `a` / `b` as the spec so the shadows and the object agree.
 

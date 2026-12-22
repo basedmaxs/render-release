@@ -121,7 +121,7 @@ export const contact = (x: number, y: number, z: number, sc = 1): FxPlace => ({ 
 /** stage() for a story whose characters are CharSpec lists: SCENES[sceneOfShot(shot)] (choreo.ts) played in SHOT-LOCAL frames, drawn from where the camera is. Every standing figure gets a contact shadow. */
 export const stageScene = (id: number, t: number, camPos: THREE.Vector3, shots: { a: number; at?: [number, number, number] }[], scenes: Record<string, CharSpec[]>, sceneOf: (s: any) => string): Stage => {
   const out: Stage = { places: [], fx: [], held: [] }, s = shots[id - 1], lf = Math.round(t * FPS) - s.a;
-  // v25: a shot may carry `at` (the island of its place, engine/onetake.ts): the choreography stays in the place's OWN metres, the cards are put on the island
+  // v25: a shot may carry `at` (the island of its place, engine/places.ts): the choreography stays in the place's OWN metres, the cards are put on the island
   const off = s.at ?? [0, 0, 0], cam = { x: camPos.x - off[0], y: camPos.y - off[1], z: camPos.z - off[2] };
   for (const spec of scenes[sceneOf(s)] ?? []) {
     const c = castAt(spec, lf, cam), [w, h, k] = tier(Math.hypot(cam.x - c.x, cam.y - (c.y + 1.1 * c.scale), cam.z - c.z) / c.scale);

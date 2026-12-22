@@ -1,11 +1,11 @@
-// The cast of the "starter" scaffold: who the characters are and what they hold. KIT EXAMPLE: write the cast of YOUR story (work/PLAN.md cast table, docs/characters.md),
+// The cast of the "narrator" scaffold: who the characters are and what they hold. KIT EXAMPLE: write the cast of YOUR story (work/PLAN.md cast table, docs/characters.md),
 // then set EXAMPLE_CAST = false: build.mjs / render.mjs stop while it is true. People come from engine/wardrobe.ts (pick the names of your story's era, change pieces with `wear`).
 import * as THREE from "three";
 import type { CastName, Wear, Held } from "./character";
 
 /** the cast below is the kit's EXAMPLE cast: write the characters of your own story, then set this to false */
 export const EXAMPLE_CAST = true;
-if (EXAMPLE_CAST) console.warn("starter/outfits.ts is still the kit's example cast (ANA, BEN). Write the characters of YOUR story (work/PLAN.md cast table, docs/characters.md), then set EXAMPLE_CAST = false.");
+if (EXAMPLE_CAST) console.warn("narrator/outfits.ts is still the kit's example cast (ANA, BEN). Write the characters of YOUR story (work/PLAN.md cast table, docs/characters.md), then set EXAMPLE_CAST = false.");
 
 // Two placeholders: write who YOUR people are (one identifying accessory each, a different body colour each).
 export const ANA: { who: CastName; wear: Wear } = { who: "woman", wear: { body: "#f08a2c", stripes: "#ffe95c", hat: "hardhat", hatColor: "#f6c21c", hair: "bob" } };

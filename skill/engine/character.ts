@@ -44,7 +44,7 @@ export type CharSpec = {
 };
 
 /** facing (radians around Y) that points a character standing at `from` [x, z] at the point `to` [x, z] */
-/** the facing of a figure at a leg-local frame: `facing`, then every `turns` key in order (the shortest way round) */
+/** the facing of a figure at a shot-local frame: `facing`, then every `turns` key in order (the shortest way round) */
 export const facingAt = (s: { facing?: number; turns?: { at: number; facing: number; dur?: number }[] }, frame: number): number => {
   let f = s.facing ?? 0;
   for (const k of [...(s.turns ?? [])].sort((a, b) => a.at - b.at)) {

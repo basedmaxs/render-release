@@ -1,6 +1,6 @@
 # Realism (v18.8): shiny metal and real-world physics
 
-> Direction (v24.4): places that are looked at use real PBR surfaces (`docs/pbr.md`, `docs/detail.md`). This page describes the painted layer that props and the starter scaffold still use.
+> Direction (v24.4): places that are looked at use real PBR surfaces (`docs/pbr.md`, `docs/detail.md`). This page describes the painted layer that props and the narrator scaffold still use.
 
 The diorama stays a painted toy world (pushed colour, chunky shapes, stripe-mown hills). What this layer changes is how **metal looks** and how **things move**, so the world answers to the laws a viewer already knows. It is ON by default. `#nophys` = shiny metal, no physical effects. `#toy` = the old all-matte look.
 

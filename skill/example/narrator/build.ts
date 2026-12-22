@@ -1,4 +1,4 @@
-// The world of the "starter" scaffold: a quiet meadow with a dirt path. Units = metres, y = 0 is the path, the path runs along z at x = 0, the camera looks north (-z).
+// The world of the "narrator" scaffold: a quiet meadow with a dirt path. Units = metres, y = 0 is the path, the path runs along z at x = 0, the camera looks north (-z).
 // Everything is drawn in code (engine/diorama.ts): no photo, no HDRI, no file to load.
 //   rolling mown hills far to the north (stripes follow the slope)  ·  a dirt path  ·  faceted trees, pines, bushes, flowers, rocks  ·  a bench, two lamps, a fence, a flag on a hill
 //   far fields and farms in haze, and a sea plane under everything so that no shot ever shows a hole

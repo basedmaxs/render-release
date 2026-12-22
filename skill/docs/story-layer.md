@@ -1,6 +1,6 @@
 # The story layer: what to rewrite for each story
 
-`engine/` (look) stays as it is; each new story rewrites five files in the project's `src/`, starting from the starter scaffold (`example/starter`): `story.ts`, `choreo.ts` (what the characters do), `outfits.ts` (who they are), `build.ts` (+ `world.ts`, which only wires the world to the engine); `cast.ts` is three lines and stays. Keep their exports (contract in `render.md`) and `main.js` needs no change.
+`engine/` (look) stays as it is; each new story rewrites five files in the project's `src/`, starting from the narrator scaffold (`example/narrator`): `story.ts`, `choreo.ts` (what the characters do), `outfits.ts` (who they are), `build.ts` (+ `world.ts`, which only wires the world to the engine); `cast.ts` is three lines and stays. Keep their exports (contract in `render.md`) and `main.js` needs no change.
 
 ## story.ts (timeline, pure functions of the frame)
 - `FPS = 30`, `TOTAL` = round(voice seconds x 30).
@@ -26,12 +26,12 @@
 - The people are the foziscribe cast (`docs/characters.md`): a toon drawing over a 3D skeleton, drawn onto a **760x1100 design card** (soles at y = 975, 1 unit = 1.7 m / 777 at scale 1), textured onto a camera-facing plane that is lit by the scene (`cardshade.ts`), casts a person-shaped shadow and gets a contact blob. Resolution follows the distance (2.0 / 1.4 / 0.8 x).
 - `src/outfits.ts`: who they are: `export const ANA = { who: "woman", wear: { ... } }` plus the props they hold (`mug()` builds a real THREE object). `EXAMPLE_CAST` guard: `docs/characters.md` section 1.
 - `src/choreo.ts`: what they do: `SCENES: Record<string, CharSpec[]>` in shot-local frames and `sceneOfShot(shot)` (`docs/staging.md` section 6). `node motion.mjs .` reads it with no browser.
-- `src/cast.ts`: `stage(id, t, camPos) = stageScene(id, t, camPos, SHOTS, SCENES, sceneOfShot)`: the cards (people, held props, contact shadows) of one frame. `Pool` caches card canvases, `Actor` places a card, `Fx` places effect cards (burst, splash, puff, stars, ring, cloud: `engine/cardfx.ts`), `HeldRig` moves the real props to the hands. `world.ts` applies `place.squash` (the hop squash) to the card's scale and calls `held.update(st.held)`; copy those two lines from `example/starter/world.ts` (the `sets` look-development scaffold has no cast).
+- `src/cast.ts`: `stage(id, t, camPos) = stageScene(id, t, camPos, SHOTS, SCENES, sceneOfShot)`: the cards (people, held props, contact shadows) of one frame. `Pool` caches card canvases, `Actor` places a card, `Fx` places effect cards (burst, splash, puff, stars, ring, cloud: `engine/cardfx.ts`), `HeldRig` moves the real props to the hands. `world.ts` applies `place.squash` (the hop squash) to the card's scale and calls `held.update(st.held)`; copy those two lines from `example/narrator/world.ts` (the `sets` look-development scaffold has no cast).
 - Motion is the engine's: walk phase follows the distance travelled (feet glued), breathing and weight shift run under every pose, gestures anticipate and overshoot, blinks every 3.3 s and through every face change (`docs/characters.md` section 4).
 
 ## Staging (what every card does and which way it faces)
 - Every visible person has a pose or a walk, a face and a `look` in every beat (`docs/staging.md` sections 1 and 6): `poses: [{ at: beat(word), value }]`, `faces: [{ word, face }]`, `look: [x, z]`; `front` only for a marked reaction close-up.
-- `example/starter/choreo.ts` shows the shapes (two people walk toward the lens, then stand and talk, Ben holds a mug); `example/patterns/choreo.ts` is a second template; `stageScene()` in `engine/cardstage.ts` plays it.
+- `example/narrator/choreo.ts` shows the shapes (two people walk toward the lens, then stand and talk, Ben holds a mug); `example/patterns/choreo.ts` is a second template; `stageScene()` in `engine/cardstage.ts` plays it.
 - The camera of every shot has a job (`ESTABLISH` / `ACTION` / `INSERT` / `REACTION` / `MECHANISM` / `PAYOFF`) and follows the noun of the narration; add the camera key that retargets `look` 8-15 frames before the word. `docs/staging.md`.
 
 ## Per-shot checklist
@@ -40,7 +40,7 @@ Camera job chosen and visible; every visible figure acts and faces its target (`
 ## Other settings (city, modern)
 The look layer is setting-neutral; the only scaffold is a toy railway valley, a technical skeleton to replace. For a **city** story rewrite the same files and expect to add: textures in `paint.ts` (asphalt with road markings, pavement, concrete, glass-and-window facades; there are only grass, cobble, stone, planks, brick, roof, timber facades and water), a taller building builder next to `house()` in `build.ts` (same `Batch` boxes + painted tiles), props (cars, streetlights, traffic lights, signs, bus stops) built in code like the diorama props (`engine/diorama.ts`: `Batch`, `paint()`, `texMat()`; the kit ships no model files), modern `Outfit`s and hand props in `toon.ts` (`Prop` has only icecream / shako / hammer), and, for night or neon, a new preset in `lights.ts` (`day`, `golden`, `indoor` and `night` exist). Build one or two blocks, not a whole city: CPU render is about 10 s/frame, the sight-line culler in `build.ts` already removes buildings that block a camera, and shop and street signs stay blank.
 
-Indoor stories and any new world: write them in the story's `world.ts` (start from `example/starter/world.ts`).
+Indoor stories and any new world: write them in the story's `world.ts` (start from `example/narrator/world.ts`).
 
 ## Real look: what the story layer must do
 - Materials only through `lam()` / `stdFrom()` (`build.ts`) or `metal()` / `makeWater()` (`real.ts`); never a custom ShaderMaterial or `twoTone()` for world surfaces (twoTone is a no-op in the real look). Add the new key to the `ROUGH` table (roughness, bump) and, if a photo set should replace it, to `ROLE`.
@@ -49,5 +49,5 @@ Indoor stories and any new world: write them in the story's `world.ts` (start fr
 - Higher-detail geometry is the story's job: build denser props in code (more segments, trim) or ask the user for models they own; the kit ships none.
 
 
-## Semi one take (v25: the default scaffold `example/semitake`)
-`story.ts` builds `TAKE = buildTake(LEGS)` and exports `FPS, TOTAL, FLASH_AT, SHOTS, layersAt, camAt, skyAt, MODES, shotAt`. `skyAt` is new: the animated sky of a morphing `sky` link; `main.js` and `world.ts` read it through `lightingAt(story, id, frame, REAL_PRESET)` (`engine/skymix.ts`) instead of `REAL_PRESET[shot.light]`. A shot may carry `at` (the island of its place), `cover` (cloud cover) and `fog`; `cast.ts` offsets the cards by `at`, so `choreo.ts` stays in each place's own metres. Beats: `actBeats` + `talkBeats` + `mergeBeats` (`engine/followcam.ts`). Details and limits: `docs/semitake.md`.
+## The narrator camera (v26: the default scaffold `example/narrator`)
+`story.ts` exports `FPS, TOTAL, FLASH_AT, SHOTS, layersAt, camAt, shotAt` and **`NARRATION`**. The camera of every shot is one `NBeat[]` built with `say(job, {...})` (`engine/narrator.ts`, `docs/narrator.md`), turned into keys by `landKeys` and into rack focus by `rackFocus` (`engine/landhold.ts`); `NARRATION = [...describe(1, B1, a1), ...]` is what `node motion.mjs .` checks against `work/narrator.json`. A place change is the `via` of the next `ShotDef`. Characters that act and talk: `docs/acts.md`.

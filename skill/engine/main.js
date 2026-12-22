@@ -20,7 +20,6 @@ import { ModeRig, modesNeed, timelapseAt } from './modes.js';
 import { REAL, RFLAG, REAL_PRESET, REAL_INK, EnvBank, ExposureEffect, FinishEffect } from './real.js';
 import { VolumetricSunEffect } from './volumetric.js';
 import { handheld, handAmount } from './handheld.js';
-import { lightingAt } from './skymix.js';   // v25: the look of a frame = the shot's preset, or a blend of two inside the sky morph of a `sky` link
 
 const W = 1080, H = 1920;
 const FLAGS = new Set((location.hash || '').replace('#', '').split(',').filter(Boolean));
@@ -88,7 +87,7 @@ class Slot {
   }
   /** per shot: procedural environment, exposure, bloom, AO, finish and the optional DOF focus from REAL_PRESET[light] */
   real(id) {
-    const light = SHOTS[id - 1].light, P = lightingAt(STORY, id, this.frameNo || 0, REAL_PRESET).P, fx = this.fx;   // v25: P may be a blend of two presets while the lens looks up (sky morph)
+    const light = SHOTS[id - 1].light, P = REAL_PRESET[light], fx = this.fx;
     this.env.apply(this.scene, light);
     fx.exposure.exposure = P.exposure; fx.finish.set(P);
     fx.bloom.intensity = P.bloom.intensity; fx.bloom.luminanceMaterial.threshold = P.bloom.threshold;

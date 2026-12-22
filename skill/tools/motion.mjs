@@ -16,14 +16,15 @@
 //   AXIS    at a cut at one place the camera stays on the same side of the line between the two people; ShotDef.axis = "why" lets a deliberate cross through
 //   PUSH    no more than 3 push-ins in a row;   RHYTHM  never the same move type (PUSH / PULL / ORBIT / PAN / HOLD) in two shots in a row
 //   VIA     a place change is a preset (ShotDef.via): MATCH (same shape, same spot on screen, hard cut), PUSHTHRU (surface fills the frame at the end of A and at the start of B, 1-4 frame swap), FOLLOW (one camera across the cut), dissolve 4-12 f; TRANS warns when the presets are all the same
-//   TAKE    (v24.3, stories that export TAKE from engine/onetake.ts) SKYMATCH / SKYSAME / SKYCOVER, WHIPSPEED / WHIPBLUR, TRIGGER (pillar hides 100 % of the frame at the swap, same sideways speed), LINKRUN (same link twice in a row), MOVERUN (3 of the same move in a row), LINKLEN
 //   SPEED   a move faster than 0.6 frame widths/s or 25 %/s (warning: needs MOTION_BLUR or a longer glide);   MIX  the share of each size against the reference (warning over 20 points)
-//   SEMI ONE TAKE (v25, characters that act and a camera that follows; engine/actions.ts, engine/followcam.ts):
+// ACTING (characters that act and talk; engine/actions.ts, engine/followcam.ts):
 //   FACETALK  while a character TALKS (CharSpec.talk) the lens is on the FRONT of the speaker (the body within 0.7 rad of the lens, MS or closer, in the picture): FAIL. A character that ACTS (acts) needs no face.
 //   ACTFRAME  while a character ACTS the figure is in the picture (85 % of the frames): FAIL
 //   ACTS      an act with an unknown kind, an empty window, a shot / throw outside its window, or a climb without `rise`: FAIL
-//   CUTACT    a hard cut INSIDE a leg (TAKE.cuts) falls on a still body: both sides must move (cut on action): FAIL
-//   In a take (story.ts exports TAKE) the checks written for 2-second framings are relaxed: LEN, OPEN after the first leg, PUSH, RHYTHM, TRANS and the CUT between legs (a hidden swap is not a cut); MOVERUN and LINKRUN of the take lint replace them.
+// NARRATOR (v26, stories that export NARRATION from engine/narrator.ts; docs/narrator.md; reads work/narrator.json from narrate.py):
+//   NARRATE   a sentence of the voice with no camera beat (FAIL); a beat that arrives after the sentence's key word (warning); the camera silent for over 4.5 s (STALE, warning)
+//   JOB / WHY a beat with an unknown job or without a reason (FAIL);   JOBRUN  the same job three times in a row, ESCALATE and COMPARE excepted (FAIL)
+//   PAYOFF    the last beat of the film is not a PAYOFF (FAIL);   REVEALHOLD  a REVEAL not preceded by a hold of 20 frames or more in the same shot (FAIL)
 // Writes work/camera_plan.json (sizes, moves, mix) for tools/camera_compare.py.
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { pathToFileURL } from 'url';
 const args = process.argv.slice(2), flag = (n, d) => { const i = args.indexOf(n); return i >= 0 ? +args[i + 1] : d; };
@@ -38,15 +39,12 @@ let C, S, K, CL, NOCAST = false;
 const noLoad = (e, what, hint) => { console.log(`motion: cannot load ${what} (${e.message.split(' imported')[0]}).\n  ${hint}`); process.exit(2); };
 try { [S, K, CL] = [await imp('story.js'), await imp('character.js'), await imp('camlint.js')]; }
 catch (e) { noLoad(e, 'the story', 'Run node build.mjs . first; src/story.ts must build (docs/story-layer.md).'); }
-// look-development scaffolds (setup.sh <dir> sets | onetake) have places and a camera but no people: story.ts says so with `export const NO_CAST = true`, and only then the character checks are skipped.
+// look-development scaffolds (setup.sh <dir> sets) have places and a camera but no people: story.ts says so with `export const NO_CAST = true`, and only then the character checks are skipped.
 if (fs.existsSync(path.join(tmp, 'choreo.js'))) { try { C = await imp('choreo.js'); } catch (e) { noLoad(e, 'the choreography', 'A story needs src/choreo.ts exporting SCENES (scene key -> CharSpec[]) and sceneOfShot(shot) (docs/staging.md); run node build.mjs . first. Start from work/choreo.template.ts (kit: example/patterns/choreo.ts).'); } }
-else if (S.NO_CAST === true) { C = { SCENES: {}, sceneOfShot: (s) => String(s.id) }; NOCAST = true; console.log('NOCAST story.ts exports NO_CAST = true: no people, so the character checks (STILL, ACTIVE, BEATS, OPEN mover) are skipped; places, TAKE and (unless LOOKDEV) camera checks run.'); }
+else if (S.NO_CAST === true) { C = { SCENES: {}, sceneOfShot: (s) => String(s.id) }; NOCAST = true; console.log('NOCAST story.ts exports NO_CAST = true: no people, so the character checks (STILL, ACTIVE, BEATS, OPEN mover) are skipped; places and (unless LOOKDEV) camera checks run.'); }
 else noLoad(new Error('src/choreo.ts is missing'), 'the choreography', 'A story needs src/choreo.ts exporting SCENES (scene key -> CharSpec[]) and sceneOfShot(shot) (docs/staging.md); run node build.mjs . first. Start from work/choreo.template.ts (kit: example/patterns/choreo.ts). A scene with no people at all (a look-development set) exports NO_CAST = true from story.ts instead.');
 const fps = flag('--fps', S.FPS ?? 30), maxStill = flag('--max-still', 2.0), minActive = flag('--min-active', 40), CAM = { x: 0, z: 100 }, MOVE = 0.012;
 let bad = 0; const rows = [];
-// ONE TAKE (v24.3): a story that exports TAKE (engine/onetake.ts buildTake) gets the take checks: hidden swaps match across the swap, the pillar covers the frame, the whip is fast and blurred, no link or move three times in a row
-if (S.TAKE) { const ON = await imp('onetake.js'); for (const x of ON.lintTake(S.TAKE, S, fps)) { console.log(`${x.fail ? 'TAKE   ' : 'TAKE?  '}${x.code}: ${x.msg}`); if (x.fail) bad++; } console.log(`TAKE   ${S.TAKE.legs.length} places, ${S.TAKE.swaps.length} hidden swaps: ${S.TAKE.swaps.map((w) => w.kind).join(', ')}`); }
-const TAKEMODE = !!S.TAKE;
 const sceneKey = (s) => (C.sceneOfShot ? C.sceneOfShot(s) : (s.scene ?? String(s.id)));
 const specs = (s) => C.SCENES[sceneKey(s)] ?? [];
 const flat = (a) => { const o = []; const walk = (v) => { if (typeof v === 'number') o.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => { if (typeof x === 'number' && k !== 'step') o.push(x); else if (typeof x !== 'string' && typeof x !== 'boolean') walk(x); }); }; walk(a); return o; };
@@ -57,7 +55,7 @@ const OBJECT_POSES = new Set(['offer', 'point', 'water', 'holdUp', 'present']);
 const seenBeats = new Map();
 for (const s of S.SHOTS) {
   const len = s.b - s.a, sec = len / fps, sp = specs(s);
-  if (!TAKEMODE && (sec < 1.4 - 1e-6 || sec > 6.0 + 1e-6)) console.log(`LEN    shot ${s.id}: ${sec.toFixed(2)} s (a framing is about 2.1 s, never over 6 s; a long shot needs camera beats: docs/camera.md)`);
+  if (sec < 1.4 - 1e-6 || sec > 6.0 + 1e-6) console.log(`LEN    shot ${s.id}: ${sec.toFixed(2)} s (a framing is about 2.1 s, never over 6 s; a long shot needs camera beats: docs/camera.md)`);
   if (!NOCAST && !C.SCENES[sceneKey(s)]) { console.log(`motion: shot ${s.id} plays scene "${sceneKey(s)}" but SCENES has no such key`); bad++; continue; }
   let best = 0, touch = false;
   for (const c of sp) {
@@ -92,7 +90,6 @@ for (const s of S.SHOTS) {
   const L = S.SHOTS, win = 5, moveIn = (s, a, b) => specs(s).length === 0 ? Infinity : Math.max(...specs(s).map((c) => Math.max(0, ...Array.from({ length: Math.max(0, b - a) }, (_, i) => step(c, a + i)))));
   for (let i = 1; i < L.length; i++) {
     const A = L[i - 1], B = L[i], la = A.b - A.a, a = moveIn(A, Math.max(0, la - win - 1), la - 1), b = moveIn(B, 0, win);
-    if (TAKEMODE) continue;   // legs of a take are joined by hidden swaps (sky / whip / trigger), not cuts: the take lint checks them
     if (a < MOVE * 2) { console.log(`CUT    cut ${A.id} -> ${B.id} (frame ${B.a}): A side: no body moves in the last ${win} frames of the shot before the cut: start the move before the cut`); bad++; }
     if (b < MOVE * 2) { console.log(`CUT    cut ${A.id} -> ${B.id} (frame ${B.a}): B side: no body moves in the first ${win} frames of the shot after the cut: open the shot inside the move, not on a held pose`); bad++; }
   }
@@ -112,7 +109,7 @@ else if (typeof S.camAt === 'function') {
   const at = (s, g) => ({ cam: S.camAt(s.id, g), sub: subjectAt(s, g) });
   const pair = (s, g) => { const ids = specs(s).map((c) => c.id).sort(), ps = ids.map((id) => specs(s).find((c) => c.id === id)); if (ps.length >= 2) { const a = K.castAt(ps[0], g - s.a, CAM), b = K.castAt(ps[1], g - s.a, CAM); return { key: ids.slice(0, 2).join('+'), a: [a.x, 0, a.z], b: [b.x, 0, b.z] }; } const c = ps[0]; if (c && c.look) { const a = K.castAt(c, g - s.a, CAM); return { key: c.id + '>look', a: [a.x, 0, a.z], b: [c.look[0], 0, c.look[1]] }; } return null; };
   for (const s of L) {
-    const lk = TAKEMODE ? S.TAKE.segments.filter((sg) => sg.kind === 'link' && sg.leg === s.id - 1) : [], a0 = lk.find((sg) => sg.a === s.a)?.b ?? s.a, b0 = lk.find((sg) => sg.a !== s.a)?.a ?? s.b;   // a take: the tilt, whip or slide of a link is not the leg's own move
+    const a0 = s.a, b0 = s.b;
     const a = s.a, z = s.b - 1, A = at(s, a), Z = at(s, z), mv = CL.moveOf((g) => S.camAt(s.id, g), (g) => subjectAt(s, g), a0, b0, fps);
     camRows.push({ id: s.id, place: s.place, a, b: s.b, size0: CL.sizeOf(A.cam, A.sub), size1: CL.sizeOf(Z.cam, Z.sub), az0: CL.azimuth(A.cam, A.sub), az1: CL.azimuth(Z.cam, Z.sub), move: mv.move, peakPan: mv.peakPan, peakZoom: mv.peakZoom, s });
   }
@@ -120,8 +117,7 @@ else if (typeof S.camAt === 'function') {
   // a follow arrives in the middle of a move and is judged by FOLLOW below
   camRows.forEach((r, i) => {
     if (i && r.place === camRows[i - 1].place) return;
-    if (TAKEMODE && i > 0) return;   // after a hidden swap the lens follows the people: only the first leg must open wide
-    const s = r.s, kind = s.via?.kind, settle = kind === 'match' ? Math.min(r.b - 1, r.a + 45) : kind === 'push' || kind === 'sky' || kind === 'whip' || kind === 'trigger' ? Math.min(r.b - 1, r.a + 30) : r.a, w0 = settle - r.a;
+    const s = r.s, kind = s.via?.kind, settle = kind === 'match' ? Math.min(r.b - 1, r.a + 45) : kind === 'push' ? Math.min(r.b - 1, r.a + 30) : r.a, w0 = settle - r.a;
     if (kind === 'follow') return;
     const A = at(s, settle), size = CL.sizeOf(A.cam, A.sub);
     if (size !== 'WS' && size !== 'EWS') { console.log(`OPEN   shot ${s.id} (${r.place || 'place?'} opens): ${kind && kind !== 'dissolve' ? 'after the ' + kind + ' ' : 'starts '}as ${size}, a new place opens on a wide shot (WS / EWS) with something moving toward the lens (docs/camera.md)`); bad++; }
@@ -171,7 +167,7 @@ else if (typeof S.camAt === 'function') {
       if (S.SHOTS[p.id - 1].light !== s.light) console.log(`FOLLOW cut ${p.id} -> ${s.id}: the light changes (${S.SHOTS[p.id - 1].light} -> ${s.light}) at the cut: the lighting will pop; keep the preset or dissolve`);
     }
   }
-  if (!TAKEMODE && kinds.length >= 3) { const cnt = {}; for (const k of kinds) cnt[k] = (cnt[k] || 0) + 1; const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]; if (top[1] / kinds.length > 0.6) console.log(`TRANS  ${top[1]} of ${kinds.length} place changes are "${top[0]}": mix the presets (dissolve, match cut, push-through, follow); docs/camera.md`); }
+  if (kinds.length >= 3) { const cnt = {}; for (const k of kinds) cnt[k] = (cnt[k] || 0) + 1; const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0]; if (top[1] / kinds.length > 0.6) console.log(`TRANS  ${top[1]} of ${kinds.length} place changes are "${top[0]}": mix the presets (dissolve, match cut, push-through, follow); docs/camera.md`); }
   if (kinds.length) console.log('TRANS  place changes: ' + kinds.join(', '));
   // JUMP and AXIS at cuts inside one place
   for (let i = 1; i < camRows.length; i++) {
@@ -187,8 +183,8 @@ else if (typeof S.camAt === 'function') {
   }
   // PUSH and RHYTHM
   const rh = CL.rhythm(camRows.map((r) => r.move));
-  for (const i of (TAKEMODE ? [] : rh.pushes)) { console.log(`PUSH   shot ${camRows[i].id}: a ${'4th'} push-in in a row (shots ${camRows[i - 3].id}-${camRows[i].id}): pull out, orbit or hold one of them`); bad++; }
-  for (const i of (TAKEMODE ? [] : rh.repeats)) { console.log(`RHYTHM shot ${camRows[i - 1].id} and ${camRows[i].id} both ${camRows[i].move}: change the move type (push / pull / orbit / pan / hold)`); bad++; }
+  for (const i of rh.pushes) { console.log(`PUSH   shot ${camRows[i].id}: a ${'4th'} push-in in a row (shots ${camRows[i - 3].id}-${camRows[i].id}): pull out, orbit or hold one of them`); bad++; }
+  for (const i of rh.repeats) { console.log(`RHYTHM shot ${camRows[i - 1].id} and ${camRows[i].id} both ${camRows[i].move}: change the move type (push / pull / orbit / pan / hold)`); bad++; }
   for (const r of camRows) {
     if (r.s.via?.kind === 'push' || camRows[camRows.indexOf(r) + 1]?.s.via?.kind === 'push') continue;   // the move into / out of a surface is the effect
     if (r.peakPan > 0.6) console.log(`SPEED  shot ${r.id}: the lens pans ${r.peakPan.toFixed(2)} frame widths/s (swoops over 0.6 need MOTION_BLUR, docs/visual-modes.md; normal moves stay under 0.3)`);
@@ -202,17 +198,24 @@ else if (typeof S.camAt === 'function') {
   console.log('\nshot  place        size start -> end   angle      move   pan fw/s  zoom %/s'); for (const r of camRows) console.log(`${String(r.id).padStart(4)}  ${String(r.place ?? '').padEnd(11)}  ${(r.size0 + ' -> ' + r.size1).padEnd(17)}  ${(r.az0.toFixed(0) + ' -> ' + r.az1.toFixed(0)).padEnd(9)}  ${r.move.padEnd(5)}  ${r.peakPan.toFixed(2).padStart(8)}  ${r.peakZoom.toFixed(1).padStart(8)}`);
   try { fs.mkdirSync(path.join(P, 'work'), { recursive: true }); fs.writeFileSync(path.join(P, 'work', 'camera_plan.json'), JSON.stringify({ fps, total: S.TOTAL, mix, ref: CL.REF_MIX, shots: camRows.map(({ s: _s, ...r }) => r) }, null, 1)); } catch {}
 } else console.log('CAMERA story.ts has no camAt(): the camera checks (OPEN, JUMP, AXIS, PUSH, RHYTHM, MIX) were not run');
-// ---- v25 SEMI ONE TAKE: the face when somebody talks, the actor in the picture, cut on action inside a leg
+// ---- NARRATOR (v26): one camera beat per sentence of the voice, every beat with a job and a reason (engine/narrator.ts, docs/narrator.md)
+if (Array.isArray(S.NARRATION)) {
+  const NR = await imp('narrator.js'); let sentences = [];
+  try { sentences = JSON.parse(fs.readFileSync(path.join(P, 'work', 'narrator.json'), 'utf8')).sentences ?? []; } catch {}
+  if (!sentences.length) console.log('NARRATE work/narrator.json is missing: run python3 narrate.py after timing.py, so that every sentence of the voice is checked for a camera beat');
+  for (const x of NR.lintNarration(S.NARRATION, sentences)) { console.log(`${(x.code + (x.fail ? '' : '?')).padEnd(10)} ${x.msg}`); if (x.fail) bad++; }
+  console.log(`NARRATOR ${NR.summary(S.NARRATION)}`);
+} else if (!LOOKDEV && !NOCAST) console.log('NARRATOR story.ts exports no NARRATION: the camera is not described by jobs (docs/narrator.md): export const NARRATION = [...describe(1, B1), ...describe(2, B2)]');
+// ---- ACTING: the face when somebody talks, the actor in the picture
 if (typeof S.camAt === 'function' && !LOOKDEV && !NOCAST) {
   const KINDS = new Set(['sweep', 'climb', 'drive', 'shoot', 'run', 'hammer', 'dig', 'push', 'carry', 'throw']), FACE_MAX = 0.7, TALK_MIN = 12;
-  const inLink = (g) => TAKEMODE && S.TAKE.segments.some((sg) => sg.kind === 'link' && g >= sg.a && g < sg.b);
   const heightOf = (c) => (K.resolveWear(c.who).size === 'kid' ? 1.3 : 1.7) * (c.scale ?? 1);
   let talkN = 0, actN = 0;
   for (const s of S.SHOTS) {
     const len = s.b - s.a, at = s.at ?? [0, 0, 0];
     for (const c of specs(s)) {
       for (const k of c.acts ?? []) {
-        const why = !KINDS.has(k.kind) ? `unknown kind "${k.kind}" (${[...KINDS].join(', ')})` : !(k.to > k.from) ? 'to must be after from' : k.to > len + 5 ? `ends at ${k.to}, the leg has ${len} frames` : k.kind === 'climb' && !k.rise ? 'a climb needs `rise` (metres gained)' : (k.kind === 'shoot' || k.kind === 'throw') && !(k.shots ?? []).length ? `${k.kind} needs \`shots\` (the frames of every ${k.kind === 'shoot' ? 'shot' : 'release'})` : (k.shots ?? []).some((t) => t < k.from || t > k.to) ? '`shots` outside the window from..to' : '';
+        const why = !KINDS.has(k.kind) ? `unknown kind "${k.kind}" (${[...KINDS].join(', ')})` : !(k.to > k.from) ? 'to must be after from' : k.to > len + 5 ? `ends at ${k.to}, the shot has ${len} frames` : k.kind === 'climb' && !k.rise ? 'a climb needs `rise` (metres gained)' : (k.kind === 'shoot' || k.kind === 'throw') && !(k.shots ?? []).length ? `${k.kind} needs \`shots\` (the frames of every ${k.kind === 'shoot' ? 'shot' : 'release'})` : (k.shots ?? []).some((t) => t < k.from || t > k.to) ? '`shots` outside the window from..to' : '';
         if (why) { console.log(`ACTS   shot ${s.id} ${c.id}: ${k.kind} ${k.from}-${k.to}: ${why}`); bad++; }
       }
       // FACETALK: while somebody talks the lens is on the front of the speaker, MS or closer, and the head is in the picture
@@ -220,7 +223,7 @@ if (typeof S.camAt === 'function' && !LOOKDEV && !NOCAST) {
       for (const [t0, t1] of c.talk ?? []) {
         if (t1 - t0 < TALK_MIN) continue;
         for (let lf = t0 + 6; lf < Math.min(t1 - 8, len); lf += 3) {   // the lens may leave a speaker in the last 8 frames of the window: it lands on the next speaker 10 frames before that one's first word
-          const g = s.a + lf; if (inLink(g)) continue;
+          const g = s.a + lf;
           const cam = S.camAt(s.id, g), loc = { x: cam.pos[0] - at[0], z: cam.pos[2] - at[2] }, p = K.castAt(c, lf, loc), h = heightOf(c);
           const centre = [p.x + at[0], p.y + at[1] + 0.5 * h, p.z + at[2]], head = [p.x + at[0], p.y + at[1] + 0.92 * h, p.z + at[2]];
           const size = CL.sizeOf(cam, { center: centre, height: h }), okSize = size === 'MS' || size === 'MCU' || size === 'CU', okFace = Math.abs(p.yaw) <= FACE_MAX, okPic = CL.inFrame(cam, head, 1.0);
@@ -228,12 +231,12 @@ if (typeof S.camAt === 'function' && !LOOKDEV && !NOCAST) {
         }
       }
       talkN += n;
-      if (n && miss / n > 0.15) { console.log(`FACETALK shot ${s.id} ${c.id}: ${Math.round((100 * miss) / n)} % of the frames in which ${c.id} talks do not show the front of the face (${first}): add talkBeats(a, [..]) to the leg's beats (engine/followcam.ts) or move the lens to the speaker's front (MS or closer, within 0.7 rad)`); bad++; }
+      if (n && miss / n > 0.15) { console.log(`FACETALK shot ${s.id} ${c.id}: ${Math.round((100 * miss) / n)} % of the frames in which ${c.id} talks do not show the front of the face (${first}): add talkBeats(a, [..]) to the shot's beats (engine/followcam.ts) or move the lens to the speaker's front (MS or closer, within 0.7 rad)`); bad++; }
       // ACTFRAME (per act): every action is SHOWN: the figure is in the picture in at least 25 % of its window (two things may happen at once; the lens follows one at a time, see below)
       for (const k of c.acts ?? []) {
         let an = 0, am = 0, f1 = '';
         for (let lf = k.from + 4; lf < Math.min(k.to - 3, len); lf += 3) {
-          const g = s.a + lf; if (inLink(g)) continue;
+          const g = s.a + lf;
           const cam = S.camAt(s.id, g), loc = { x: cam.pos[0] - at[0], z: cam.pos[2] - at[2] }, p = K.castAt(c, lf, loc), h = heightOf(c);
           an++; if (!CL.inFrame(cam, [p.x + at[0], p.y + at[1] + 0.6 * h, p.z + at[2]], 1.0)) { am++; if (!f1) f1 = `frame ${g}`; }
         }
@@ -244,19 +247,14 @@ if (typeof S.camAt === 'function' && !LOOKDEV && !NOCAST) {
     // ACTFRAME (per frame): while anybody acts, the lens is on SOMEBODY who acts (the camera follows one action at a time)
     { let n = 0, miss = 0, first = '';
       for (let lf = 4; lf < len - 3; lf += 3) {
-        const g = s.a + lf; if (inLink(g)) continue;
+        const g = s.a + lf;
         const who = specs(s).filter((c) => (c.acts ?? []).some((k) => lf >= k.from + 4 && lf < k.to - 3)); if (!who.length) continue;
         const cam = S.camAt(s.id, g), loc = { x: cam.pos[0] - at[0], z: cam.pos[2] - at[2] };
         n++; if (!who.some((c) => { const p = K.castAt(c, lf, loc), h = heightOf(c); return CL.inFrame(cam, [p.x + at[0], p.y + at[1] + 0.6 * h, p.z + at[2]], 1.0); })) { miss++; if (!first) first = `frame ${g}`; }
       }
       if (n && miss / n > 0.2) { console.log(`ACTFRAME shot ${s.id}: nobody who acts is in the picture in ${Math.round((100 * miss) / n)} % of the frames of action (first: ${first}): the lens must follow an action (follow() / actBeats(), engine/followcam.ts)`); bad++; } }
   }
-  // CUTACT: a hard cut inside a leg (TAKE.cuts) falls on a moving body, on both sides
-  for (const f of (TAKEMODE ? S.TAKE.cuts : [])) {
-    const s = S.SHOTS.find((x) => f >= x.a && f < x.b), lf = f - s.a, sp = specs(s), mv = (a, b) => Math.max(0, ...sp.map((c) => Math.max(0, ...Array.from({ length: Math.max(0, b - a) }, (_, i) => step(c, a + i)))));
-    if (sp.length && (mv(lf - 6, lf - 1) < MOVE * 2 || mv(lf, lf + 5) < MOVE * 2)) { console.log(`CUTACT frame ${f} (shot ${s.id}): the hard cut falls on a still body (a body must move in the 5 frames before and after it): cut at the peak of an action`); bad++; }
-  }
-  if (talkN || actN) console.log(`SEMI   ${talkN} frames of talk checked for the front of the face, ${actN} frames of action checked for the figure in the picture`);
+  if (talkN || actN) console.log(`ACTING ${talkN} frames of talk checked for the front of the face, ${actN} frames of action checked for the figure in the picture`);
 }
 console.log('\nscene          who      shot  frames  in-motion  longest still        walked   beats');
 for (const r of rows) console.log(`${r.scene.padEnd(14)} ${r.name.padEnd(8)} ${String(r.shot).padStart(4)}  ${String(r.frames).padStart(6)}  ${(r.active + ' %').padStart(8)}  ${(r.longest.toFixed(2) + ' s @' + r.at).padEnd(18)}  ${(r.walked.toFixed(1) + ' m').padStart(7)}  ${String(r.beats).padStart(5)}`);
