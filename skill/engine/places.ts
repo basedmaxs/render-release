@@ -42,7 +42,7 @@ export class Places {
     if (e.node) return;
     const node = new THREE.Group(); node.name = `place:${e.def.name}`; node.visible = false; this.root.add(node);
     const rig = new ColorRig(node);                                  // lights of this place live under its node: hidden with it
-    e.tick = e.def.build(node, rig, e.def.at) ?? null; e.node = node; e.rig = rig; e.builds++;
+    e.tick = (e.def.build(node, rig, e.def.at) || null) as SetTick | null; e.node = node; e.rig = rig; e.builds++;
     enrichWorld(node);                                               // materials are patched once (enrichMaterial is a no-op the second time)
   }
   private evict(e: Entry) {

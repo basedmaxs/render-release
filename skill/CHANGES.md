@@ -1,3 +1,11 @@
+# v26.1 (2026-12-23): fixes and tidy-up
+- `tools/acts.py`: the static-phrase lint reads only the story files (`PLAN.md`, `script.txt`, `story/choreo/build/world/cast/outfits.ts`), no longer the engine's comments.
+- `tools/render.mjs`: prints usage (exit 2) when arguments are missing or malformed.
+- `example/sets`: new canyon camera (both walls, void, bridge, crane); the haze sheets end with the walls.
+- New `tools/typecheck.sh` + `tools/types/`; three small type errors fixed (`places.ts`, `rich.ts`, Sky declaration).
+- Comments: dropped the `v25` tags left from the removed semi one take style.
+- Repo: removed the old `.skill` packages (v24.2, v24.3, v25.1, v26) and the outdated gallery images; they stay in git history.
+
 # v26 (2026-12-22): the narrator camera
 - **The camera is an active narrator.** Every sentence of the voice gets one camera beat with a job (`ESTABLISH`, `POINT`, `FOLLOW`, `COMPARE`, `REVEAL`, `REACT`, `EXPLAIN`, `ESCALATE`, `PAYOFF`) and a reason; the lens lands before the key word, rack focus follows `POINT`, `tone` ("awe", "small") lets the angle comment. New: `engine/narrator.ts` (`say`, `compare`, `escalate`, `describe`, `jobOf`, `lintNarration`), `tools/narrate.py` (the voice -> `work/narrator.json` + `work/NARRATION.md`), `docs/narrator.md`, `docs/acts.md`, scaffold `example/narrator/` (now the default of `setup.sh`). Ideas adapted from the shot-director skill of cinematic-skills (AustinZ21, MIT).
 - **Lint** (`tools/motion.mjs`): `NARRATE`, `JOB`, `WHY`, `JOBRUN`, `PAYOFF`, `REVEALHOLD`, warnings `FIRST` and `STALE`; `tools/preflight.sh` fails a story without `NARRATION` or `work/narrator.json`. `tools/selftest.mjs`: 65 tests.

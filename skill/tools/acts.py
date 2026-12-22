@@ -17,7 +17,7 @@ import argparse, json, os, re, sys
 
 # verb stem -> (action tag, beat that draws it, angles that suit it in order of preference)
 ID = [
-    # v25 ACTIONS (engine/actions.ts): a window of frames in which the body DOES the thing; the face need not be visible; the lens FOLLOWS (engine/followcam.ts actBeats)
+    # ACTIONS (engine/actions.ts): a window of frames in which the body DOES the thing; the face need not be visible; the lens FOLLOWS (engine/followcam.ts actBeats)
     (r"^(me)?manjat|mendaki|menaiki|menuruni|merayap|bergelantung", "CLIMB", "acts: [{kind:'climb', from, to, rise: metres}] + facing the ladder (the back to the lens), hold: nothing", ["follow", "low", "profile"]),
     (r"^(meng)?emudi|menyetir|mengendarai|membawa (mobil|motor|truk|bus|perahu|kapal)|naik (mobil|motor|truk|bus)|berkendara", "DRIVE", "acts: [{kind:'drive', from, to}] + walk (the vehicle's path), the vehicle moves as figureAt() does", ["follow", "profile", "lead"]),
     (r"^(me)?nembak|menembakkan|membidik|menodongkan|mengokang|menarik pelatuk|berburu", "SHOOT", "acts: [{kind:'shoot', from, to, shots:[frames]}] + hold: [rifle()], sound cue + recoil on every shot", ["over", "profile", "pov"]),
@@ -118,6 +118,10 @@ PASSIVE = [r"berdiri di depan kamera", r"menjelaskan (ke|kepada) penonton", r"ha
            r"stands? (in front of|facing) the camera", r"explains? to the (viewer|audience)", r"just (looks|stands|waits|watches)", r"waits? silently", r"looks? (straight )?(at|into) the (camera|lens)"]
 
 
+# only the files a STORY writes are linted: the engine's own comments may use these words
+STORY_TS = ("story.ts", "choreo.ts", "build.ts", "world.ts", "cast.ts", "outfits.ts")
+
+
 def lint_passive(paths):
     """banned static phrases (docs/staging.md section 7): returns [(file, line_no, text)]"""
     hits = []
@@ -174,7 +178,7 @@ def main():
     L += ["- Every framing holds at least ONE touch of an object (grab, push, pull, open, point at, tap, hold, throw, check) and three phases: anticipation -> peak -> follow-through; the world answers (dust, door, water, paper, light).",
           "- Nobody stands still for more than 0.7 s and the hands never hang at the sides (`node motion.mjs .` checks it); no cut on a held pose.",
           ""]
-    hits = lint_passive([os.path.join(a.work, "PLAN.md"), os.path.join(a.work, "script.txt")] + [os.path.join("src", f) for f in (os.listdir("src") if os.path.isdir("src") else []) if f.endswith(".ts")])
+    hits = lint_passive([os.path.join(a.work, "PLAN.md"), os.path.join(a.work, "script.txt")] + [os.path.join("src", f) for f in STORY_TS])
     if hits: L += ["## Static phrases found (banned, docs/staging.md section 7): rewrite each as a kinetic verb with an object"] + [f"- {f}:{n}: {t}" for f, n, t in hits] + [""]
     open(os.path.join(a.work, "acts.md"), "w", encoding="utf-8").write("\n".join(L))
     json.dump({"fps": fps, "lang": lang, "cues": cues}, open(os.path.join(a.work, "acts.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)

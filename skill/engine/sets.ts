@@ -31,7 +31,7 @@ export function canyonSet(root: THREE.Group, rig: ColorRig, at: P3 = [0, 0, 0]):
   g.add(abyss(1400, 140, -340));
   for (let i = 1; i <= 6; i++) {                                // sheets of blue haze: the depth glows blue like the reference
     const m = new THREE.MeshBasicMaterial({ color: "#2a58d8", transparent: true, opacity: 0.1 + i * 0.012, depthWrite: false, fog: false });
-    const s = mesh(new THREE.PlaneGeometry(1400, 2 * HALF - 2).rotateX(-Math.PI / 2), m, false, false); s.position.y = -i * 48; g.add(s);
+    const s = mesh(new THREE.PlaneGeometry(1000, 2 * HALF - 2).rotateX(-Math.PI / 2), m, false, false); s.position.y = -i * 48; g.add(s);
   }
   // rim land: orange desert with footprints, mesas in the distance
   const sand = pbr("sand", { tile: 6, normal: 1.2 });

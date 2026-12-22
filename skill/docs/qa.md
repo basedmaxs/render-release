@@ -19,3 +19,4 @@ Run in the project folder. Report every result honestly, including skipped check
 
 ## Narrator camera checks (v26)
 `node build.mjs . && node motion.mjs . && node selftest.mjs .` must be clean: no `NARRATE`, `JOB`, `WHY`, `JOBRUN`, `PAYOFF`, `REVEALHOLD`, and for acting no `FACETALK`, `ACTFRAME`, `ACTS` (`docs/narrator.md` section 5). Then stills at the frame where each beat lands (the *lens lands* column of `work/NARRATION.md`): at phone size the viewer must see what the job says, on the first frame of every talk window (the front of the face) and at the peak of every action.
+**Types:** `build.mjs` only strips types. To check them run `bash <skill>/tools/typecheck.sh <project_dir>` (needs npm; downloads the type packages once).

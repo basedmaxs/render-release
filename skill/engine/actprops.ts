@@ -1,4 +1,4 @@
-// PROPS FOR ACTIONS (v25): the things a character holds while it acts, and two set pieces to act on. Plain THREE primitives, no files, nothing to credit.
+// PROPS FOR ACTIONS: the things a character holds while it acts, and two set pieces to act on. Plain THREE primitives, no files, nothing to credit.
 //   hold: [broom()]                                   in a hand (character.ts Held): metres, upright, the origin in the middle of the grip
 //   world: place.add(lookoutTower()); place.add(jeep())  set pieces: build them in your world.ts and move them as a function of the frame
 // The held props FOLLOW THE BODY (`Held.body`): their +z points the way the figure faces, so a rifle points where the shooter aims and a broom sweeps in front of the sweeper from

@@ -27,7 +27,7 @@ export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? S
 export const layersAt = (f: number): { id: number; alpha: number }[] => [{ id: shotAt(f).id, alpha: 1 }];
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 const CAMS: Record<number, { pos: V3; look: V3; fov: number }> = {
-  1: { pos: [-4, 6, 27], look: [40, -30, -5], fov: 60 },
+  1: { pos: [-70, 4, 6], look: [30, -22, -4], fov: 62 },
   2: { pos: [0, 2.4, 3], look: [0, 3.2, -12], fov: 58 },
   3: { pos: [0, 8.5, 18], look: [0, 3.5, -70], fov: 58 },
   4: { pos: [34, 6, -4], look: [0, 6, -40], fov: 45 },

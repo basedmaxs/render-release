@@ -88,7 +88,7 @@ export function enrichMaterial(m: THREE.MeshStandardMaterial, kind: Kind, k: Par
 const lum = (c: THREE.Color) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
 /** which kind a material is: userData.rich wins (set it on lawn / dirt / fields / ballast), then flat shading = faceted (canopies, rocks), metal, a texture = tex, else paint */
 export function kindOf(m: THREE.MeshStandardMaterial): Kind | null {
-  if (m.userData.noRich || m.transparent || m.isShaderMaterial) return null;
+  if (m.userData.noRich || m.transparent || (m as { isShaderMaterial?: boolean }).isShaderMaterial) return null;
   if (m.userData.rich) return m.userData.rich as Kind;
   if (m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile) return null;     // already patched by someone else (cards, water)
   if (m.emissiveMap || (m.map && lum(m.emissive) > 0.01)) return null;                  // painted faces keep their colour

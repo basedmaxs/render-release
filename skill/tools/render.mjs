@@ -1,6 +1,10 @@
 // usage: node render.mjs <outdir> <frames: "a-b" or "1,2,3"> [step] [quality]
 import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path'; import crypto from 'crypto';
 const [,, outdir, spec, step = '1', qual = '0.96'] = process.argv;
+if (!outdir || !/^\d+(-\d+)?(,\d+(-\d+)?)*$/.test(spec || '') || !(+step >= 1)) {
+  console.error('usage: node render.mjs <outdir> <frames> [step] [quality]\n  frames: a list "30,200" or a range "0-299"\n  examples: node render.mjs stills 30,200\n            node render.mjs frames 0-1799');
+  process.exit(2);
+}
 // v17.4 guard: the kit's example cast must never end up in a video (outfits come from the story, docs/characters.md)
 {
   const c = path.resolve('src', 'outfits.ts'), ref = path.resolve('.example-cast.sha'), norm = (t) => crypto.createHash('sha1').update(t.replace(/EXAMPLE_CAST\s*=\s*(true|false)/g, 'EXAMPLE_CAST = X')).digest('hex');

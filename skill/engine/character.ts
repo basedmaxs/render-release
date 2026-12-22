@@ -19,7 +19,7 @@ export const CAST = WARDROBE;
 export type Held = {
   id: string; make: () => THREE.Object3D; side?: 1 | -1; from?: number; to?: number;
   /** metres, in the card's own axes (x right, y up, z toward the camera) */ offset?: [number, number, number]; rotation?: [number, number, number]; scale?: number;
-  /** v25: the prop follows the BODY, not the card: its +z points the way the figure FACES (a rifle that points where the shooter aims, a broom that sweeps in front of the sweeper), whatever the camera does; offset / rotation are then in the body's axes (x = its left-right, z = forward) */ body?: boolean;
+  /** the prop follows the BODY, not the card: its +z points the way the figure FACES (a rifle that points where the shooter aims, a broom that sweeps in front of the sweeper), whatever the camera does; offset / rotation are then in the body's axes (x = its left-right, z = forward) */ body?: boolean;
 };
 /** Everything a story says about one character in one scene. Frames are SHOT-LOCAL (0 = first frame of the shot); ground metres [x, y, z]. */
 export type CharSpec = {
@@ -28,14 +28,14 @@ export type CharSpec = {
   /** change part of the outfit for this story: { body: "#c0353a", hat: "cap" } */ wear?: Wear;
   position: [number, number, number];
   /** radians around Y: 0 = facing +z, atan2(dx, dz) = facing a point at (dx, dz); see turnTo() */ facing?: number;
-  /** v25 TURNS: the body turns to a new `facing` (ignored when `look` is set). Like a pose key it FINISHES on `at` and starts `dur` frames earlier (default 10). A figure that sweeps in profile, then turns to the lens and talks */ turns?: { at: number; facing: number; dur?: number }[];
+  /** TURNS: the body turns to a new `facing` (ignored when `look` is set). Like a pose key it FINISHES on `at` and starts `dur` frames earlier (default 10). A figure that sweeps in profile, then turns to the lens and talks */ turns?: { at: number; facing: number; dur?: number }[];
   /** OR a ground point [x, z] to look at: the figure turns toward it but never further than `turn` radians off the camera, so the face stays readable (3/4, not a profile) */ look?: [number, number];
   /** most the body may turn away from the camera when `look` is set (default 0.9 rad = 52 deg; 1.2 = nearly a profile) */ turn?: number;
   /** world size multiplier: 1 = an adult of 1.7 m */ scale?: number;
   poses?: Key<PoseName | Pose>[]; faces?: FaceKey[]; startFace?: FaceKey["face"];
   walk?: { from: [number, number]; to: [number, number]; start: number; end: number };
   /** word frames to nod on */ nods?: number[];
-  /** v25 ACTIONS (engine/actions.ts): sweep, climb, drive, shoot, run, hammer, dig, push, carry, throw. A window of shot-local frames in which the body DOES the thing (hands, spine, legs; a climb also rises); the face need not be visible then */ acts?: ActKey[];
+  /** ACTIONS (engine/actions.ts): sweep, climb, drive, shoot, run, hammer, dig, push, carry, throw. A window of shot-local frames in which the body DOES the thing (hands, spine, legs; a climb also rises); the face need not be visible then */ acts?: ActKey[];
   /** breathing, weight shift, gesture bounce, reaction hops (default true; false = dead still holds) */ alive?: boolean;
   hold?: Held[];
   /** frame ranges while the character speaks: the mouth moves and the body follows the words */ talk?: [number, number][];
@@ -151,7 +151,7 @@ export const castAt = (s: CharSpec, frame: number, cam: { x: number; z: number }
   }
   const mood = faceNow(faces, s.startFace, frame), hands = handsAt(frame, poses, ease), motion: Motion = still();
   const speaking = talk.some(([a, b]) => frame >= a && frame < b), offset = frame + Math.abs(position[0] * 17 + position[2] * 11);
-  const ah = actAt(s.acts, frame), fx = ah ? actFx(ah.key, frame, ah.w) : null;   // v25: the action of this frame
+  const ah = actAt(s.acts, frame), fx = ah ? actFx(ah.key, frame, ah.w) : null;   // the action of this frame
   if (fx) for (const i of [0, 1] as const) { const cur = hands[i]; hands[i] = { from: cur.t > 0.5 ? cur.to : cur.from, to: fx.hands[i], t: fx.w }; }   // an action takes the hands over (a gesture in the middle of its move hands over from the nearer end)
   if (alive) {
     emotion(motion, mood.name, mood.age, offset);
@@ -167,7 +167,7 @@ export const castAt = (s: CharSpec, frame: number, cam: { x: number; z: number }
     headPose.headX += motion.headX; headPose.headY += motion.headY; headPose.headZ += motion.headZ;
     lift += motion.lift; squash += motion.squash;
   }
-  if (fx) {   // v25 action: its shifts are already multiplied by its fade weight w; the old motion fades out by (1 - w)
+  if (fx) {   // action: its shifts are already multiplied by its fade weight w; the old motion fades out by (1 - w)
     const w = fx.w, mix3 = (a: V, b: V): V => [a[0] * (1 - w) + b[0], a[1] * (1 - w) + b[1], a[2] * (1 - w) + b[2]];
     motion.hands = [mix3(motion.hands[0], fx.handShift[0]), mix3(motion.hands[1], fx.handShift[1])];
     motion.feet = [motion.feet[0] * (1 - w) + fx.feet[0], motion.feet[1] * (1 - w) + fx.feet[1]];
@@ -208,7 +208,7 @@ export const castAt = (s: CharSpec, frame: number, cam: { x: number; z: number }
   for (const h of hold) {
     if (frame < (h.from ?? -1e9) || frame >= (h.to ?? 1e9)) continue;
     const k = (h.from === undefined ? 1 : lerpClamp(frame, h.from, h.from + 3, 0, 1, easeBack)) * (h.scale ?? 1) * scale;
-    const hand = view(sk.hands[(h.side ?? 1) === 1 ? 1 : 0] as V, yaw), off = h.offset ?? [0, 0, 0];   // v25: the hand is placed with the angle between the body and the lens (`yaw`), as the drawing is; the old `face` was right only for a lens on +z
+    const hand = view(sk.hands[(h.side ?? 1) === 1 ? 1 : 0] as V, yaw), off = h.offset ?? [0, 0, 0];   // the hand is placed with the angle between the body and the lens (`yaw`), as the drawing is; the old `face` was right only for a lens on +z
     const lx = hand[0] * UNIT * scale + off[0], ly = hand[1] * UNIT * scale + off[1], lz = Math.max(0.1 * K, hand[2] * UNIT * scale) + off[2];
     const c = Math.cos(yawCam), n = Math.sin(yawCam);   // card-local -> world: the card is turned to the camera
     held.push({ id: `${s.id}/${h.id}`, make: h.make, x: px + lx * c + lz * n, y: py + ly, z: gz - lx * n + lz * c, yaw: h.body ? face : yawCam, rotation: h.rotation ?? [0, 0, 0], scale: k });

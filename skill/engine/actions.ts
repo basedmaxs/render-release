@@ -1,4 +1,4 @@
-// ACTIONS (v25): full-body things a character DOES, as looping or event-driven motion: sweep, climb, drive, shoot, run, hammer, dig, push, carry, throw.
+// ACTIONS: full-body things a character DOES, as looping or event-driven motion: sweep, climb, drive, shoot, run, hammer, dig, push, carry, throw.
 // Poses (poses.ts) are single gestures that hold; an action is a motion that keeps going for a stretch of frames (an `ActKey` window in CharSpec.acts) and takes over
 // the hands, the spine, the legs and, for a climb, the height of the figure. Every action is a PURE function of (key, frame): the same frame always gives the same body.
 // During an action the FACE need not be visible: a sweeper is seen from the side, a climber from behind, a driver in profile, a shooter over the shoulder.

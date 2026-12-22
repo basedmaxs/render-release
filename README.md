@@ -3,7 +3,7 @@
 Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080×1920, 30 fps, 55-75 detik, dibuat dengan kode):
 
 1. **Server render di GitHub Actions.** Runner GitHub punya Chromium dan Whisper, sandbox tidak. Dari sini dijalankan render per potongan, pengecekan gambar (`stills`), pencocokan suara ke naskah (`timing`), render dunia dan properti kit, serta penerbitan MP4 jadi.
-2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v26**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
+2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v26.1**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
 
 ## Isi repo
 
@@ -12,13 +12,13 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `.github/workflows/` | enam workflow: `render`, `publish`, `support`, `textures`, `world`, `migrate` (tabel di bawah) |
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
-| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v26.skill`, ditambah `CHANGES.md` |
-| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v26.skill` (terbaru), `v25_1`, `v24_3`, `v24_2` |
-| `images/` | gambar contoh untuk README ini (dari skill v24, gaya klasik) |
+| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v26_1.skill`, ditambah `CHANGES.md` |
+| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v26_1.skill` (versi lama ada di riwayat git) |
+| `images/` | gambar contoh untuk README ini |
 
 `skill/ci/*.yml` dan `skill/tools/pbr_fetch.py` adalah salinan dari file yang aktif di `.github/workflows/` dan `tools/`. `python3 skill/tools/repo_sync.py status` membandingkan keduanya dengan hash blob git (lihat "Sinkronisasi").
 
-## Skill ricksmatch (v26)
+## Skill ricksmatch (v26.1)
 
 Dari ide atau rekaman suara menjadi MP4 vertikal, lewat percakapan: skill menyusun naskah, cast, rencana kamera, render, musik, dan QA. Keluarannya 1080×1920, 30 fps, 55-75 detik, teks kata-demi-kata dibakar ke gambar, -14 LUFS, berbahasa Indonesia (bawaan) atau Inggris.
 
@@ -33,7 +33,7 @@ Riwayat lengkap ada di [`skill/CHANGES.md`](skill/CHANGES.md).
 
 ## Memakai skill
 
-Pasang `skill-releases/ricksmatch_v26.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
+Pasang `skill-releases/ricksmatch_v26_1.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
 
 ```bash
 bash skill/tools/setup.sh ./proyek            # scaffold narrator (bawaan; cast contoh, tulis cast sendiri)
@@ -91,26 +91,18 @@ python3 skill/tools/repo_sync.py push --yes -m "pesan"
 
 `repo_sync.py` hanya memindahkan tujuh berkas CI yang dibagi (`ci/*.yml` dan `tools/pbr_fetch.py`), bukan isi `skill/`. Isi `skill/` dijaga sama dengan paket `.skill` terbaru: kalau skill berubah, perbarui `skill/` dalam satu commit, tambahkan paket baru ke `skill-releases/`, dan catat perubahannya di `skill/CHANGES.md`. Cabang `proj-*` tidak disentuh.
 
-## Riwayat dan galeri
+## Galeri
 
-- **v26:** kamera narator aktif menggantikan gaya semi one take (`narrate.py`, job per kalimat, lint `NARRATE` dan kawan-kawannya).
-- **v25.1:** `SKILL.md` diringkas dari 15 KB menjadi 5,8 KB tanpa mengubah mesin, alat, audio, maupun workflow.
-- **v25:** gaya semi one take (dihapus di v26), karakter yang berakting, kamera yang mengikuti dan menghadap pembicara.
-- **v24.3:** enam lokasi dalam satu take (`engine/places.ts`; `onetake.ts` dihapus di v26).
-- **v24.2:** rack focus, preset pergantian lokasi, handheld halus.
-- **v24.1:** tata bahasa kamera yang dicek (`motion.mjs`, `camera_compare.py`).
-- **v24.0:** cast foziscribe.
+![contoh narrator](images/example_narrator.jpg)
 
-Gambar di bawah berasal dari skill v24 (gaya klasik); contoh `kereta` sudah tidak dibawa skill v25 dan gambarnya disimpan sebagai dokumentasi.
+*Scaffold `narrator` (cast contoh milik kit; cerita sungguhan harus memilih cast sendiri).*
 
-![contoh: delapan frame dari proyek contoh "kereta"](images/example_kereta.jpg)
+![contoh sets](images/example_sets.jpg)
 
-*Delapan frame dari proyek contoh `kereta` (skill v24.2), dirender di dunia diorama. Karakter di gambar adalah cast contoh milik kit (`EXAMPLE_CAST`); cerita sungguhan harus memilih cast sendiri.*
+*Scaffold `sets`: lokasi siap pakai dan contoh material.*
 
 ![53 nama pakaian dalam wardrobe.ts](images/wardrobe.jpg)
 
-*Seluruh `WARDROBE` (53 nama). Satu cerita memilih nama dari satu era dan mengubah bagiannya dengan `wear`.*
+*Seluruh `WARDROBE` (53 nama).*
 
-![match cut dan push-through](images/transitions.jpg)
-
-*Dua pergantian lokasi dari contoh: match cut (tangki menara air → boiler lokomotif, di tempat yang sama pada layar) dan push-through (masuk ke jendela kabin yang menyala, lalu keluar dari jendela yang sama di lokasi berikutnya).*
+Riwayat versi ada di [`skill/CHANGES.md`](skill/CHANGES.md).
