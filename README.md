@@ -3,7 +3,7 @@
 Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080×1920, 30 fps, 55-75 detik, dibuat dengan kode):
 
 1. **Server render di GitHub Actions.** Runner GitHub punya Chromium dan Whisper, sandbox tidak. Dari sini dijalankan render per potongan, pengecekan gambar (`stills`), pencocokan suara ke naskah (`timing`), render dunia dan properti kit, serta penerbitan MP4 jadi.
-2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v26.3**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
+2. **Rumah sumber skill.** Folder [`skill/`](skill/) berisi seluruh skill (**v26.4**), dan [`skill-releases/`](skill-releases/) berisi file `.skill` yang siap dipasang.
 
 ## Isi repo
 
@@ -12,13 +12,13 @@ Repo ini punya dua fungsi untuk skill **ricksmatch** (video pendek vertikal 1080
 | `.github/workflows/` | enam workflow: `render`, `publish`, `support`, `textures`, `world`, `migrate` (tabel di bawah) |
 | `tools/pbr_fetch.py` | pengunduh tekstur PBR (dipakai `textures.yml`) |
 | `kit/` | aset milik sendiri: `kit/assets` (sekitar 74 MB), `kit/models` (model kota, sekitar 40 MB), `kit/props` (30 file), alat adegan `kit/diorama-world/`, dan `kit/tools` |
-| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v26_3.skill`, ditambah `CHANGES.md` |
-| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v26_3.skill` (versi lama ada di riwayat git) |
+| `skill/` | sumber lengkap skill: `SKILL.md`, `README.md`, `CHANGES.md`, `audio/`, `ci/`, `docs/`, `engine/`, `example/`, `props/`, `tools/`, `vendor/`. Isinya sama persis dengan `ricksmatch_v26_4.skill`, ditambah `CHANGES.md` |
+| `skill-releases/` | skill sebagai satu file (zip) untuk dipasang: `ricksmatch_v26_4.skill` (versi lama ada di riwayat git) |
 | `images/` | gambar contoh untuk README ini |
 
 `skill/ci/*.yml` dan `skill/tools/pbr_fetch.py` adalah salinan dari file yang aktif di `.github/workflows/` dan `tools/`. `python3 skill/tools/repo_sync.py status` membandingkan keduanya dengan hash blob git (lihat "Sinkronisasi").
 
-## Skill ricksmatch (v26.3)
+## Skill ricksmatch (v26.4)
 
 Dari ide atau rekaman suara menjadi MP4 vertikal, lewat percakapan: skill menyusun naskah, cast, rencana kamera, render, musik, dan QA. Keluarannya 1080×1920, 30 fps, 55-75 detik, teks kata-demi-kata dibakar ke gambar, -14 LUFS, berbahasa Indonesia (bawaan) atau Inggris.
 
@@ -33,7 +33,7 @@ Riwayat lengkap ada di [`skill/CHANGES.md`](skill/CHANGES.md).
 
 ## Memakai skill
 
-Pasang `skill-releases/ricksmatch_v26_3.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
+Pasang `skill-releases/ricksmatch_v26_4.skill` sebagai skill, atau pakai folder `skill/` langsung. Proyek baru disiapkan dengan:
 
 ```bash
 bash skill/tools/setup.sh ./proyek            # scaffold narrator (bawaan; cast contoh, tulis cast sendiri)

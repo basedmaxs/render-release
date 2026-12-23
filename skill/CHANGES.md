@@ -1,3 +1,7 @@
+# v26.4 (2026-12-23): frogs
+- `frog()` is green: the grey frogs in the throne hall read as rocks.
+- Note: with a still camera the only `shimmer.py` excess found comes from ambient occlusion (5.9 with, 3.9 without, limit 5.0); more AO samples did not change it. Numbers measured during a fast camera move are not evidence of flicker.
+
 # v26.3 (2026-12-23): picture quality and caption safety
 - `timing.py` stops (exit 3) when Whisper does not run; `--allow-estimate` accepts estimated times.
 - `render.yml` fails when captions would be missing.

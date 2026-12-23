@@ -238,7 +238,7 @@ export function jarOfDragons(n = 8, s = 1) {
 }
 /** a stone frog sitting with its mouth open to the sky (about 0.9 m long at scale 1) */
 export function frog(s = 1) {
-  const g = new THREE.Group(), t = pitTex("#8a909c"), m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, ...bump(t, 2, 0.6) }), dk = paint("#22242e", 0.6);
+  const g = new THREE.Group(), t = pitTex("#6da83c"), m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, ...bump(t, 2, 0.6) }), dk = paint("#22242e", 0.6);
   const E = (r: number, sx: number, sy: number, sz: number, x: number, y: number, z: number, mm: THREE.Material = m) => { const o = mesh(new THREE.SphereGeometry(r, 18, 14), mm); o.scale.set(sx, sy, sz); o.position.set(x, y, z); g.add(o); return o; };
   E(0.42, 1.1, 0.8, 0.95, 0, 0.36, 0); E(0.3, 1.1, 0.8, 1.0, 0.42, 0.52, 0);                // body, head (faces +x)
   E(0.2, 1.2, 0.35, 0.8, 0.58, 0.72, 0, dk);                                              // open mouth
