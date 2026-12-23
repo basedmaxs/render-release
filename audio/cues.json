@@ -1,0 +1,295 @@
+[
+ {
+  "t": 1.6,
+  "sfx": "swish",
+  "level": -18
+ },
+ {
+  "t": 5.07,
+  "sfx": "slide_whistle",
+  "level": -18
+ },
+ {
+  "t": 5.67,
+  "sfx": "boing",
+  "level": -12
+ },
+ {
+  "t": 6.53,
+  "sfx": "splat",
+  "level": -14
+ },
+ {
+  "t": 7.33,
+  "sfx": "scrape",
+  "level": -16
+ },
+ {
+  "t": 7.8,
+  "sfx": "scrape",
+  "level": -16
+ },
+ {
+  "t": 8.27,
+  "sfx": "scrape",
+  "level": -16
+ },
+ {
+  "t": 9.07,
+  "sfx": "clang",
+  "level": -14
+ },
+ {
+  "t": 13.67,
+  "sfx": "clang",
+  "level": -12
+ },
+ {
+  "t": 13.83,
+  "sfx": "thunk",
+  "level": -12
+ },
+ {
+  "t": 15.93,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 16.33,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 17.5,
+  "sfx": "creak",
+  "level": -16
+ },
+ {
+  "t": 19.27,
+  "sfx": "debris",
+  "level": -14
+ },
+ {
+  "t": 19.73,
+  "sfx": "fire",
+  "level": -24,
+  "kind": "bed",
+  "dur": 4.3
+ },
+ {
+  "t": 23.0,
+  "sfx": "clang",
+  "level": -17
+ },
+ {
+  "t": 23.4,
+  "sfx": "clang",
+  "level": -17
+ },
+ {
+  "t": 23.8,
+  "sfx": "clang",
+  "level": -17
+ },
+ {
+  "t": 24.5,
+  "sfx": "pop",
+  "level": -14
+ },
+ {
+  "t": 29.07,
+  "sfx": "steam_hiss",
+  "level": -14
+ },
+ {
+  "t": 31.0,
+  "sfx": "pop",
+  "level": -14
+ },
+ {
+  "t": 32.83,
+  "sfx": "chime",
+  "level": -18
+ },
+ {
+  "t": 34.37,
+  "sfx": "fire",
+  "level": -34,
+  "kind": "bed",
+  "dur": 2.4
+ },
+ {
+  "t": 38.17,
+  "sfx": "knock",
+  "level": -16
+ },
+ {
+  "t": 38.6,
+  "sfx": "knock",
+  "level": -16
+ },
+ {
+  "t": 39.0,
+  "sfx": "knock",
+  "level": -16
+ },
+ {
+  "t": 38.33,
+  "sfx": "debris",
+  "level": -18
+ },
+ {
+  "t": 40.5,
+  "sfx": "clang",
+  "level": -16
+ },
+ {
+  "t": 42.37,
+  "sfx": "chime",
+  "level": -18
+ },
+ {
+  "t": 46.5,
+  "sfx": "slam",
+  "level": -16
+ },
+ {
+  "t": 48.73,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 49.67,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 52.4,
+  "sfx": "chime",
+  "level": -18
+ },
+ {
+  "t": 53.33,
+  "sfx": "fire",
+  "level": -28,
+  "kind": "bed",
+  "dur": 5
+ },
+ {
+  "t": 56.67,
+  "sfx": "sad_trombone",
+  "level": -18
+ },
+ {
+  "t": 59.67,
+  "sfx": "clink",
+  "level": -17
+ },
+ {
+  "t": 60.0,
+  "sfx": "clink",
+  "level": -17
+ },
+ {
+  "t": 60.33,
+  "sfx": "clink",
+  "level": -17
+ },
+ {
+  "t": 60.67,
+  "sfx": "clink",
+  "level": -17
+ },
+ {
+  "t": 63.5,
+  "sfx": "scrape",
+  "level": -15
+ },
+ {
+  "t": 65.67,
+  "sfx": "scrape",
+  "level": -16
+ },
+ {
+  "t": 70.93,
+  "sfx": "pop",
+  "level": -13
+ },
+ {
+  "t": 71.33,
+  "sfx": "pop",
+  "level": -13
+ },
+ {
+  "t": 72.77,
+  "sfx": "chime",
+  "level": -17
+ },
+ {
+  "t": 78.07,
+  "sfx": "knock",
+  "level": -17
+ },
+ {
+  "t": 78.37,
+  "sfx": "knock",
+  "level": -17
+ },
+ {
+  "t": 78.67,
+  "sfx": "knock",
+  "level": -17
+ },
+ {
+  "t": 79.87,
+  "sfx": "crickets",
+  "level": -32,
+  "kind": "bed",
+  "dur": 19
+ },
+ {
+  "t": 85.93,
+  "sfx": "cloth",
+  "level": -18
+ },
+ {
+  "t": 88.17,
+  "sfx": "knock",
+  "level": -14
+ },
+ {
+  "t": 88.93,
+  "sfx": "pop",
+  "level": -13
+ },
+ {
+  "t": 91.17,
+  "sfx": "riser",
+  "level": -24
+ },
+ {
+  "t": 94.83,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 96.83,
+  "sfx": "clink",
+  "level": -14
+ },
+ {
+  "t": 98.0,
+  "sfx": "chime",
+  "level": -16
+ },
+ {
+  "t": 100.4,
+  "sfx": "sting_hit",
+  "level": -14
+ },
+ {
+  "t": 102.0,
+  "sfx": "bonk",
+  "level": -16
+ }
+]

@@ -1,0 +1,677 @@
+{
+ "fps": 30,
+ "total": 3135,
+ "style": "land",
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 50,
+   "seconds": 1.67,
+   "size": "MS",
+   "text": "Ambil sebuah drum baja, cat hitam,"
+  },
+  {
+   "id": 2,
+   "a": 50,
+   "b": 135,
+   "seconds": 2.83,
+   "size": "MS",
+   "text": "dan jadilah pemanggang. Masalahnya, drum itu masih tertutup,"
+  },
+  {
+   "id": 3,
+   "a": 135,
+   "b": 193,
+   "seconds": 1.93,
+   "size": "INSERT",
+   "text": "jadi steik yang kamu lempar cuma memantul."
+  },
+  {
+   "id": 4,
+   "a": 193,
+   "b": 296,
+   "seconds": 3.43,
+   "size": "WS",
+   "text": "Maka kamu membelahnya memanjang seperti kaleng sarden. Itulah tutupnya."
+  },
+  {
+   "id": 5,
+   "a": 296,
+   "b": 380,
+   "seconds": 2.8,
+   "size": "MS",
+   "text": "Tapi setiap diangkat, tutup itu harus terus dipegang,"
+  },
+  {
+   "id": 6,
+   "a": 380,
+   "b": 435,
+   "seconds": 1.83,
+   "size": "MCU",
+   "text": "dan lama -lama jatuh ke rumput."
+  },
+  {
+   "id": 7,
+   "a": 435,
+   "b": 515,
+   "seconds": 2.67,
+   "size": "WS",
+   "text": "Kamu pun memasang dua pelat lipat kecil di belakang."
+  },
+  {
+   "id": 8,
+   "a": 515,
+   "b": 556,
+   "seconds": 1.37,
+   "size": "INSERT",
+   "text": "Itulah engselnya."
+  },
+  {
+   "id": 9,
+   "a": 556,
+   "b": 645,
+   "seconds": 2.97,
+   "size": "MS",
+   "text": "Begitu arang panas dituang, rumputmu ikut terbakar."
+  },
+  {
+   "id": 10,
+   "a": 645,
+   "b": 748,
+   "seconds": 3.43,
+   "size": "EWS",
+   "text": "Jadi kamu mengelas empat pipa baja di bawah drum. Itulah kakinya."
+  },
+  {
+   "id": 11,
+   "a": 748,
+   "b": 795,
+   "seconds": 1.57,
+   "size": "WS",
+   "text": "Lima menit kemudian,"
+  },
+  {
+   "id": 12,
+   "a": 795,
+   "b": 894,
+   "seconds": 3.3,
+   "size": "MS",
+   "text": "logamnya panas membara dan jari mu melepuh saat membuka tutup."
+  },
+  {
+   "id": 13,
+   "a": 894,
+   "b": 975,
+   "seconds": 2.7,
+   "size": "INSERT",
+   "text": "Kamu memasang sepotong kayu yang tetap adem."
+  },
+  {
+   "id": 14,
+   "a": 975,
+   "b": 1014,
+   "seconds": 1.3,
+   "size": "WS",
+   "text": "Itulah pegangannya."
+  },
+  {
+   "id": 15,
+   "a": 1014,
+   "b": 1100,
+   "seconds": 2.87,
+   "size": "MS",
+   "text": "Lalu arang didasar mati tercekik abunya sendiri."
+  },
+  {
+   "id": 16,
+   "a": 1100,
+   "b": 1158,
+   "seconds": 1.93,
+   "size": "MCU",
+   "text": "Kamu mengangkat arang dengan jeruji,"
+  },
+  {
+   "id": 17,
+   "a": 1158,
+   "b": 1195,
+   "seconds": 1.23,
+   "size": "WS",
+   "text": "melubangi dasar drum,"
+  },
+  {
+   "id": 18,
+   "a": 1195,
+   "b": 1261,
+   "seconds": 2.2,
+   "size": "INSERT",
+   "text": "dan menggantung kaleng logam di bawahnya."
+  },
+  {
+   "id": 19,
+   "a": 1261,
+   "b": 1308,
+   "seconds": 1.57,
+   "size": "MS",
+   "text": "Itulah penampung abu."
+  },
+  {
+   "id": 20,
+   "a": 1308,
+   "b": 1355,
+   "seconds": 1.57,
+   "size": "EWS",
+   "text": "Saat tutup dirapatkan,"
+  },
+  {
+   "id": 21,
+   "a": 1355,
+   "b": 1423,
+   "seconds": 2.27,
+   "size": "WS",
+   "text": "api tetap mati karena arang butuh udara."
+  },
+  {
+   "id": 22,
+   "a": 1423,
+   "b": 1501,
+   "seconds": 2.6,
+   "size": "MS",
+   "text": "Kamu membuat lubang di bawah dan di atas,"
+  },
+  {
+   "id": 23,
+   "a": 1501,
+   "b": 1562,
+   "seconds": 2.03,
+   "size": "INSERT",
+   "text": "masing-masing dengan cakram berlubang yang bisa diputar."
+  },
+  {
+   "id": 24,
+   "a": 1562,
+   "b": 1620,
+   "seconds": 1.93,
+   "size": "WS",
+   "text": "Itulah ventilasinya."
+  },
+  {
+   "id": 25,
+   "a": 1620,
+   "b": 1717,
+   "seconds": 3.23,
+   "size": "MS",
+   "text": "Steik yang menempel di bara jadi gosong dan penuh abu."
+  },
+  {
+   "id": 26,
+   "a": 1717,
+   "b": 1762,
+   "seconds": 1.5,
+   "size": "MCU",
+   "text": "Kamu mengelas penyangga di bagian"
+  },
+  {
+   "id": 27,
+   "a": 1762,
+   "b": 1845,
+   "seconds": 2.77,
+   "size": "WS",
+   "text": "dalam dan menaruh batang -batang baja di atasnya."
+  },
+  {
+   "id": 28,
+   "a": 1845,
+   "b": 1905,
+   "seconds": 2.0,
+   "size": "INSERT",
+   "text": "Itulah jeruji pemanggangnya."
+  },
+  {
+   "id": 29,
+   "a": 1905,
+   "b": 1977,
+   "seconds": 2.4,
+   "size": "MS",
+   "text": "Sekarang pemanggangmu begitu berat sampai butuh"
+  },
+  {
+   "id": 30,
+   "a": 1977,
+   "b": 2053,
+   "seconds": 2.53,
+   "size": "EWS",
+   "text": "tiga teman untuk menggesernya ke tempat teduh."
+  },
+  {
+   "id": 31,
+   "a": 2053,
+   "b": 2119,
+   "seconds": 2.2,
+   "size": "WS",
+   "text": "Kamu memasang poros pada dua kaki,"
+  },
+  {
+   "id": 32,
+   "a": 2119,
+   "b": 2173,
+   "seconds": 1.8,
+   "size": "MS",
+   "text": "lalu menambahkan sepasang roda."
+  },
+  {
+   "id": 33,
+   "a": 2173,
+   "b": 2211,
+   "seconds": 1.27,
+   "size": "INSERT",
+   "text": "Itulah rodanya."
+  },
+  {
+   "id": 34,
+   "a": 2211,
+   "b": 2302,
+   "seconds": 3.03,
+   "size": "WS",
+   "text": "Setiap mengangkat daging, kamu kerepotan memegang piring."
+  },
+  {
+   "id": 35,
+   "a": 2302,
+   "b": 2370,
+   "seconds": 2.27,
+   "size": "MS",
+   "text": "Jadi kamu memasang beberapa papan di depan."
+  },
+  {
+   "id": 36,
+   "a": 2370,
+   "b": 2427,
+   "seconds": 1.9,
+   "size": "MCU",
+   "text": "Itulah raknya. Terakhir,"
+  },
+  {
+   "id": 37,
+   "a": 2427,
+   "b": 2489,
+   "seconds": 2.07,
+   "size": "WS",
+   "text": "saat memanggang iga dengan tutup rapat,"
+  },
+  {
+   "id": 38,
+   "a": 2489,
+   "b": 2542,
+   "seconds": 1.77,
+   "size": "INSERT",
+   "text": "kamu tak bisa melihat apa -apa."
+  },
+  {
+   "id": 39,
+   "a": 2542,
+   "b": 2617,
+   "seconds": 2.5,
+   "size": "MS",
+   "text": "Hasilnya kadang kering, kadang masih mentah."
+  },
+  {
+   "id": 40,
+   "a": 2617,
+   "b": 2715,
+   "seconds": 3.27,
+   "size": "EWS",
+   "text": "Maka kamu mengebor tutupnya dan memasang pengukur suhu."
+  },
+  {
+   "id": 41,
+   "a": 2715,
+   "b": 2820,
+   "seconds": 3.5,
+   "size": "WS",
+   "text": "Di dalamnya, panas memutar kumparan logam yang menggerakkan jarum."
+  },
+  {
+   "id": 42,
+   "a": 2820,
+   "b": 2885,
+   "seconds": 2.17,
+   "size": "MS",
+   "text": "Terlalu panas, tutup ventilasi bawah."
+  },
+  {
+   "id": 43,
+   "a": 2885,
+   "b": 2929,
+   "seconds": 1.47,
+   "size": "INSERT",
+   "text": "Terlalu dingin, buka."
+  },
+  {
+   "id": 44,
+   "a": 2929,
+   "b": 2998,
+   "seconds": 2.3,
+   "size": "WS",
+   "text": "Itulah termometernya. Peringatan:"
+  },
+  {
+   "id": 45,
+   "a": 2998,
+   "b": 3135,
+   "seconds": 4.57,
+   "size": "MS",
+   "text": "jangan pernah memakai drum galvanis atau drum bekas bahan kimia."
+  }
+ ],
+ "cuts": [
+  {
+   "into": 2,
+   "at": 50,
+   "kind": "move",
+   "whoosh_at": 47,
+   "whoosh_s": 1.567
+  },
+  {
+   "into": 3,
+   "at": 135,
+   "kind": "cut on action",
+   "whoosh_at": 132,
+   "whoosh_s": 4.4
+  },
+  {
+   "into": 4,
+   "at": 193,
+   "kind": "move",
+   "whoosh_at": 190,
+   "whoosh_s": 6.333
+  },
+  {
+   "into": 5,
+   "at": 296,
+   "kind": "move",
+   "whoosh_at": 293,
+   "whoosh_s": 9.767
+  },
+  {
+   "into": 6,
+   "at": 380,
+   "kind": "cut on action",
+   "whoosh_at": 377,
+   "whoosh_s": 12.567
+  },
+  {
+   "into": 7,
+   "at": 435,
+   "kind": "move",
+   "whoosh_at": 432,
+   "whoosh_s": 14.4
+  },
+  {
+   "into": 8,
+   "at": 515,
+   "kind": "cut on action",
+   "whoosh_at": 512,
+   "whoosh_s": 17.067
+  },
+  {
+   "into": 9,
+   "at": 556,
+   "kind": "move",
+   "whoosh_at": 553,
+   "whoosh_s": 18.433
+  },
+  {
+   "into": 10,
+   "at": 645,
+   "kind": "move",
+   "whoosh_at": 642,
+   "whoosh_s": 21.4
+  },
+  {
+   "into": 11,
+   "at": 748,
+   "kind": "cut on action",
+   "whoosh_at": 745,
+   "whoosh_s": 24.833
+  },
+  {
+   "into": 12,
+   "at": 795,
+   "kind": "move",
+   "whoosh_at": 792,
+   "whoosh_s": 26.4
+  },
+  {
+   "into": 13,
+   "at": 894,
+   "kind": "cut on action",
+   "whoosh_at": 891,
+   "whoosh_s": 29.7
+  },
+  {
+   "into": 14,
+   "at": 975,
+   "kind": "move",
+   "whoosh_at": 972,
+   "whoosh_s": 32.4
+  },
+  {
+   "into": 15,
+   "at": 1014,
+   "kind": "move",
+   "whoosh_at": 1011,
+   "whoosh_s": 33.7
+  },
+  {
+   "into": 16,
+   "at": 1100,
+   "kind": "cut on action",
+   "whoosh_at": 1097,
+   "whoosh_s": 36.567
+  },
+  {
+   "into": 17,
+   "at": 1158,
+   "kind": "move",
+   "whoosh_at": 1155,
+   "whoosh_s": 38.5
+  },
+  {
+   "into": 18,
+   "at": 1195,
+   "kind": "cut on action",
+   "whoosh_at": 1192,
+   "whoosh_s": 39.733
+  },
+  {
+   "into": 19,
+   "at": 1261,
+   "kind": "move",
+   "whoosh_at": 1258,
+   "whoosh_s": 41.933
+  },
+  {
+   "into": 20,
+   "at": 1308,
+   "kind": "move",
+   "whoosh_at": 1305,
+   "whoosh_s": 43.5
+  },
+  {
+   "into": 21,
+   "at": 1355,
+   "kind": "cut on action",
+   "whoosh_at": 1352,
+   "whoosh_s": 45.067
+  },
+  {
+   "into": 22,
+   "at": 1423,
+   "kind": "move",
+   "whoosh_at": 1420,
+   "whoosh_s": 47.333
+  },
+  {
+   "into": 23,
+   "at": 1501,
+   "kind": "cut on action",
+   "whoosh_at": 1498,
+   "whoosh_s": 49.933
+  },
+  {
+   "into": 24,
+   "at": 1562,
+   "kind": "move",
+   "whoosh_at": 1559,
+   "whoosh_s": 51.967
+  },
+  {
+   "into": 25,
+   "at": 1620,
+   "kind": "move",
+   "whoosh_at": 1617,
+   "whoosh_s": 53.9
+  },
+  {
+   "into": 26,
+   "at": 1717,
+   "kind": "cut on action",
+   "whoosh_at": 1714,
+   "whoosh_s": 57.133
+  },
+  {
+   "into": 27,
+   "at": 1762,
+   "kind": "move",
+   "whoosh_at": 1759,
+   "whoosh_s": 58.633
+  },
+  {
+   "into": 28,
+   "at": 1845,
+   "kind": "cut on action",
+   "whoosh_at": 1842,
+   "whoosh_s": 61.4
+  },
+  {
+   "into": 29,
+   "at": 1905,
+   "kind": "move",
+   "whoosh_at": 1902,
+   "whoosh_s": 63.4
+  },
+  {
+   "into": 30,
+   "at": 1977,
+   "kind": "move",
+   "whoosh_at": 1974,
+   "whoosh_s": 65.8
+  },
+  {
+   "into": 31,
+   "at": 2053,
+   "kind": "cut on action",
+   "whoosh_at": 2050,
+   "whoosh_s": 68.333
+  },
+  {
+   "into": 32,
+   "at": 2119,
+   "kind": "move",
+   "whoosh_at": 2116,
+   "whoosh_s": 70.533
+  },
+  {
+   "into": 33,
+   "at": 2173,
+   "kind": "cut on action",
+   "whoosh_at": 2170,
+   "whoosh_s": 72.333
+  },
+  {
+   "into": 34,
+   "at": 2211,
+   "kind": "move",
+   "whoosh_at": 2208,
+   "whoosh_s": 73.6
+  },
+  {
+   "into": 35,
+   "at": 2302,
+   "kind": "move",
+   "whoosh_at": 2299,
+   "whoosh_s": 76.633
+  },
+  {
+   "into": 36,
+   "at": 2370,
+   "kind": "cut on action",
+   "whoosh_at": 2367,
+   "whoosh_s": 78.9
+  },
+  {
+   "into": 37,
+   "at": 2427,
+   "kind": "move",
+   "whoosh_at": 2424,
+   "whoosh_s": 80.8
+  },
+  {
+   "into": 38,
+   "at": 2489,
+   "kind": "cut on action",
+   "whoosh_at": 2486,
+   "whoosh_s": 82.867
+  },
+  {
+   "into": 39,
+   "at": 2542,
+   "kind": "move",
+   "whoosh_at": 2539,
+   "whoosh_s": 84.633
+  },
+  {
+   "into": 40,
+   "at": 2617,
+   "kind": "move",
+   "whoosh_at": 2614,
+   "whoosh_s": 87.133
+  },
+  {
+   "into": 41,
+   "at": 2715,
+   "kind": "cut on action",
+   "whoosh_at": 2712,
+   "whoosh_s": 90.4
+  },
+  {
+   "into": 42,
+   "at": 2820,
+   "kind": "move",
+   "whoosh_at": 2817,
+   "whoosh_s": 93.9
+  },
+  {
+   "into": 43,
+   "at": 2885,
+   "kind": "cut on action",
+   "whoosh_at": 2882,
+   "whoosh_s": 96.067
+  },
+  {
+   "into": 44,
+   "at": 2929,
+   "kind": "move",
+   "whoosh_at": 2926,
+   "whoosh_s": 97.533
+  },
+  {
+   "into": 45,
+   "at": 2998,
+   "kind": "move",
+   "whoosh_at": 2995,
+   "whoosh_s": 99.833
+  }
+ ]
+}

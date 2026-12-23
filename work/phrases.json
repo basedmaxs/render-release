@@ -1,0 +1,503 @@
+{
+ "duration": 103.812667,
+ "frames30": 3114,
+ "lang": "id",
+ "source": "whisper",
+ "segments": [
+  [
+   0.311667,
+   2.94967
+  ],
+  [
+   3.10979,
+   6.65346
+  ],
+  [
+   6.79125,
+   9.907
+  ],
+  [
+   10.2658,
+   11.1414
+  ],
+  [
+   11.3087,
+   12.8272
+  ],
+  [
+   12.9769,
+   14.5662
+  ],
+  [
+   14.8809,
+   17.366
+  ],
+  [
+   17.5527,
+   18.529
+  ],
+  [
+   18.8972,
+   20.2922
+  ],
+  [
+   20.4272,
+   21.7022
+  ],
+  [
+   21.864,
+   22.8948
+  ],
+  [
+   23.0167,
+   24.3611
+  ],
+  [
+   24.5292,
+   25.2733
+  ],
+  [
+   25.6338,
+   26.676
+  ],
+  [
+   26.8125,
+   29.9345
+  ],
+  [
+   30.1621,
+   32.5832
+  ],
+  [
+   32.8098,
+   33.7731
+  ],
+  [
+   34.1302,
+   36.7945
+  ],
+  [
+   37.0314,
+   38.7038
+  ],
+  [
+   38.9022,
+   39.9354
+  ],
+  [
+   40.1499,
+   42.1689
+  ],
+  [
+   42.4325,
+   43.555
+  ],
+  [
+   43.9332,
+   45.2728
+  ],
+  [
+   45.4864,
+   47.4666
+  ],
+  [
+   47.8659,
+   49.964
+  ],
+  [
+   50.1737,
+   52.462
+  ],
+  [
+   52.849,
+   54.0388
+  ],
+  [
+   54.412,
+   57.2974
+  ],
+  [
+   57.6022,
+   61.7062
+  ],
+  [
+   61.8528,
+   63.4966
+  ],
+  [
+   63.865,
+   68.4977
+  ],
+  [
+   68.8778,
+   70.84
+  ],
+  [
+   70.9752,
+   72.5744
+  ],
+  [
+   72.7963,
+   73.712
+  ],
+  [
+   74.0841,
+   76.93
+  ],
+  [
+   77.12,
+   79.0846
+  ],
+  [
+   79.3687,
+   80.22
+  ],
+  [
+   80.5834,
+   81.0532
+  ],
+  [
+   81.264,
+   83.036
+  ],
+  [
+   83.3602,
+   84.9013
+  ],
+  [
+   85.1413,
+   86.2034
+  ],
+  [
+   86.4334,
+   87.3976
+  ],
+  [
+   87.608,
+   88.9559
+  ],
+  [
+   89.0768,
+   90.4873
+  ],
+  [
+   90.844,
+   91.4871
+  ],
+  [
+   91.7006,
+   94.0339
+  ],
+  [
+   94.3495,
+   96.2505
+  ],
+  [
+   96.5345,
+   97.3011
+  ],
+  [
+   97.446,
+   97.7879
+  ],
+  [
+   98.0199,
+   99.1084
+  ],
+  [
+   99.5074,
+   100.079
+  ],
+  [
+   100.226,
+   103.494
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Ambil sebuah drum baja,",
+   "s": 0.0,
+   "e": 1.26
+  },
+  {
+   "text": "cat hitam,",
+   "s": 1.5,
+   "e": 1.9
+  },
+  {
+   "text": "dan jadilah pemanggang.",
+   "s": 2.0,
+   "e": 2.94
+  },
+  {
+   "text": "Masalahnya,",
+   "s": 3.06,
+   "e": 3.56
+  },
+  {
+   "text": "drum itu masih tertutup,",
+   "s": 3.56,
+   "e": 4.78
+  },
+  {
+   "text": "jadi steik yang kamu lempar cuma memantul.",
+   "s": 4.84,
+   "e": 6.6
+  },
+  {
+   "text": "Maka kamu membelahnya memanjang seperti kaleng sarden.",
+   "s": 6.76,
+   "e": 8.9
+  },
+  {
+   "text": "Itulah tutupnya.",
+   "s": 9.16,
+   "e": 9.82
+  },
+  {
+   "text": "Tapi setiap diangkat,",
+   "s": 10.2,
+   "e": 11.12
+  },
+  {
+   "text": "tutup itu harus terus dipegang,",
+   "s": 11.34,
+   "e": 12.7
+  },
+  {
+   "text": "dan lama -lama jatuh ke rumput.",
+   "s": 13.0,
+   "e": 14.6
+  },
+  {
+   "text": "Kamu pun memasang dua pelat lipat kecil di belakang.",
+   "s": 14.84,
+   "e": 17.26
+  },
+  {
+   "text": "Itulah engselnya.",
+   "s": 17.5,
+   "e": 18.44
+  },
+  {
+   "text": "Begitu arang panas dituang,",
+   "s": 18.86,
+   "e": 20.18
+  },
+  {
+   "text": "rumputmu ikut terbakar.",
+   "s": 20.46,
+   "e": 21.64
+  },
+  {
+   "text": "Jadi kamu mengelas empat pipa baja di bawah drum.",
+   "s": 21.82,
+   "e": 24.2
+  },
+  {
+   "text": "Itulah kakinya.",
+   "s": 24.5,
+   "e": 25.26
+  },
+  {
+   "text": "Lima menit kemudian,",
+   "s": 25.26,
+   "e": 26.56
+  },
+  {
+   "text": "logamnya panas membara dan jari mu melepuh saat membuka tutup.",
+   "s": 26.82,
+   "e": 29.98
+  },
+  {
+   "text": "Kamu memasang sepotong kayu yang tetap adem.",
+   "s": 30.14,
+   "e": 32.52
+  },
+  {
+   "text": "Itulah pegangannya.",
+   "s": 32.82,
+   "e": 33.7
+  },
+  {
+   "text": "Lalu arang didasar mati tercekik abunya sendiri.",
+   "s": 34.14,
+   "e": 36.64
+  },
+  {
+   "text": "Kamu mengangkat arang dengan jeruji,",
+   "s": 37.0,
+   "e": 38.6
+  },
+  {
+   "text": "melubangi dasar drum,",
+   "s": 38.92,
+   "e": 39.86
+  },
+  {
+   "text": "dan menggantung kaleng logam di bawahnya.",
+   "s": 40.18,
+   "e": 42.12
+  },
+  {
+   "text": "Itulah penampung abu.",
+   "s": 42.38,
+   "e": 43.58
+  },
+  {
+   "text": "Saat tutup dirapatkan,",
+   "s": 43.94,
+   "e": 45.16
+  },
+  {
+   "text": "api tetap mati karena arang butuh udara.",
+   "s": 45.5,
+   "e": 47.34
+  },
+  {
+   "text": "Kamu membuat lubang di bawah dan di atas,",
+   "s": 47.78,
+   "e": 50.36
+  },
+  {
+   "text": "masing-masing dengan cakram berlubang yang bisa diputar.",
+   "s": 50.36,
+   "e": 52.4
+  },
+  {
+   "text": "Itulah ventilasinya.",
+   "s": 52.4,
+   "e": 53.92
+  },
+  {
+   "text": "Steik yang menempel di bara jadi gosong dan penuh abu.",
+   "s": 54.32,
+   "e": 57.44
+  },
+  {
+   "text": "Kamu mengelas penyangga di bagian dalam dan menaruh batang -batang baja di atasnya.",
+   "s": 57.58,
+   "e": 61.64
+  },
+  {
+   "text": "Itulah jeruji pemanggangnya.",
+   "s": 61.82,
+   "e": 63.4
+  },
+  {
+   "text": "Sekarang pemanggangmu begitu berat sampai butuh tiga teman untuk menggesernya ke tempat teduh.",
+   "s": 63.82,
+   "e": 68.44
+  },
+  {
+   "text": "Kamu memasang poros pada dua kaki,",
+   "s": 68.78,
+   "e": 70.74
+  },
+  {
+   "text": "lalu menambahkan sepasang roda.",
+   "s": 70.98,
+   "e": 72.52
+  },
+  {
+   "text": "Itulah rodanya.",
+   "s": 72.76,
+   "e": 73.58
+  },
+  {
+   "text": "Setiap mengangkat daging,",
+   "s": 74.04,
+   "e": 74.94
+  },
+  {
+   "text": "kamu kerepotan memegang piring.",
+   "s": 75.22,
+   "e": 76.8
+  },
+  {
+   "text": "Jadi kamu memasang beberapa papan di depan.",
+   "s": 77.06,
+   "e": 79.02
+  },
+  {
+   "text": "Itulah raknya.",
+   "s": 79.32,
+   "e": 80.16
+  },
+  {
+   "text": "Terakhir,",
+   "s": 80.16,
+   "e": 81.02
+  },
+  {
+   "text": "saat memanggang iga dengan tutup rapat,",
+   "s": 81.24,
+   "e": 83.06
+  },
+  {
+   "text": "kamu tak bisa melihat apa -apa.",
+   "s": 83.3,
+   "e": 84.74
+  },
+  {
+   "text": "Hasilnya kadang kering,",
+   "s": 85.08,
+   "e": 86.1
+  },
+  {
+   "text": "kadang masih mentah.",
+   "s": 86.36,
+   "e": 87.42
+  },
+  {
+   "text": "Maka kamu mengebor tutupnya dan memasang pengukur suhu.",
+   "s": 87.58,
+   "e": 90.52
+  },
+  {
+   "text": "Di dalamnya,",
+   "s": 90.82,
+   "e": 91.38
+  },
+  {
+   "text": "panas memutar kumparan logam yang menggerakkan jarum.",
+   "s": 91.68,
+   "e": 94.0
+  },
+  {
+   "text": "Terlalu panas,",
+   "s": 94.34,
+   "e": 95.04
+  },
+  {
+   "text": "tutup ventilasi bawah.",
+   "s": 95.22,
+   "e": 96.26
+  },
+  {
+   "text": "Terlalu dingin,",
+   "s": 96.5,
+   "e": 97.22
+  },
+  {
+   "text": "buka.",
+   "s": 97.46,
+   "e": 97.78
+  },
+  {
+   "text": "Itulah termometernya.",
+   "s": 97.96,
+   "e": 99.1
+  },
+  {
+   "text": "Peringatan:",
+   "s": 99.44,
+   "e": 99.88
+  },
+  {
+   "text": "jangan pernah memakai drum galvanis atau drum bekas bahan kimia.",
+   "s": 100.26,
+   "e": 103.44
+  }
+ ]
+}

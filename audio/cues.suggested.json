@@ -1,0 +1,26 @@
+[
+ {
+  "t": 4.9,
+  "sfx": "whoosh",
+  "level": -22,
+  "note": "shot 2: change of place (talk)"
+ },
+ {
+  "t": 13.62,
+  "sfx": "thunk",
+  "level": -12,
+  "note": "word 'jatuh' (check what the picture shows at this moment)",
+  "params": {
+   "mat": "earth",
+   "size": 1.4
+  }
+ },
+ {
+  "t": 45.5,
+  "sfx": "fire",
+  "level": -30,
+  "note": "word 'api' (check what the picture shows at this moment)",
+  "kind": "bed",
+  "dur": 5
+ }
+]

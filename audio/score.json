@@ -1,0 +1,59 @@
+{
+ "sections": [
+  {
+   "t0": 0,
+   "t1": 10.2,
+   "mood": "comedy",
+   "name": "rongsokan"
+  },
+  {
+   "t0": 10.2,
+   "t1": 25.2,
+   "mood": "explainer",
+   "name": "tutup"
+  },
+  {
+   "t0": 25.2,
+   "t1": 43.9,
+   "mood": "comedy",
+   "name": "panas"
+  },
+  {
+   "t0": 43.9,
+   "t1": 62.4,
+   "mood": "explainer",
+   "name": "udara"
+  },
+  {
+   "t0": 62.4,
+   "t1": 73.7,
+   "mood": "cheerful",
+   "name": "roda"
+  },
+  {
+   "t0": 73.7,
+   "t1": 79.9,
+   "mood": "warm",
+   "name": "rak"
+  },
+  {
+   "t0": 79.9,
+   "t1": 87.6,
+   "mood": "mystery",
+   "name": "tertutup"
+  },
+  {
+   "t0": 87.6,
+   "t1": 99.2,
+   "mood": "wonder",
+   "name": "termometer"
+  },
+  {
+   "t0": 99.2,
+   "t1": 103.81,
+   "mood": "tense",
+   "name": "peringatan"
+  }
+ ],
+ "ending": "resolve"
+}

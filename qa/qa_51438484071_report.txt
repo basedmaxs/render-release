@@ -1,0 +1,6 @@
+--- QA (empty = no black/frozen spans)
+    I:         -14.3 LUFS
+frames: 60
+size bytes: 3014967
+--- CREDITS (CC BY visual assets: put these lines in the video description)
+credits.txt missing: run node credits.mjs . in the project and commit credits.txt

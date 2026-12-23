@@ -1,0 +1,374 @@
+{
+ "fps": 30,
+ "lang": "id",
+ "cues": [
+  {
+   "f": 0,
+   "tag": "CARRY",
+   "word": "Ambil",
+   "beat": "walk + hold: [prop]",
+   "phrase": 1
+  },
+  {
+   "f": 42,
+   "tag": "INVENT",
+   "phrase": 2
+  },
+  {
+   "f": 57,
+   "tag": "INVENT",
+   "phrase": 3
+  },
+  {
+   "f": 89,
+   "tag": "INVENT",
+   "phrase": 4
+  },
+  {
+   "f": 104,
+   "tag": "INVENT",
+   "phrase": 5
+  },
+  {
+   "f": 166,
+   "tag": "THROW",
+   "word": "lempar",
+   "beat": "acts: [{kind:'throw', from, to, shots:[release frames]}]",
+   "phrase": 6
+  },
+  {
+   "f": 200,
+   "tag": "INVENT",
+   "phrase": 7
+  },
+  {
+   "f": 280,
+   "tag": "USE / TOUCH",
+   "word": "tutupnya.",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 8
+  },
+  {
+   "f": 303,
+   "tag": "INVENT",
+   "phrase": 9
+  },
+  {
+   "f": 337,
+   "tag": "USE / TOUCH",
+   "word": "tutup",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 10
+  },
+  {
+   "f": 406,
+   "tag": "SIT / RISE / FALL",
+   "word": "jatuh",
+   "beat": "sit(seat) / rise()",
+   "phrase": 11
+  },
+  {
+   "f": 457,
+   "tag": "HAMMER / FIX",
+   "word": "memasang",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 12
+  },
+  {
+   "f": 522,
+   "tag": "INVENT",
+   "phrase": 13
+  },
+  {
+   "f": 563,
+   "tag": "INVENT",
+   "phrase": 14
+  },
+  {
+   "f": 611,
+   "tag": "INVENT",
+   "phrase": 15
+  },
+  {
+   "f": 662,
+   "tag": "HAMMER / FIX",
+   "word": "mengelas",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 16
+  },
+  {
+   "f": 708,
+   "tag": "CARRY",
+   "word": "bawah",
+   "beat": "walk + hold: [prop]",
+   "phrase": 16
+  },
+  {
+   "f": 732,
+   "tag": "INVENT",
+   "phrase": 17
+  },
+  {
+   "f": 755,
+   "tag": "INVENT",
+   "phrase": 18
+  },
+  {
+   "f": 886,
+   "tag": "USE / TOUCH",
+   "word": "tutup.",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 19
+  },
+  {
+   "f": 910,
+   "tag": "HAMMER / FIX",
+   "word": "memasang",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 20
+  },
+  {
+   "f": 982,
+   "tag": "INVENT",
+   "phrase": 21
+  },
+  {
+   "f": 1021,
+   "tag": "INVENT",
+   "phrase": 22
+  },
+  {
+   "f": 1115,
+   "tag": "CARRY",
+   "word": "mengangkat",
+   "beat": "walk + hold: [prop]",
+   "phrase": 23
+  },
+  {
+   "f": 1165,
+   "tag": "INVENT",
+   "phrase": 24
+  },
+  {
+   "f": 1247,
+   "tag": "CARRY",
+   "word": "bawahnya.",
+   "beat": "walk + hold: [prop]",
+   "phrase": 25
+  },
+  {
+   "f": 1268,
+   "tag": "INVENT",
+   "phrase": 26
+  },
+  {
+   "f": 1327,
+   "tag": "USE / TOUCH",
+   "word": "tutup",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 27
+  },
+  {
+   "f": 1362,
+   "tag": "INVENT",
+   "phrase": 28
+  },
+  {
+   "f": 1465,
+   "tag": "CARRY",
+   "word": "bawah",
+   "beat": "walk + hold: [prop]",
+   "phrase": 29
+  },
+  {
+   "f": 1508,
+   "tag": "INVENT",
+   "phrase": 30
+  },
+  {
+   "f": 1569,
+   "tag": "INVENT",
+   "phrase": 31
+  },
+  {
+   "f": 1627,
+   "tag": "INVENT",
+   "phrase": 32
+  },
+  {
+   "f": 1733,
+   "tag": "HAMMER / FIX",
+   "word": "mengelas",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 33
+  },
+  {
+   "f": 1790,
+   "tag": "PUT / THROW",
+   "word": "menaruh",
+   "beat": "poses: offer | water + hold {from,to}",
+   "phrase": 33
+  },
+  {
+   "f": 1852,
+   "tag": "INVENT",
+   "phrase": 34
+  },
+  {
+   "f": 1912,
+   "tag": "INVENT",
+   "phrase": 35
+  },
+  {
+   "f": 2073,
+   "tag": "HAMMER / FIX",
+   "word": "memasang",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 36
+  },
+  {
+   "f": 2126,
+   "tag": "INVENT",
+   "phrase": 37
+  },
+  {
+   "f": 2180,
+   "tag": "INVENT",
+   "phrase": 38
+  },
+  {
+   "f": 2227,
+   "tag": "CARRY",
+   "word": "mengangkat",
+   "beat": "walk + hold: [prop]",
+   "phrase": 39
+  },
+  {
+   "f": 2279,
+   "tag": "USE / TOUCH",
+   "word": "memegang",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 40
+  },
+  {
+   "f": 2323,
+   "tag": "HAMMER / FIX",
+   "word": "memasang",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 41
+  },
+  {
+   "f": 2377,
+   "tag": "INVENT",
+   "phrase": 42
+  },
+  {
+   "f": 2402,
+   "tag": "INVENT",
+   "phrase": 43
+  },
+  {
+   "f": 2468,
+   "tag": "USE / TOUCH",
+   "word": "tutup",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 44
+  },
+  {
+   "f": 2516,
+   "tag": "LOOK",
+   "word": "melihat",
+   "beat": "look: thing, poses: lookUp | lookDown | holdUp",
+   "phrase": 45
+  },
+  {
+   "f": 2549,
+   "tag": "INVENT",
+   "phrase": 46
+  },
+  {
+   "f": 2588,
+   "tag": "INVENT",
+   "phrase": 47
+  },
+  {
+   "f": 2638,
+   "tag": "HAMMER / FIX",
+   "word": "mengebor",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 48
+  },
+  {
+   "f": 2649,
+   "tag": "USE / TOUCH",
+   "word": "tutupnya",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 48
+  },
+  {
+   "f": 2672,
+   "tag": "HAMMER / FIX",
+   "word": "memasang",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 48
+  },
+  {
+   "f": 2722,
+   "tag": "INVENT",
+   "phrase": 49
+  },
+  {
+   "f": 2756,
+   "tag": "HAMMER / FIX",
+   "word": "memutar",
+   "beat": "wear.right: 'wrench', poses: explain | point every ~12 f, energy 1.3",
+   "phrase": 50
+  },
+  {
+   "f": 2827,
+   "tag": "INVENT",
+   "phrase": 51
+  },
+  {
+   "f": 2854,
+   "tag": "USE / TOUCH",
+   "word": "tutup",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 52
+  },
+  {
+   "f": 2872,
+   "tag": "CARRY",
+   "word": "bawah.",
+   "beat": "walk + hold: [prop]",
+   "phrase": 52
+  },
+  {
+   "f": 2892,
+   "tag": "INVENT",
+   "phrase": 53
+  },
+  {
+   "f": 2921,
+   "tag": "USE / TOUCH",
+   "word": "buka.",
+   "beat": "poses: offer | point + hold: [prop], look: thing",
+   "phrase": 54
+  },
+  {
+   "f": 2936,
+   "tag": "INVENT",
+   "phrase": 55
+  },
+  {
+   "f": 2980,
+   "tag": "INVENT",
+   "phrase": 56
+  },
+  {
+   "f": 3005,
+   "tag": "INVENT",
+   "phrase": 57
+  }
+ ]
+}
